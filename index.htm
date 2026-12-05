@@ -1,0 +1,4185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LELA bet</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --bg-dark: #0e101c;
+    --bg-card: #181b2e;
+    --bg-input: #22263f;
+    --bg-pill: #252946;
+    --purple: #6c3ce9;
+    --purple-hover: #7d4ff7;
+    --purple-glow: rgba(109, 60, 232, 0.34901960784313724);
+    --gold: #f5b935;
+    --green: #00d27a;
+    --red: #ff4757;
+    --text-main: #ffffff;
+    --text-muted: #8f96b8;
+    --border: rgba(255, 255, 255, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    padding-bottom: 130px;
+    overflow-x: hidden;
+  }
+
+  .top-promo {
+    background: linear-gradient(90deg, #1d1838, #2b1f54);
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .top-promo-left { display: flex; align-items: center; gap: 10px; }
+  .top-promo-icon { color: var(--gold); font-size: 18px; }
+  .top-promo-text h4 { font-size: 13px; font-weight: 700; color: #fff; }
+  .top-promo-text p { font-size: 11px; color: var(--gold); }
+
+  header {
+    background-color: #131626;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-left { display: flex; align-items: center; gap: 12px; }
+  .menu-btn {
+    background: var(--bg-pill);
+    border: none;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .brand-logo { display: flex; align-items: center; cursor: pointer; user-select: none; }
+  .logo-badge {
+    background: linear-gradient(135deg, #3b6ef6, #6c3ce9);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: 0.7px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 10px var(--purple-glow);
+  }
+
+  .header-right { display: flex; align-items: center; gap: 8px; }
+  .btn-login {
+    background: transparent;
+    color: #fff;
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-register {
+    background: var(--purple);
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 10px var(--purple-glow);
+  }
+
+  .notif-btn {
+    position: relative;
+    background: var(--bg-pill);
+    border: none;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .notif-dot {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    display: none;
+  }
+  .wallet-pill {
+    background: rgba(245, 185, 53, 0.14);
+    border: 1px solid rgba(245, 185, 53, 0.4);
+    padding: 5px 10px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .wallet-icon { color: var(--gold); font-size: 16px; }
+  .wallet-info { display: flex; flex-direction: column; text-align: right; }
+  .wallet-main { font-size: 12px; font-weight: 800; color: var(--gold); }
+  .wallet-sub { font-size: 10px; color: var(--green); }
+
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  .top-cat-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: #121524;
+    border-bottom: 1px solid var(--border);
+  }
+  .top-cat-strip::-webkit-scrollbar { display: none; }
+  .top-cat-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 20px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .top-cat-item.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+  .banner-wrapper { padding: 12px 14px 4px; }
+  .banner-slider {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    height: 155px;
+    background: linear-gradient(135deg, #1b2856, #4b249e);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
+  .banner-slide {
+    position: absolute;
+    inset: 0;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+    background-size: cover;
+    background-position: center;
+  }
+  .banner-slide.active { opacity: 1; pointer-events: auto; }
+  .banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(14,16,28,0.88) 30%, rgba(14,16,28,0.25) 100%);
+  }
+  .banner-content { position: relative; z-index: 2; max-width: 85%; }
+  .banner-content h3 { font-size: 18px; font-weight: 800; color: var(--gold); margin-bottom: 5px; }
+  .banner-content p { font-size: 12px; color: #e2e6ff; margin-bottom: 10px; }
+  .banner-tags { display: flex; gap: 6px; }
+  .b-tag { background: var(--green); color: #08120e; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 5px; }
+  .banner-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+  .b-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--bg-pill); transition: 0.3s; cursor: pointer; }
+  .b-dot.active { width: 18px; border-radius: 4px; background: var(--purple); }
+
+  .game-pills-strip {
+    display: flex;
+    gap: 8px;
+    padding: 10px 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .game-pills-strip::-webkit-scrollbar { display: none; }
+  .g-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 10px;
+    color: #d0d5f0;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .g-pill.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 4px 14px 14px;
+  }
+  .game-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .game-card:active { transform: scale(0.96); }
+  .game-thumb {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 900;
+    color: #fff;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+  }
+  .game-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: rgba(0,0,0,0.75);
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 4px;
+  }
+  .game-title {
+    padding: 6px 8px 2px;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: #141729;
+  }
+  .game-prov {
+    padding: 0 8px 6px;
+    font-size: 9px;
+    color: var(--text-muted);
+    text-align: center;
+    background: #141729;
+  }
+
+  .games-page-header { padding: 14px 14px 6px; }
+  .games-page-header h2 { font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .games-page-header p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+  .big-wins-ticker {
+    margin: 10px 14px;
+    background: #16192c;
+    border: 1px solid rgba(245, 185, 53, 0.25);
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .section-heading {
+    padding: 12px 14px 6px;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .iframe-game-view {
+    position: fixed;
+    inset: 0;
+    background: #090a10;
+    z-index: 260;
+    display: none;
+    flex-direction: column;
+  }
+  .iframe-game-view.open { display: flex; }
+  .iframe-top-bar {
+    height: 44px;
+    background: #141624;
+    border-bottom: 1px solid var(--border);
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .iframe-back-btn {
+    background: #1f2233;
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .iframe-title { font-size: 13px; font-weight: 800; color: #fff; }
+  .iframe-bal { font-size: 12px; font-weight: 800; color: var(--green); }
+  .game-iframe-el { width: 100%; flex: 1; border: none; background: #000; }
+
+  .sports-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-top: 1px solid var(--border);
+  }
+  .sports-strip::-webkit-scrollbar { display: none; }
+  .sport-search-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .sport-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .sport-tab.active { color: #fff; background: var(--bg-pill); border-bottom: 2px solid var(--purple); }
+
+  .filters-row { display: flex; gap: 8px; padding: 6px 14px; flex-wrap: wrap; }
+  .filter-chip {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .filter-chip.purple-active { background: var(--purple); border-color: var(--purple); }
+
+  .search-box-wrap { padding: 8px 14px; }
+  .search-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 4px 8px 4px 14px;
+  }
+  .search-box input { background: transparent; border: none; color: #fff; font-size: 13px; flex: 1; outline: none; }
+  .search-box button { background: var(--purple); border: none; color: #fff; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; }
+
+  .matches-container { padding: 6px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .match-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  .match-league { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+  .match-teams-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .team-names { font-size: 13px; font-weight: 700; line-height: 1.4; }
+  .match-more { background: var(--bg-pill); color: var(--purple-hover); font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; }
+  .odds-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .odd-btn {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    cursor: pointer;
+  }
+  .odd-btn.selected { background: var(--purple); border-color: #9e7bff; }
+  .odd-label { font-size: 11px; color: var(--text-muted); }
+  .odd-btn.selected .odd-label { color: #e5dcff; }
+  .odd-val { font-size: 13px; font-weight: 800; }
+
+  .profile-view-wrap { padding: 14px; }
+  .prof-top-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .prof-user-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .prof-avatar-info { display: flex; align-items: center; gap: 12px; }
+  .prof-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(108, 60, 233, 0.2);
+    color: var(--purple-hover);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  .btn-enable-notif {
+    background: var(--bg-pill);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .wallet-boxes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .w-box { background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 10px 8px; }
+  .w-box.bonus-box { background: rgba(108, 60, 233, 0.16); border-color: rgba(108, 60, 233, 0.45); }
+  .w-box-title { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+  .w-box-val { font-size: 13px; font-weight: 800; color: var(--green); }
+  .w-box.bonus-box .w-box-val { color: #c084fc; }
+
+  .prof-menu-list { display: flex; flex-direction: column; gap: 8px; }
+  .prof-menu-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  .prof-menu-left { display: flex; align-items: center; gap: 12px; }
+  .prof-menu-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--bg-input);
+    color: var(--purple-hover);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .prof-menu-text h4 { font-size: 14px; font-weight: 700; }
+  .prof-menu-text p { font-size: 11px; color: var(--text-muted); }
+
+  .dw-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .dw-tab {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 11px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+  }
+  .dw-tab.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .amount-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .amt-chip {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 9px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .amt-chip.active { border-color: var(--purple); background: rgba(108, 60, 233, 0.25); }
+
+  .pay-account-box {
+    background: var(--bg-input);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 11px 12px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pay-acc-info { display: flex; flex-direction: column; gap: 3px; }
+  .pay-acc-label { font-size: 11px; color: var(--text-muted); font-weight: 700; }
+  .pay-acc-num { font-size: 15px; font-weight: 800; color: var(--gold); letter-spacing: 0.5px; }
+  .btn-copy-num {
+    background: var(--purple);
+    color: #fff;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* 15-Minute Countdown Box */
+  .countdown-alert-box {
+    display: none;
+    background: rgba(245, 185, 53, 0.14);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .countdown-timer-text {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .countdown-warning-desc {
+    font-size: 11.5px;
+    color: #ffeaa7;
+    line-height: 1.45;
+    font-weight: 600;
+  }
+
+  .status-banner-box {
+    display: none;
+    padding: 13px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 12px;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .status-banner-box.success { background: rgba(0, 210, 122, 0.16); border: 1px solid var(--green); color: var(--green); }
+  .status-banner-box.warning { background: rgba(245, 185, 53, 0.16); border: 1px solid var(--gold); color: var(--gold); }
+  .status-banner-box.error { background: rgba(255, 71, 87, 0.16); border: 1px solid var(--red); color: var(--red); }
+
+  .native-file-box { background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; }
+  .native-file-box input[type="file"] { width: 100%; color: #e0e4ff; font-size: 13px; }
+  .native-file-box input[type="file"]::file-selector-button {
+    background: var(--purple);
+    color: #fff;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 12px;
+    margin-right: 10px;
+    cursor: pointer;
+  }
+
+  footer { margin-top: 24px; padding: 20px 14px; background: #121524; border-top: 1px solid var(--border); text-align: center; }
+  .footer-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
+  .footer-links a { color: #d0d5f0; text-decoration: none; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .footer-disclaimer { font-size: 11px; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px; }
+  .btn-support {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    margin: 4px;
+  }
+  .footer-copy { font-size: 11px; color: var(--text-muted); margin-top: 10px; }
+
+  .floating-tg {
+    position: fixed;
+    right: 16px;
+    bottom: 122px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6c3ce9, #2aabee);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 4px 16px rgba(108, 60, 233, 0.5);
+    z-index: 95;
+    text-decoration: none;
+  }
+  .betslip-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 62px;
+    background: #1a1e36;
+    border-top: 1px solid var(--purple);
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 98;
+    cursor: pointer;
+  }
+  .betslip-bar-left { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+  .slip-count { background: var(--purple); color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 10px; }
+
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 62px;
+    background: #131626;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    z-index: 99;
+  }
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .nav-item.active { color: var(--purple-hover); }
+  .nav-item i { font-size: 18px; }
+  .nav-center-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--purple);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin: -14px auto 0;
+    box-shadow: 0 4px 14px var(--purple-glow);
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 8, 16, 0.85);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #16192c;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    width: 100%;
+    max-width: 430px;
+    padding: 20px 18px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: var(--bg-pill);
+    border: none;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .side-drawer {
+    position: fixed;
+    inset: 0;
+    background: #111322;
+    z-index: 250;
+    display: none;
+    flex-direction: column;
+    padding: 16px;
+    overflow-y: auto;
+  }
+  .side-drawer.open { display: flex; }
+  .drawer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .drawer-sec-title { font-size: 12px; font-weight: 800; color: var(--text-muted); margin: 12px 0 8px; display: flex; justify-content: space-between; }
+  .drawer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 10px;
+    border-radius: 10px;
+    color: #e6e9ff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .drawer-row:hover { background: var(--bg-card); }
+  .drawer-row-left { display: flex; align-items: center; gap: 12px; }
+
+  .auth-header { text-align: center; margin-bottom: 18px; }
+  .auth-icon-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(108, 60, 233, 0.2);
+    color: var(--purple-hover);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin: 0 auto 10px;
+  }
+  .form-group { margin-bottom: 13px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #e0e4ff; }
+  .input-wrap {
+    display: flex;
+    align-items: center;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0 12px;
+  }
+  .input-wrap i { color: var(--text-muted); margin-right: 10px; }
+  .input-wrap input, .input-wrap select {
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 12px 0;
+    width: 100%;
+    font-size: 14px;
+    outline: none;
+  }
+  .input-wrap select option { background: #16192c; color: #fff; }
+  .btn-submit {
+    width: 100%;
+    background: var(--purple);
+    color: #fff;
+    border: none;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  .admin-section { background: var(--bg-input); padding: 12px; border-radius: 12px; margin-bottom: 14px; }
+  .admin-section h4 { color: var(--gold); font-size: 14px; margin-bottom: 10px; }
+  .admin-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-card);
+    padding: 9px 10px;
+    border-radius: 8px;
+    margin-top: 6px;
+    font-size: 12px;
+    gap: 8px;
+  }
+  .btn-del { background: var(--red); color: #fff; border: none; padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .btn-approve { background: var(--green); color: #08120e; border: none; padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer; }
+  .btn-settings-gear {
+    background: var(--bg-pill);
+    color: #ffffff;
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-settings-gear:hover {
+    background: var(--purple);
+    border-color: var(--purple);
+  }
+
+  .toast {
+    position: fixed;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #162a24;
+    border: 1.5px solid var(--green);
+    color: var(--green);
+    padding: 11px 20px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    z-index: 400;
+    display: none;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.65);
+    text-align: center;
+    max-width: 92%;
+  }
+  .toast.error { background: #2e151b; border-color: var(--red); color: #ff6b7a; }
+  .toast.warning { background: #2c2412; border-color: var(--gold); color: var(--gold); }
+
+  /* =========================================================
+     INTEGRATED AVIATOR FULL-SCREEN ENGINE STYLES
+  ========================================================= */
+  .aviator-full-modal {
+    position: fixed;
+    inset: 0;
+    background-color: #0e0e10;
+    z-index: 280;
+    display: none;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+  .aviator-full-modal.open {
+    display: flex !important;
+  }
+
+  .av-app-container {
+    width: 100%;
+    max-width: 450px;
+    background-color: #141516;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 10px 24px;
+    gap: 10px;
+    position: relative;
+    min-height: 100vh;
+    user-select: none;
+  }
+
+  .av-splash-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: #000000;
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    opacity: 1;
+    transition: opacity 0.35s ease;
+    cursor: pointer;
+  }
+  .av-splash-overlay.show {
+    display: flex;
+  }
+  .av-splash-powered { font-size: 11px; letter-spacing: 3px; color: #888; font-weight: 700; }
+  .av-splash-logo-row { display: flex; align-items: center; gap: 10px; }
+  .av-spribe-dots-icon {
+    display: grid;
+    grid-template-columns: repeat(4, 5px);
+    gap: 3px;
+    transform: rotate(45deg);
+  }
+  .av-spribe-dots-icon span { width: 5px; height: 5px; background-color: #ffffff; border-radius: 50%; display: block; }
+  .av-spribe-text { font-size: 32px; font-weight: 900; letter-spacing: 2px; color: #ffffff; }
+  .av-splash-sub { font-size: 9px; letter-spacing: 2.5px; color: #777; margin-top: -8px; }
+  .av-splash-loader { display: flex; gap: 8px; margin-top: 10px; }
+  .av-splash-loader span {
+    width: 10px; height: 10px; border-radius: 50%; background-color: #e6053a;
+    animation: avPulseDot 0.9s infinite alternate;
+  }
+  .av-splash-loader span:nth-child(2) { animation-delay: 0.2s; background-color: #ffffff; }
+  .av-splash-loader span:nth-child(3) { animation-delay: 0.4s; background-color: #555555; }
+  @keyframes avPulseDot {
+    0% { transform: scale(0.7); opacity: 0.4; }
+    100% { transform: scale(1.2); opacity: 1; }
+  }
+
+  .av-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 2px;
+    flex-shrink: 0;
+  }
+  .av-back-btn {
+    background-color: #1f2024;
+    color: #ffffff;
+    border: 1px solid #32343a;
+    padding: 5px 11px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .av-back-btn:active {
+    transform: scale(0.95);
+    background-color: #2c2e34;
+  }
+  .av-header-right { display: flex; align-items: center; gap: 8px; }
+  .av-balance { color: #00d27a; font-weight: 800; font-size: 15px; white-space: nowrap; }
+  .av-sound-btn {
+    background-color: #1f2226;
+    color: #fff;
+    border: 1px solid #2c3138;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .av-sound-btn.muted { opacity: 0.45; border-color: #e6053a; }
+  .av-menu-icon { color: #888; font-size: 18px; cursor: pointer; padding: 2px 4px; }
+
+  .av-history-bar-wrapper { display: flex; align-items: center; gap: 6px; padding: 2px; position: relative; flex-shrink: 0; }
+  .av-history-bar { display: flex; align-items: center; gap: 8px; overflow-x: auto; flex: 1; padding: 2px; scrollbar-width: none; }
+  .av-history-bar::-webkit-scrollbar { display: none; }
+  .av-history-item {
+    font-size: 12px; font-weight: 700; white-space: nowrap;
+    background-color: rgba(255, 255, 255, 0.04); padding: 2px 7px; border-radius: 10px;
+  }
+  .av-hist-blue { color: #34b4eb; }
+  .av-hist-purple { color: #913ef8; }
+  .av-hist-pink { color: #c017b4; }
+  .av-history-more {
+    background-color: #252629; color: #fff; border: 1px solid #383a40;
+    padding: 3px 11px; border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+
+  .av-history-modal {
+    display: none; position: absolute; top: 82px; left: 10px; right: 10px;
+    background-color: #1b1c1f; border: 1px solid #2f333a; border-radius: 14px;
+    padding: 12px; z-index: 100; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+    flex-direction: column; gap: 10px;
+  }
+  .av-history-modal.open { display: flex; }
+  .av-history-modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2a2c32; padding-bottom: 6px; }
+  .av-history-modal-title { font-size: 12px; font-weight: 700; color: #d0d3d8; letter-spacing: 0.5px; text-transform: uppercase; }
+  .av-history-close-btn { background-color: #2c2e33; color: #fff; border: none; width: 24px; height: 24px; border-radius: 50%; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .av-history-grid { display: flex; flex-wrap: wrap; gap: 6px; max-height: 180px; overflow-y: auto; }
+  .av-history-grid-item { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 12px; background-color: #141517; border: 1px solid #26282e; }
+
+  .av-game-screen {
+    position: relative;
+    width: 100%;
+    height: 255px !important;
+    min-height: 255px !important;
+    flex-shrink: 0;
+    background: radial-gradient(circle at 38% 82%, #13445e 0%, #061620 42%, #020508 82%);
+    border-radius: 14px;
+    border: 1px solid #1c3240;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .av-rays {
+    position: absolute; bottom: 5%; left: 38%; width: 280vmax; height: 280vmax;
+    transform: translate(-50%, 50%);
+    background: repeating-conic-gradient(from -8deg, rgba(255, 255, 255, 0.055) 0deg 10deg, transparent 10deg 21deg);
+    animation: avSpinRays 50s linear infinite; pointer-events: none;
+  }
+  @keyframes avSpinRays {
+    0% { transform: translate(-50%, 50%) rotate(0deg); }
+    100% { transform: translate(-50%, 50%) rotate(360deg); }
+  }
+  #avGameCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    display: block;
+  }
+  .av-plane-wrapper {
+    position: absolute;
+    z-index: 3;
+    width: 95px;
+    pointer-events: none;
+    transform-origin: center center;
+  }
+  .av-plane-svg { width: 100%; height: auto; display: block; overflow: visible; filter: drop-shadow(0 0 10px rgba(255, 10, 65, 0.7)); }
+
+  .av-waiting-banner {
+    position: relative; z-index: 12; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; gap: 8px;
+    width: 86%; max-width: 310px;
+  }
+  .av-partners-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .av-ufc-logo { font-size: 26px; font-weight: 900; font-style: italic; letter-spacing: -1px; color: #ffffff; }
+  .av-partner-divider { width: 1.5px; height: 24px; background-color: rgba(255, 255, 255, 0.35); }
+  .av-aviator-partner-text { font-size: 21px; font-weight: 800; font-style: italic; color: #e6053a; }
+  .av-official-partners-sub { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: #ffffff; margin-top: -6px; }
+  .av-spribe-badge-box {
+    background: rgba(15, 22, 28, 0.9); border: 1px solid #2b3a4a; border-radius: 10px;
+    padding: 8px 18px; display: flex; flex-direction: column; align-items: center; gap: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  }
+  .av-spribe-badge-top { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 800; letter-spacing: 1px; color: #ffffff; }
+  .av-official-game-pill {
+    background-color: #16241c; border: 1px solid #28a745; color: #ffffff;
+    font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 6px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .av-official-check {
+    background-color: #28a745; color: #fff; border-radius: 50%; width: 14px; height: 14px;
+    font-size: 9px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .av-since-text { font-size: 10px; color: #888; }
+  .av-round-progress-track { width: 180px; height: 5px; background-color: rgba(255, 255, 255, 0.15); border-radius: 10px; overflow: hidden; margin-top: 4px; }
+  .av-round-progress-fill { height: 100%; width: 100%; background-color: #e6053a; border-radius: 10px; box-shadow: 0 0 8px #e6053a; transition: width 0.05s linear; }
+
+  .av-multiplier-display { position: relative; z-index: 10; text-align: center; display: none; }
+  .av-multiplier-text { font-size: 62px; font-weight: 800; color: #ffffff; letter-spacing: -1px; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95); }
+  .av-status-text { font-size: 17px; color: #e6053a; font-weight: 800; margin-top: 2px; letter-spacing: 0.5px; display: none; }
+  .av-players-badge {
+    position: absolute; bottom: 10px; right: 10px; background: rgba(6, 22, 32, 0.85);
+    padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold;
+    display: flex; align-items: center; gap: 6px; border: 1px solid #1c3240; z-index: 10;
+  }
+  .av-avatars { display: flex; }
+  .av-avatar { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #061620; margin-left: -5px; font-size: 10px; display: flex; align-items: center; justify-content: center; }
+  .av-avatar:first-child { margin-left: 0; background: #ff5722; }
+  .av-avatar:nth-child(2) { background: #ffc107; }
+  .av-avatar:nth-child(3) { background: #e0e0e0; }
+
+  .av-bet-panel { background-color: #1b1c1d; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; position: relative; flex-shrink: 0; }
+  .av-tabs { display: flex; background-color: #141516; border-radius: 20px; padding: 2px; width: 200px; margin: 0 auto; }
+  .av-tab { flex: 1; text-align: center; padding: 4px 0; font-size: 12px; border-radius: 18px; cursor: pointer; color: #888; }
+  .av-tab.active { background-color: #2c2d30; color: #fff; font-weight: 600; }
+  .av-controls-row { display: flex; gap: 10px; align-items: stretch; }
+  .av-amount-controls { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .av-stepper { display: flex; justify-content: space-between; align-items: center; background-color: #141516; border-radius: 20px; padding: 4px 10px; border: 1px solid #2c3138; }
+  .av-step-btn { background-color: #2c2d30; color: #fff; border: none; width: 22px; height: 22px; border-radius: 50%; font-weight: bold; cursor: pointer; }
+  .av-bet-input { background: transparent; border: none; color: #fff; text-align: center; font-weight: bold; font-size: 16px; width: 65px; outline: none; }
+  .av-quick-amounts { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .av-quick-btn { background-color: #141516; color: #999; border: none; padding: 4px; border-radius: 12px; font-size: 12px; cursor: pointer; }
+  .av-action-btn {
+    flex: 1.25; background-color: #28a745; color: #fff; border: 1px solid #34ce57;
+    border-radius: 16px; font-size: 18px; font-weight: 600; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    box-shadow: 0 3px 0 #1b7430;
+  }
+  .av-action-btn span { font-size: 16px; font-weight: 500; margin-top: 2px; }
+  .av-btn-cancel { background-color: #dc3545; border-color: #e4606d; box-shadow: 0 3px 0 #a71d2a; }
+  .av-btn-cashout { background-color: #e67e22; border-color: #f39c12; box-shadow: 0 3px 0 #b35c0e; }
+
+  .av-bets-board { background-color: #1b1c1d; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 8px; border: 1px solid #26282c; flex-shrink: 0; }
+  .av-board-tabs { display: flex; background-color: #141516; border-radius: 20px; padding: 3px; width: 100%; }
+  .av-board-tab { flex: 1; text-align: center; padding: 5px 0; font-size: 12px; font-weight: 600; border-radius: 18px; cursor: pointer; color: #888; }
+  .av-board-tab.active { background-color: #2c2d30; color: #ffffff; }
+  .av-board-summary { display: flex; justify-content: space-between; align-items: center; padding: 2px 6px; font-size: 11px; color: #8a8d93; font-weight: 600; }
+  .av-board-summary span strong { color: #ffffff; }
+  .av-board-columns { display: grid; grid-template-columns: 1.35fr 0.9fr 0.85fr 1.15fr; padding: 4px 8px; font-size: 11px; color: #7a7d82; font-weight: 600; border-bottom: 1px solid #25272b; }
+  .av-board-columns div:nth-child(2), .av-board-columns div:nth-child(3) { text-align: center; }
+  .av-board-columns div:last-child { text-align: right; }
+  .av-bets-list { display: flex; flex-direction: column; gap: 5px; max-height: 280px; overflow-y: auto; scrollbar-width: none; }
+  .av-bets-list::-webkit-scrollbar { display: none; }
+  .av-bet-row {
+    display: grid; grid-template-columns: 1.35fr 0.9fr 0.85fr 1.15fr; align-items: center;
+    background-color: #141516; padding: 6px 8px; border-radius: 10px; font-size: 12px; border: 1px solid transparent;
+  }
+  .av-bet-row.won { background-color: rgba(40, 167, 69, 0.18); border-color: rgba(40, 167, 69, 0.55); }
+  .av-bet-row.lost { background-color: rgba(230, 5, 58, 0.14); border-color: rgba(230, 5, 58, 0.45); }
+  .av-user-cell { display: flex; align-items: center; gap: 6px; overflow: hidden; }
+  .av-user-avatar { width: 22px; height: 22px; border-radius: 50%; background-color: #2b2f36; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
+  .av-user-name { color: #d0d3d8; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; }
+  .av-bet-row.is-me .av-user-name { color: #ffc107; }
+  .av-bet-amt-cell { text-align: center; color: #e0e0e0; font-weight: 600; font-size: 11.5px; }
+  .av-mult-cell { text-align: center; }
+  .av-mult-pill { display: inline-flex; align-items: center; justify-content: center; gap: 3px; padding: 2px 7px; border-radius: 12px; font-size: 11px; font-weight: 700; background-color: #232529; color: #888; }
+  .av-bet-row.won .av-mult-pill { background-color: #28a745; color: #ffffff; }
+  .av-bet-row.lost .av-mult-pill { background-color: #e6053a; color: #ffffff; }
+  .av-payout-cell { text-align: right; font-weight: 700; font-size: 11.5px; color: #777; display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+  .av-bet-row.won .av-payout-cell { color: #34ce57; }
+  .av-bet-row.lost .av-payout-cell { color: #ff4d6d; }
+  .av-status-icon { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; font-size: 9px; font-weight: 900; flex-shrink: 0; }
+  .av-status-icon.win-check { background-color: #28a745; color: #ffffff; }
+  .av-status-icon.loss-cross { background-color: #e6053a; color: #ffffff; }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<div class="top-promo" onclick="openModal('promoModal')">
+  <div class="top-promo-left">
+    <i class="fa-solid fa-gift top-promo-icon"></i>
+    <div class="top-promo-text">
+      <h4>Up to 100% extra winning bonus</h4>
+      <p>Multi-bet boost • See all bonuses</p>
+    </div>
+  </div>
+  <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:12px;"></i>
+</div>
+
+<header>
+  <div class="header-left">
+    <button class="menu-btn" onclick="toggleDrawer()"><i class="fa-solid fa-bars"></i></button>
+    <div class="brand-logo" onclick="handleLogoTap()">
+      <div class="logo-badge"><i class="fa-solid fa-crown" style="color:var(--gold); font-size:13px;"></i> LELA bet</div>
+    </div>
+  </div>
+
+  <div class="header-right" id="guestHeader">
+    <button class="btn-login" onclick="openModal('loginModal')">Log in</button>
+    <button class="btn-register" onclick="openModal('registerModal')">Register</button>
+  </div>
+
+  <div class="header-right" id="userHeader" style="display:none;">
+    <button class="notif-btn" onclick="openNotifModal()">
+      <i class="fa-regular fa-bell"></i>
+      <span class="notif-dot" id="notifDot"></span>
+    </button>
+    <div class="wallet-pill" onclick="switchView('walletView')">
+      <i class="fa-solid fa-wallet wallet-icon"></i>
+      <div class="wallet-info">
+        <span class="wallet-main" id="headerBalance">ETB 0.00</span>
+        <span class="wallet-sub" id="headerBonus">ETB 0.00</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="homeView" class="view-section active">
+  <div class="top-cat-strip">
+    <div class="top-cat-item active" onclick="selectTopCat('all', this)"><i class="fa-solid fa-trophy"></i> <span>Sports</span></div>
+    <div class="top-cat-item" onclick="switchView('gamesView')"><i class="fa-solid fa-gamepad"></i> <span>Games</span></div>
+    <div class="top-cat-item" onclick="openModal('promoModal')"><i class="fa-solid fa-gift"></i> Promotions</div>
+    <div class="top-cat-item" onclick="openModal('promoModal')"><i class="fa-solid fa-percent"></i> Bonuses</div>
+    <div class="top-cat-item" onclick="openBuiltInAviator()"><i class="fa-solid fa-plane-up"></i> Aviator</div>
+    <div class="top-cat-item" onclick="openFirstGameByKeyword('chicken')"><i class="fa-solid fa-feather-pointed"></i> Chicken Road</div>
+    <div class="top-cat-item" onclick="openFirstGameByKeyword('jet')"><i class="fa-solid fa-rocket"></i> JetX</div>
+    <div class="top-cat-item" onclick="openFirstGameByKeyword('plinko')"><i class="fa-solid fa-circle-dot"></i> Plinko</div>
+  </div>
+
+  <div class="banner-wrapper">
+    <div class="banner-slider" id="bannerSlider"></div>
+    <div class="banner-dots" id="bannerDots"></div>
+  </div>
+
+  <div class="game-pills-strip">
+    <div class="g-pill active" onclick="filterGames('Top', this)"><i class="fa-solid fa-sparkles"></i> Top</div>
+    <div class="g-pill" onclick="filterGames('Crash Games', this)"><i class="fa-solid fa-rocket"></i> Crash Games</div>
+    <div class="g-pill" onclick="filterGames('Keno & Lottery', this)"><i class="fa-solid fa-ticket"></i> Keno & Lottery</div>
+    <div class="g-pill" onclick="filterGames('Virtual Sports', this)"><i class="fa-solid fa-futbol"></i> Virtual Sports</div>
+    <div class="g-pill" onclick="filterGames('Instant Win', this)"><i class="fa-solid fa-bolt"></i> Instant Win</div>
+    <div class="g-pill" onclick="filterGames('Slots', this)"><i class="fa-solid fa-7"></i> Slots</div>
+    <div class="g-pill" onclick="filterGames('Live Casino', this)"><i class="fa-solid fa-dice"></i> Live Casino</div>
+    <div class="g-pill" onclick="filterGames('Table Games', this)"><i class="fa-solid fa-spade"></i> Table Games</div>
+    <div class="g-pill" onclick="filterGames('Game Shows', this)"><i class="fa-solid fa-tv"></i> Game Shows</div>
+    <div class="g-pill" onclick="filterGames('Shooting', this)"><i class="fa-solid fa-crosshairs"></i> Shooting</div>
+    <div class="g-pill" onclick="filterGames('Video Poker', this)"><i class="fa-solid fa-diamond"></i> Video Poker</div>
+  </div>
+
+  <div class="games-grid" id="homeGamesGrid"></div>
+
+  <div class="sports-strip">
+    <button class="sport-search-btn" onclick="document.getElementById('matchSearchInput').focus()"><i class="fa-solid fa-magnifying-glass"></i></button>
+    <div class="sport-tab active" onclick="filterSport('Football', this)"><i class="fa-solid fa-futbol"></i> Football</div>
+    <div class="sport-tab" onclick="filterSport('Basketball', this)"><i class="fa-solid fa-basketball"></i> Basketball</div>
+    <div class="sport-tab" onclick="filterSport('Tennis', this)"><i class="fa-solid fa-table-tennis-paddle-ball"></i> Tennis</div>
+    <div class="sport-tab" onclick="filterSport('Volleyball', this)"><i class="fa-solid fa-volleyball"></i> Volleyball</div>
+    <div class="sport-tab" onclick="filterSport('Baseball', this)"><i class="fa-solid fa-baseball"></i> Baseball</div>
+    <div class="sport-tab" onclick="filterSport('Hockey', this)"><i class="fa-solid fa-hockey-puck"></i> Hockey</div>
+    <div class="sport-tab" onclick="filterSport('Cricket', this)"><i class="fa-solid fa-baseball-bat-ball"></i> Cricket</div>
+  </div>
+
+  <div class="filters-row">
+    <button class="filter-chip purple-active" onclick="openModal('timeModal')">
+      <span id="selectedTimeLabel">Today</span> <i class="fa-solid fa-chevron-down"></i>
+    </button>
+    <button class="filter-chip" onclick="openModal('dateModal')">
+      <i class="fa-regular fa-calendar"></i> <span id="selectedDateLabel">Pick dates</span>
+    </button>
+    <button class="filter-chip purple-active" id="allLeaguesBtn" onclick="toggleTopMatches(false)">All Leagues</button>
+    <button class="filter-chip" id="topMatchesBtn" onclick="toggleTopMatches(true)">Top</button>
+  </div>
+
+  <div class="search-box-wrap">
+    <div class="search-box">
+      <input type="text" id="matchSearchInput" placeholder="Search Match..." oninput="renderMatches()">
+      <button onclick="renderMatches()"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+  </div>
+
+  <div class="matches-container" id="matchesContainer"></div>
+</div>
+
+<div id="gamesView" class="view-section">
+  <div class="games-page-header">
+    <h2><i class="fa-solid fa-gamepad" style="color:var(--purple-hover);"></i> <span>Games</span></h2>
+    <p>Choose a game and start playing</p>
+  </div>
+  <div class="big-wins-ticker">
+    <i class="fa-solid fa-trophy" style="color:var(--gold);"></i>
+    <strong style="color:var(--gold);">BIG WINS</strong>
+    <span>0967****98 won <strong style="color:var(--green);">ETB 2,450.00</strong> on Aviator</span>
+  </div>
+  <div class="search-box-wrap">
+    <div class="search-box">
+      <input type="text" id="gameSearchInput" placeholder="Search games by name..." oninput="renderFullGamesLobby()">
+      <button><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+  </div>
+  <div style="padding:0 14px 8px;">
+    <div class="input-wrap">
+      <select id="providerFilterSelect" onchange="renderFullGamesLobby()">
+        <option value="all">All providers</option>
+        <option value="Spribe">Spribe</option>
+        <option value="Smartsoft">Smartsoft</option>
+        <option value="InOut">InOut</option>
+        <option value="Wazdan">Wazdan</option>
+        <option value="Turbo Games">Turbo Games</option>
+      </select>
+    </div>
+  </div>
+  <div class="section-heading"><i class="fa-solid fa-fire" style="color:var(--gold);"></i> Top Games</div>
+  <div class="games-grid" id="lobbyTopGames"></div>
+
+  <div class="section-heading"><i class="fa-solid fa-star" style="color:var(--purple-hover);"></i> Featured Games</div>
+  <div class="games-grid" id="lobbyFeaturedGames"></div>
+</div>
+
+<!-- External Iframe Game Modal (Chicken Road & other external games) -->
+<div id="iframeGameModal" class="iframe-game-view">
+  <div class="iframe-top-bar">
+    <button class="iframe-back-btn" onclick="closeIframeGame()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+    <span class="iframe-title" id="iframeGameTitle">Game</span>
+    <span class="iframe-bal" id="iframeGameBal">ETB 0.00</span>
+  </div>
+  <iframe id="gameIframeEl" class="game-iframe-el" allow="autoplay; fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
+</div>
+
+<!-- Built-in Integrated Aviator Game Modal -->
+<div id="aviatorFullModal" class="aviator-full-modal">
+  <div class="av-splash-overlay" id="avSplashOverlay" onclick="avDismissSplash()">
+    <div class="av-splash-powered">POWERED BY</div>
+    <div class="av-splash-logo-row">
+      <div class="av-spribe-dots-icon">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="av-spribe-text">SPRIBE</div>
+    </div>
+    <div class="av-splash-sub">INSIGHTFUL ENTERTAINMENT</div>
+    <div class="av-splash-loader">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <div class="av-app-container">
+    <div class="av-header">
+      <button class="av-back-btn" onclick="closeBuiltInAviator()">← Back</button>
+      <div class="av-header-right">
+        <div class="av-balance" id="avBalanceDisplay">0.00 ETB</div>
+        <button class="av-sound-btn" id="avSoundToggleBtn" onclick="avToggleSound()" title="Toggle Sound">🔊</button>
+        <div class="av-menu-icon" onclick="closeBuiltInAviator()">☰</div>
+      </div>
+    </div>
+
+    <div class="av-history-bar-wrapper">
+      <div class="av-history-bar" id="avHistoryBar"></div>
+      <button class="av-history-more" id="avHistoryMoreBtn" onclick="avToggleHistoryModal()" title="View All Past Rounds">•••</button>
+    </div>
+
+    <div class="av-history-modal" id="avHistoryModal">
+      <div class="av-history-modal-header">
+        <div class="av-history-modal-title">Round History</div>
+        <button class="av-history-close-btn" onclick="avToggleHistoryModal()">✕</button>
+      </div>
+      <div class="av-history-grid" id="avHistoryGrid"></div>
+    </div>
+
+    <div class="av-game-screen" id="avGameScreen">
+      <div class="av-rays"></div>
+      <canvas id="avGameCanvas"></canvas>
+
+      <div class="av-plane-wrapper" id="avPlaneWrapper">
+        <svg class="av-plane-svg" viewBox="0 0 360 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M168 85 L186 58 C189 54, 195 54, 199 58 L218 82" fill="#14080d" stroke="#ff0a43" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M187 65 L197 65 L206 77 L179 77 Z" fill="#ff0a43"/>
+          <path d="M26 102 C25 96, 30 92, 38 91 L62 88 L68 98 L168 85 L252 79 C272 78, 284 87, 285 100 C286 113, 272 123, 250 125 L68 124 L50 148 C46 153, 37 151, 40 144 L51 122 L32 117 C26 115, 27 109, 26 102 Z" fill="#14080d" stroke="#ff0a43" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M35 110 L55 112" stroke="#ff0a43" stroke-width="5" stroke-linecap="round"/>
+          <path d="M112 92 L96 54 C94 49, 100 45, 106 47 L178 83 Z" fill="#ff0a43" stroke="#ff0a43" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="101" y1="66" x2="115" y2="66" stroke="#14080d" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="104" y1="74" x2="119" y2="74" stroke="#14080d" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="107" y1="82" x2="123" y2="82" stroke="#14080d" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M110 99 L188 88 L194 94 L112 106 Z" fill="#ff0a43" stroke="#ff0a43" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M144 124 L132 141 C130 144, 135 146, 140 144 L172 124 Z" fill="#ff0a43" stroke="#ff0a43" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M234 91 L250 110 M250 91 L234 110" stroke="#ff0a43" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M222 104 L222 115 L254 115" stroke="#ff0a43" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M287 92 L308 100 L287 109 Z" fill="#ff0a43" stroke="#ff0a43" stroke-width="3" stroke-linejoin="round"/>
+          <ellipse cx="298" cy="63" rx="5.5" ry="29" transform="rotate(-7 298 63)" stroke="#ff0a43" stroke-width="5" fill="none"/>
+          <line x1="297" y1="43" x2="299" y2="82" stroke="#ff0a43" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="305" cy="138" rx="5.5" ry="29" transform="rotate(-7 305 138)" stroke="#ff0a43" stroke-width="5" fill="none"/>
+          <line x1="304" y1="118" x2="306" y2="157" stroke="#ff0a43" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="av-waiting-banner" id="avWaitingBanner">
+        <div class="av-partners-row">
+          <div class="av-ufc-logo">UFC</div>
+          <div class="av-partner-divider"></div>
+          <div class="av-aviator-partner-text">Aviator</div>
+        </div>
+        <div class="av-official-partners-sub">OFFICIAL PARTNERS</div>
+        <div class="av-spribe-badge-box">
+          <div class="av-spribe-badge-top"><span>❖ SPRIBE</span></div>
+          <div class="av-official-game-pill">
+            <span>Official Game</span>
+            <span class="av-official-check">✓</span>
+          </div>
+          <div class="av-since-text">Since 2019</div>
+        </div>
+        <div class="av-round-progress-track">
+          <div class="av-round-progress-fill" id="avRoundProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="av-multiplier-display" id="avMultiplierDisplay">
+        <div class="av-multiplier-text" id="avMultiplierText">1.00x</div>
+        <div class="av-status-text" id="avStatusText">FLEW AWAY!</div>
+      </div>
+
+      <div class="av-players-badge">
+        <div class="av-avatars">
+          <div class="av-avatar">🦁</div>
+          <div class="av-avatar">🦅</div>
+          <div class="av-avatar">🐺</div>
+        </div>
+        <span id="avPlayerCount">789</span>
+      </div>
+    </div>
+
+    <!-- Bet Panel 1 -->
+    <div class="av-bet-panel">
+      <div class="av-tabs">
+        <div class="av-tab active">Bet</div>
+        <div class="av-tab">Auto</div>
+      </div>
+      <div class="av-controls-row">
+        <div class="av-amount-controls">
+          <div class="av-stepper">
+            <button class="av-step-btn" onclick="avAdjustBet(1, -1)">-</button>
+            <input type="number" class="av-bet-input" id="avBetInput1" value="4.00">
+            <button class="av-step-btn" onclick="avAdjustBet(1, 1)">+</button>
+          </div>
+          <div class="av-quick-amounts">
+            <button class="av-quick-btn" onclick="avSetBet(1, 5)">5</button>
+            <button class="av-quick-btn" onclick="avSetBet(1, 10)">10</button>
+            <button class="av-quick-btn" onclick="avSetBet(1, 50)">50</button>
+            <button class="av-quick-btn" onclick="avSetBet(1, 100)">100</button>
+          </div>
+        </div>
+        <button class="av-action-btn" id="avActionBtn1" onclick="avHandleBetClick(1)">
+          Bet
+          <span>4.00 ETB</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bet Panel 2 -->
+    <div class="av-bet-panel">
+      <div class="av-tabs">
+        <div class="av-tab active">Bet</div>
+        <div class="av-tab">Auto</div>
+      </div>
+      <div class="av-controls-row">
+        <div class="av-amount-controls">
+          <div class="av-stepper">
+            <button class="av-step-btn" onclick="avAdjustBet(2, -1)">-</button>
+            <input type="number" class="av-bet-input" id="avBetInput2" value="4.00">
+            <button class="av-step-btn" onclick="avAdjustBet(2, 1)">+</button>
+          </div>
+          <div class="av-quick-amounts">
+            <button class="av-quick-btn" onclick="avSetBet(2, 5)">5</button>
+            <button class="av-quick-btn" onclick="avSetBet(2, 10)">10</button>
+            <button class="av-quick-btn" onclick="avSetBet(2, 50)">50</button>
+            <button class="av-quick-btn" onclick="avSetBet(2, 100)">100</button>
+          </div>
+        </div>
+        <button class="av-action-btn" id="avActionBtn2" onclick="avHandleBetClick(2)">
+          Bet
+          <span>4.00 ETB</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live User Bets & Leaderboard -->
+    <div class="av-bets-board">
+      <div class="av-board-tabs">
+        <div class="av-board-tab active" id="avTabAllBets" onclick="avSwitchBoardTab('ALL')">All Bets</div>
+        <div class="av-board-tab" id="avTabMyBets" onclick="avSwitchBoardTab('MY')">My Bets</div>
+        <div class="av-board-tab" id="avTabTopBets" onclick="avSwitchBoardTab('TOP')">Top Wins</div>
+      </div>
+
+      <div class="av-board-summary">
+        <span>TOTAL BETS: <strong id="avTotalBetsCount">0</strong></span>
+        <span>CASHED OUT: <strong id="avCashedOutCount" style="color: #34ce57;">0</strong></span>
+      </div>
+
+      <div class="av-board-columns">
+        <div>User</div>
+        <div>Bet ETB</div>
+        <div>Mult.</div>
+        <div>Cash out ETB</div>
+      </div>
+
+      <div class="av-bets-list" id="avBetsListContainer"></div>
+    </div>
+  </div>
+</div>
+
+<div id="profileView" class="view-section profile-view-wrap">
+  <div class="prof-top-card">
+    <div class="prof-user-row">
+      <div class="prof-avatar-info">
+        <div class="prof-avatar"><i class="fa-regular fa-user"></i></div>
+        <div>
+          <h3 id="profNameDisplay" style="font-size:16px;">LELA bet User</h3>
+          <p id="profPhoneDisplay" style="font-size:12px; color:var(--text-muted);"><i class="fa-solid fa-phone"></i> 2519********</p>
+        </div>
+      </div>
+      <button class="btn-enable-notif" onclick="openNotifModal()"><i class="fa-regular fa-bell"></i> Notifications</button>
+    </div>
+
+    <div class="wallet-boxes-grid">
+      <div class="w-box"><div class="w-box-title">Play</div><div class="w-box-val" id="profPlayBal">ETB 0.00</div></div>
+      <div class="w-box"><div class="w-box-title">Payable</div><div class="w-box-val" id="profPayBal">ETB 0.00</div></div>
+      <div class="w-box bonus-box"><div class="w-box-title">• Bonus</div><div class="w-box-val" id="profBonBal">ETB 0.00</div></div>
+    </div>
+    <p style="font-size:11px; color:var(--text-muted); line-height:1.4;">
+      Bonus funds are for sports bets only, used after Play and Payable wallets are empty.
+    </p>
+  </div>
+
+  <div class="prof-menu-list">
+    <div class="prof-menu-item" onclick="openModal('promoModal')">
+      <div class="prof-menu-left">
+        <div class="prof-menu-icon" style="color:var(--gold);"><i class="fa-solid fa-trophy"></i></div>
+        <div class="prof-menu-text"><h4>Promotions</h4><p>Tournaments, bonuses & predictor</p></div>
+      </div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
+    </div>
+    <div class="prof-menu-item" onclick="switchView('walletView', 'deposit')">
+      <div class="prof-menu-left">
+        <div class="prof-menu-icon"><i class="fa-solid fa-arrow-up-from-bracket"></i></div>
+        <div class="prof-menu-text"><h4>Deposit</h4><p>Add funds to your wallet</p></div>
+      </div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
+    </div>
+    <div class="prof-menu-item" onclick="switchView('walletView', 'withdraw')">
+      <div class="prof-menu-left">
+        <div class="prof-menu-icon"><i class="fa-solid fa-arrow-down-to-bracket"></i></div>
+        <div class="prof-menu-text"><h4>Withdraw</h4><p>Cash out your balance</p></div>
+      </div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
+    </div>
+    <div class="prof-menu-item" onclick="openModal('txHistoryModal')">
+      <div class="prof-menu-left">
+        <div class="prof-menu-icon"><i class="fa-regular fa-clock"></i></div>
+        <div class="prof-menu-text"><h4>Transactions</h4><p>View all activity</p></div>
+      </div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
+    </div>
+    <div class="prof-menu-item" onclick="openModal('myBetsModal')">
+      <div class="prof-menu-left">
+        <div class="prof-menu-icon"><i class="fa-solid fa-ticket"></i></div>
+        <div class="prof-menu-text"><h4>Bet History</h4><p>Your placed bets</p></div>
+      </div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
+    </div>
+    <div class="prof-menu-item" onclick="openModal('changePassModal')">
+      <div class="prof-menu-left">
+        <div class="prof-menu-icon"><i class="fa-solid fa-lock"></i></div>
+        <div class="prof-menu-text"><h4>Change Password</h4><p>Update your password</p></div>
+      </div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
+    </div>
+    <a href="https://t.me/Lela_support" target="_blank" class="prof-menu-item" style="text-decoration:none; color:#fff;">
+      <div class="prof-menu-left">
+        <div class="prof-menu-icon" style="color:#2aabee;"><i class="fa-brands fa-telegram"></i></div>
+        <div class="prof-menu-text"><h4>Customer Service (@Lela_support)</h4><p>Contact us on Telegram</p></div>
+      </div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
+    </a>
+    <a href="https://t.me/lela_bet" target="_blank" class="prof-menu-item" style="text-decoration:none; color:#fff;">
+      <div class="prof-menu-left">
+        <div class="prof-menu-icon" style="color:var(--gold);"><i class="fa-solid fa-bullhorn"></i></div>
+        <div class="prof-menu-text"><h4>Official Telegram Channel</h4><p>https://t.me/lela_bet</p></div>
+      </div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
+    </a>
+    <button class="btn-submit" style="background:rgba(255,71,87,0.18); border:1px solid var(--red); color:var(--red); margin-top:8px;" onclick="handleLogout()">
+      <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+    </button>
+  </div>
+</div>
+
+<div id="walletView" class="view-section profile-view-wrap">
+  <div style="margin-bottom:12px;">
+    <button class="iframe-back-btn" onclick="switchView('profileView')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+  </div>
+
+  <div class="dw-tabs">
+    <div class="dw-tab active" id="tabDepositBtn" onclick="toggleDWTab('deposit')"><i class="fa-solid fa-arrow-up-from-bracket"></i> Deposit</div>
+    <div class="dw-tab" id="tabWithdrawBtn" onclick="toggleDWTab('withdraw')"><i class="fa-solid fa-arrow-down-to-bracket"></i> Withdraw</div>
+  </div>
+
+  <div id="depositSection" class="prof-top-card">
+    <p style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Payment Methods (Copy Account Number):</p>
+
+    <div class="pay-account-box">
+      <div class="pay-acc-info">
+        <span class="pay-acc-label"><i class="fa-solid fa-mobile-screen-button" style="color:#00a8ff;"></i> Telebirr</span>
+        <span class="pay-acc-num">0967339098</span>
+      </div>
+      <button class="btn-copy-num" onclick="copyAccountNumber('0967339098', 'Telebirr')"><i class="fa-regular fa-copy"></i> Copy</button>
+    </div>
+
+    <div class="pay-account-box" style="margin-bottom:14px;">
+      <div class="pay-acc-info">
+        <span class="pay-acc-label"><i class="fa-solid fa-building-columns" style="color:#c084fc;"></i> CBE Birr</span>
+        <span class="pay-acc-num">0967339098</span>
+      </div>
+      <button class="btn-copy-num" onclick="copyAccountNumber('0967339098', 'CBE Birr')"><i class="fa-regular fa-copy"></i> Copy</button>
+    </div>
+
+    <!-- 15-Minute Countdown Box -->
+    <div id="depositCountdownBox" class="countdown-alert-box">
+      <div class="countdown-timer-text"><i class="fa-regular fa-clock"></i> <span id="depositTimerDisplay">15:00</span></div>
+      <div class="countdown-warning-desc">
+        ⚠️ Please complete your payment and upload the screenshot within 15 minutes. We are not responsible for any deposits submitted after the 15-minute timer expires.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>DEPOSIT AMOUNT (ETB)</label>
+      <div class="input-wrap">
+        <span style="color:var(--text-muted); font-weight:800; margin-right:8px;">ETB</span>
+        <input type="number" id="depAmountInput" placeholder="Enter amount (min 50)" oninput="startDepositCountdown()">
+      </div>
+      <div class="amount-presets">
+        <div class="amt-chip" onclick="setDepAmt(50)">50</div>
+        <div class="amt-chip" onclick="setDepAmt(100)">100</div>
+        <div class="amt-chip" onclick="setDepAmt(250)">250</div>
+        <div class="amt-chip" onclick="setDepAmt(500)">500</div>
+        <div class="amt-chip" onclick="setDepAmt(1000)">1,000</div>
+        <div class="amt-chip" onclick="setDepAmt(5000)">5,000</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Transaction ID / Reference Number</label>
+      <div class="input-wrap"><input type="text" id="depTxIdInput" placeholder="e.g. BL89X21K9"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Upload Receipt Screenshot</label>
+      <div class="native-file-box">
+        <input type="file" id="depScreenshotFile" accept="image/*" onchange="previewScreenshot(this)">
+      </div>
+      <img id="depScreenshotPreview" style="display:none; width:100%; max-height:150px; object-fit:contain; margin-top:8px; border-radius:8px; border:1px solid var(--border);">
+    </div>
+
+    <button class="btn-submit" onclick="submitDepositRequest()">Submit Deposit</button>
+
+    <div id="depositGreenAlert" class="status-banner-box warning">
+      <i class="fa-solid fa-hourglass-half" style="font-size:18px;"></i><br>
+      Submitted! Please wait a moment while the admin verifies your deposit (Pending)
+    </div>
+
+    <h4 style="margin-top:18px; font-size:14px;"><i class="fa-regular fa-clock"></i> Deposit History</h4>
+    <div id="userDepositHistoryList" style="font-size:12px; color:var(--text-muted); margin-top:8px;">No deposits yet</div>
+  </div>
+
+  <div id="withdrawSection" class="prof-top-card" style="display:none;">
+    <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px;">
+      <span>Withdraw via <strong>Telebirr / CBE Birr</strong></span>
+      <span style="color:var(--green);">Available: <strong id="wdAvailBal">ETB 0.00</strong></span>
+    </div>
+    <div class="form-group">
+      <label>Amount (ETB)</label>
+      <div class="input-wrap"><input type="number" id="wdAmountInput" placeholder="Enter withdrawal amount (min 50)"></div>
+    </div>
+    <div class="form-group">
+      <label>Full name on your account</label>
+      <div class="input-wrap"><input type="text" id="wdFullNameInput" placeholder="Enter full name"></div>
+    </div>
+    <div class="form-group">
+      <label>Phone number</label>
+      <div class="input-wrap"><input type="tel" id="wdPhoneInput" placeholder="09xxxxxxxx"></div>
+    </div>
+    <button class="btn-submit" onclick="submitWithdrawRequest()">Request Withdrawal</button>
+
+    <div id="withdrawGreenAlert" class="status-banner-box warning">
+      <i class="fa-solid fa-hourglass-half" style="font-size:18px;"></i><br>
+      Withdrawal request submitted! Please wait for admin verification (Pending)
+    </div>
+
+    <h4 style="margin-top:18px; font-size:14px;"><i class="fa-regular fa-clock"></i> Withdrawal History</h4>
+    <div id="userWithdrawHistoryList" style="font-size:12px; color:var(--text-muted); margin-top:8px;">No withdrawals yet</div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="https://t.me/Lela_support" target="_blank">Customer Service</a>
+    <a href="https://t.me/lela_bet" target="_blank">Telegram Channel</a>
+    <a onclick="openInfoModal('Privacy Policy', 'Your personal information and account details are strictly protected.')">Privacy Policy</a>
+    <a onclick="openInfoModal('Terms of Use', '18+ only. Please play responsibly.')">Terms of Use</a>
+  </div>
+  <p class="footer-disclaimer">
+    Gamble responsibly. Betting should be entertaining, not a way to make money. Only bet what you can afford to lose.<br><br>
+    <strong>18+ only. Play responsibly.</strong>
+  </p>
+  <div>
+    <a href="https://t.me/Lela_support" target="_blank" class="btn-support">
+      <i class="fa-regular fa-paper-plane"></i> Customer Service (@Lela_support)
+    </a>
+    <a href="https://t.me/lela_bet" target="_blank" class="btn-support">
+      <i class="fa-brands fa-telegram"></i> Channel (@lela_bet)
+    </a>
+  </div>
+  <div class="footer-copy">© 2026 LELA bet</div>
+</footer>
+
+<a href="https://t.me/Lela_support" target="_blank" class="floating-tg" title="Customer Service (@Lela_support)">
+  <i class="fa-solid fa-paper-plane"></i>
+</a>
+
+<div class="betslip-bar" onclick="openModal('betSlipModal')">
+  <div class="betslip-bar-left">
+    <i class="fa-solid fa-receipt" style="color:var(--purple-hover);"></i>
+    <span>Bet Slip</span>
+    <span class="slip-count" id="barSlipCount">0</span>
+  </div>
+  <i class="fa-solid fa-chevron-up" style="color:var(--text-muted);"></i>
+</div>
+
+<nav class="bottom-nav">
+  <div class="nav-item active" onclick="navClick('home', this)">
+    <i class="fa-solid fa-house"></i>
+    <span>Home</span>
+  </div>
+  <div class="nav-item" onclick="navClick('games', this)">
+    <i class="fa-solid fa-gamepad"></i>
+    <span>Games</span>
+  </div>
+  <div class="nav-item" onclick="openModal('betSlipModal')">
+    <div class="nav-center-btn"><i class="fa-solid fa-ticket"></i></div>
+  </div>
+  <div class="nav-item" onclick="navClick('bets', this)">
+    <i class="fa-solid fa-list-check"></i>
+    <span>Bets</span>
+  </div>
+  <div class="nav-item" onclick="navClick('profile', this)">
+    <i class="fa-regular fa-user"></i>
+    <span>Profile</span>
+  </div>
+</nav>
+
+<div class="side-drawer" id="sideDrawer">
+  <div class="drawer-top">
+    <div class="logo-badge">LELA bet</div>
+    <button class="modal-close" style="position:static;" onclick="toggleDrawer()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <div class="drawer-sec-title"><span>Top Leagues</span><span>10</span></div>
+  <div class="drawer-row" onclick="toggleDrawer(); switchView('homeView')"><div class="drawer-row-left"><span>🏴󠁧󠁢󠁥󠁮󠁧󠁿</span> Premier League</div><i class="fa-solid fa-chevron-right"></i></div>
+  <div class="drawer-row" onclick="toggleDrawer(); switchView('homeView')"><div class="drawer-row-left"><span>🇩🇪</span> Bundesliga</div><i class="fa-solid fa-chevron-right"></i></div>
+  <div class="drawer-row" onclick="toggleDrawer(); switchView('homeView')"><div class="drawer-row-left"><span>🇳🇱</span> Eredivisie</div><i class="fa-solid fa-chevron-right"></i></div>
+  <div class="drawer-row" onclick="toggleDrawer(); switchView('homeView')"><div class="drawer-row-left"><span>🇪🇸</span> La Liga</div><i class="fa-solid fa-chevron-right"></i></div>
+  <div class="drawer-row" onclick="toggleDrawer(); switchView('homeView')"><div class="drawer-row-left"><span>🇵🇹</span> Primeira Liga</div><i class="fa-solid fa-chevron-right"></i></div>
+  <div class="drawer-row" onclick="toggleDrawer(); switchView('homeView')"><div class="drawer-row-left"><span>🇫🇷</span> Ligue 1</div><i class="fa-solid fa-chevron-right"></i></div>
+  <div class="drawer-row" onclick="toggleDrawer(); switchView('homeView')"><div class="drawer-row-left"><span>🇮🇹</span> Serie A</div><i class="fa-solid fa-chevron-right"></i></div>
+  <div class="drawer-row" onclick="toggleDrawer(); switchView('homeView')"><div class="drawer-row-left"><span>🌍</span> UEFA Champions League</div><i class="fa-solid fa-chevron-right"></i></div>
+
+  <div class="drawer-sec-title"><span>SPORTS & GAMES</span></div>
+  <div class="drawer-row" onclick="toggleDrawer(); switchView('homeView')"><div class="drawer-row-left"><i class="fa-solid fa-futbol"></i> Football</div></div>
+  <div class="drawer-row" onclick="toggleDrawer(); switchView('gamesView')"><div class="drawer-row-left"><i class="fa-solid fa-gamepad" style="color:var(--purple-hover);"></i> All Games</div></div>
+  <div class="drawer-row" onclick="toggleDrawer(); openModal('promoModal')"><div class="drawer-row-left"><i class="fa-solid fa-gift" style="color:var(--gold);"></i> Bonuses</div></div>
+  <div class="drawer-row" onclick="toggleDrawer(); openInfoModal('FAQ & How to Play', '1. Register an account 2. Deposit via Telebirr or CBE Birr 3. Pick your favorite games or matches and win!')"><div class="drawer-row-left"><i class="fa-regular fa-circle-question"></i> FAQ / How to play</div></div>
+  <a href="https://t.me/Lela_support" target="_blank" class="drawer-row" style="text-decoration:none;"><div class="drawer-row-left"><i class="fa-brands fa-telegram" style="color:#2aabee;"></i> Customer Service (@Lela_support)</div></a>
+  <a href="https://t.me/lela_bet" target="_blank" class="drawer-row" style="text-decoration:none;"><div class="drawer-row-left"><i class="fa-solid fa-bullhorn" style="color:var(--gold);"></i> Telegram Channel (@lela_bet)</div></a>
+</div>
+
+<div class="modal-backdrop" id="deleteConfirmModal" style="z-index: 320;">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('deleteConfirmModal')"><i class="fa-solid fa-xmark"></i></button>
+    <div class="auth-header">
+      <div class="auth-icon-box" style="background:rgba(255,71,87,0.2); color:var(--red);"><i class="fa-solid fa-trash-can"></i></div>
+      <h3 style="color:var(--red);">Confirm Delete</h3>
+      <p id="deleteTargetLabel" style="font-size:12px; color:var(--text-muted); margin-top:4px;">Enter admin password to delete</p>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <div class="input-wrap"><i class="fa-solid fa-lock"></i><input type="password" id="deletePassInput" placeholder="••••••••"></div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <button class="btn-submit" style="background:var(--bg-pill);" onclick="closeModal('deleteConfirmModal')">Cancel</button>
+      <button class="btn-submit" style="background:var(--red);" onclick="executeProtectedDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Game Settings / Edit Modal (Triggered from Gear Icon) -->
+<div class="modal-backdrop" id="editGameModal" style="z-index: 310;">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('editGameModal')"><i class="fa-solid fa-xmark"></i></button>
+    <div class="auth-header">
+      <div class="auth-icon-box"><i class="fa-solid fa-gear"></i></div>
+      <h3 style="color:var(--gold);">Game Settings (Edit)</h3>
+      <p style="font-size:12px; color:var(--text-muted);">Update game name, URL, photo, or delete game</p>
+    </div>
+
+    <div class="form-group">
+      <label>Game Name</label>
+      <div class="input-wrap"><input type="text" id="editGameNameInput" placeholder="Game Name"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Category</label>
+      <div class="input-wrap">
+        <select id="editGameCatInput">
+          <option value="Crash Games">Crash Games</option>
+          <option value="Keno & Lottery">Keno & Lottery</option>
+          <option value="Virtual Sports">Virtual Sports</option>
+          <option value="Instant Win">Instant Win</option>
+          <option value="Slots">Slots</option>
+          <option value="Live Casino">Live Casino</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Provider</label>
+      <div class="input-wrap"><input type="text" id="editGameProvInput" placeholder="e.g. Spribe, InOut"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Game URL (Link)</label>
+      <div class="input-wrap"><input type="url" id="editGameUrlInput" placeholder="https://..."></div>
+    </div>
+
+    <div class="form-group">
+      <label>Update Game Photo</label>
+      <div class="native-file-box">
+        <input type="file" id="editGamePhotoFile" accept="image/*" onchange="handleEditGamePhotoSelect(this)">
+      </div>
+      <img id="editGamePhotoPreview" style="display:none; width:100%; max-height:120px; object-fit:contain; margin-top:8px; border-radius:8px; border:1px solid var(--border);">
+    </div>
+
+    <button class="btn-submit" onclick="saveEditedGame()"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+
+    <button class="btn-submit" style="background:rgba(255,71,87,0.18); border:1px solid var(--red); color:var(--red); margin-top:10px;" onclick="deleteEditedGame()">
+      <i class="fa-solid fa-trash"></i> Delete Game
+    </button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="loginModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('loginModal')"><i class="fa-solid fa-xmark"></i></button>
+    <div class="auth-header">
+      <div class="auth-icon-box"><i class="fa-solid fa-gamepad"></i></div>
+      <h2 style="color:var(--purple-hover);">LELA bet</h2>
+      <p>Sign in to your account</p>
+    </div>
+    <div class="form-group">
+      <label>Phone Number or Email</label>
+      <div class="input-wrap"><i class="fa-solid fa-phone"></i><input type="text" id="loginPhone" placeholder="09xxxxxxxx or email"></div>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <div class="input-wrap"><i class="fa-solid fa-lock"></i><input type="password" id="loginPass" placeholder="••••••••"></div>
+    </div>
+    <button class="btn-submit" onclick="handleLogin()">Sign In</button>
+    <div style="text-align:center; margin-top:14px; font-size:13px; color:var(--text-muted);">
+      Don't have an account? <span style="color:var(--purple-hover); font-weight:700; cursor:pointer;" onclick="closeModal('loginModal'); openModal('registerModal')">Create one</span>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="registerModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('registerModal')"><i class="fa-solid fa-xmark"></i></button>
+    <div class="auth-header">
+      <div class="auth-icon-box"><i class="fa-solid fa-gamepad"></i></div>
+      <h2 style="color:var(--purple-hover);">LELA bet</h2>
+      <p>Create your account and start playing</p>
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <div class="input-wrap"><i class="fa-solid fa-phone"></i><input type="tel" id="regPhone" placeholder="09xxxxxxxx or 07xxxxxxxx"></div>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <div class="input-wrap"><i class="fa-solid fa-lock"></i><input type="password" id="regPass" placeholder="••••••••"></div>
+    </div>
+    <div class="form-group">
+      <label>Confirm Password</label>
+      <div class="input-wrap"><i class="fa-solid fa-lock"></i><input type="password" id="regPassConfirm" placeholder="••••••••"></div>
+    </div>
+    <button class="btn-submit" onclick="handleRegister()">Create Account</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="changePassModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('changePassModal')"><i class="fa-solid fa-xmark"></i></button>
+    <h3 style="margin-bottom:14px;"><i class="fa-solid fa-lock" style="color:var(--purple-hover);"></i> Change Password</h3>
+    <div class="form-group">
+      <label>Current Password</label>
+      <div class="input-wrap"><input type="password" id="cpOldPass" placeholder="Enter current password"></div>
+    </div>
+    <div class="form-group">
+      <label>New Password</label>
+      <div class="input-wrap"><input type="password" id="cpNewPass" placeholder="At least 6 characters"></div>
+    </div>
+    <div class="form-group">
+      <label>Confirm New Password</label>
+      <div class="input-wrap"><input type="password" id="cpConfirmPass" placeholder="Re-enter new password"></div>
+    </div>
+    <button class="btn-submit" onclick="handleChangePassword()">Update Password</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="betSlipModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('betSlipModal')"><i class="fa-solid fa-xmark"></i></button>
+    <h3 style="font-size:16px; margin-bottom:12px;"><i class="fa-solid fa-receipt" style="color:var(--purple-hover);"></i> Bet Slip <span class="slip-count" id="modalSlipCount">0</span></h3>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px;">
+      <button class="filter-chip purple-active" onclick="switchSlip(1, this)">Slip 1</button>
+      <button class="filter-chip" onclick="switchSlip(2, this)">Slip 2</button>
+      <button class="filter-chip" onclick="switchSlip(3, this)">Slip 3</button>
+    </div>
+    <div id="slipItemsList"></div>
+    <div id="slipStakeArea" style="display:none; margin-top:10px;">
+      <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:8px;">
+        <span>Total Odds:</span><strong id="totalOddsVal" style="color:var(--gold);">1.00</strong>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <input type="number" id="betStakeInput" value="20" min="10" style="flex:1; background:var(--bg-input); border:1px solid var(--border); color:#fff; padding:10px; border-radius:8px;" oninput="updatePotentialWin()">
+        <button style="background:var(--green); color:#08120e; border:none; padding:0 16px; border-radius:8px; font-weight:800;" onclick="placeBet()">Place Bet</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:13px; color:var(--green); margin-top:8px;">
+        <span>Possible Win:</span><strong id="possibleWinVal">ETB 0.00</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="timeModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('timeModal')"><i class="fa-solid fa-xmark"></i></button>
+    <h4 style="margin-bottom:10px;">Select Time</h4>
+    <div class="drawer-row" onclick="setTimeFilter('30D')">30D (Next 30 Days)</div>
+    <div class="drawer-row" onclick="setTimeFilter('Today')">Today</div>
+    <div class="drawer-row" onclick="setTimeFilter('Tomorrow')">Tomorrow</div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="dateModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('dateModal')"><i class="fa-solid fa-xmark"></i></button>
+    <h4 style="margin-bottom:10px;">Pick Date</h4>
+    <div class="input-wrap"><input type="date" onchange="document.getElementById('selectedDateLabel').innerText=this.value; closeModal('dateModal');"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="txHistoryModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('txHistoryModal')"><i class="fa-solid fa-xmark"></i></button>
+    <h3 style="margin-bottom:12px;">Transaction History</h3>
+    <div id="txListBody" style="font-size:12px; color:var(--text-muted);">No transactions yet</div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="myBetsModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('myBetsModal')"><i class="fa-solid fa-xmark"></i></button>
+    <h3 style="margin-bottom:12px;">Bet History</h3>
+    <div id="myBetsList" style="font-size:12px; color:var(--text-muted);">No bets found</div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="notifModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('notifModal')"><i class="fa-solid fa-xmark"></i></button>
+    <h3 style="margin-bottom:12px;">Notifications</h3>
+    <div id="notifListContainer" style="font-size:13px; color:var(--text-muted);">No notifications yet</div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="promoModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('promoModal')"><i class="fa-solid fa-xmark"></i></button>
+    <h3 style="color:var(--gold); margin-bottom:10px;">Bonuses & Promotions</h3>
+    <div class="admin-section"><h4>🎁 20 Birr Free Bet</h4><p style="font-size:12px;">Welcome bonus for newly registered users.</p></div>
+    <div class="admin-section"><h4>🚀 Up to 100% Extra Winning Bonus</h4><p style="font-size:12px;">Extra payout boost when selecting 3 or more matches.</p></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="infoModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('infoModal')"><i class="fa-solid fa-xmark"></i></button>
+    <h3 id="infoModalTitle" style="color:var(--gold); margin-bottom:10px;"></h3>
+    <p id="infoModalBody" style="font-size:13px; line-height:1.6;"></p>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="adminLoginModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('adminLoginModal')"><i class="fa-solid fa-xmark"></i></button>
+    <h3 style="color:var(--gold); margin-bottom:12px;"><i class="fa-solid fa-shield-halved"></i> Private Admin Access</h3>
+    <div class="form-group">
+      <label>Enter Secret Password</label>
+      <div class="input-wrap"><input type="password" id="adminPassInput" placeholder="••••••••"></div>
+    </div>
+    <button class="btn-submit" onclick="verifyAdmin()">Unlock Admin</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="adminPanelModal">
+  <div class="modal-card" style="max-width:480px;">
+    <button class="modal-close" onclick="closeModal('adminPanelModal')"><i class="fa-solid fa-xmark"></i></button>
+    <h3 style="color:var(--gold); margin-bottom:14px;"><i class="fa-solid fa-sliders"></i> LELA bet Admin Panel</h3>
+
+    <div class="admin-section">
+      <h4>0. Telegram Channel & Support Settings</h4>
+      <div class="form-group">
+        <label style="font-size:11px;">Receipt Channel Username / Link</label>
+        <div class="input-wrap"><input type="text" id="admTgChannel" value="@lela_bet"></div>
+      </div>
+      <div class="form-group">
+        <label style="font-size:11px;">Bot Token (Forward receipts directly to @lela_bet)</label>
+        <div class="input-wrap"><input type="text" id="admTgBotToken" placeholder="123456789:ABCdef..."></div>
+      </div>
+      <div class="form-group">
+        <label style="font-size:11px;">Customer Service Link</label>
+        <div class="input-wrap"><input type="text" id="admSupportLink" value="https://t.me/Lela_support"></div>
+      </div>
+      <button class="btn-submit" onclick="saveTelegramSettings()">Save Telegram Settings</button>
+      <div id="admTgStatus" class="status-banner-box success"></div>
+    </div>
+
+    <div class="admin-section">
+      <h4>1. Deposit Requests</h4>
+      <div id="admDepositsList" style="font-size:12px; color:var(--text-muted);">No deposit requests</div>
+    </div>
+
+    <div class="admin-section">
+      <h4>2. Withdrawal Requests</h4>
+      <div id="admWithdrawsList" style="font-size:12px; color:var(--text-muted);">No withdrawal requests</div>
+    </div>
+
+    <div class="admin-section">
+      <h4>3. Add & Manage Games</h4>
+      <div class="form-group"><div class="input-wrap"><input type="text" id="admGameName" placeholder="Game Name (e.g. Chicken Road)"></div></div>
+      <div class="form-group">
+        <div class="input-wrap">
+          <select id="admGameCat">
+            <option value="Crash Games">Crash Games</option>
+            <option value="Keno & Lottery">Keno & Lottery</option>
+            <option value="Virtual Sports">Virtual Sports</option>
+            <option value="Instant Win">Instant Win</option>
+            <option value="Slots">Slots</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><div class="input-wrap"><input type="text" id="admGameProv" placeholder="Provider (Spribe, InOut...)"></div></div>
+      <div class="form-group"><div class="input-wrap"><input type="url" id="admGameUrl" placeholder="Game URL (Opens inside game frame)"></div></div>
+      <div class="form-group">
+        <label style="font-size:12px;">Choose Game Photo</label>
+        <div class="native-file-box">
+          <input type="file" id="admGameFile" accept="image/*" onchange="handleAdminFileSelect(this, 'game')">
+        </div>
+        <img id="admGamePreview" style="display:none; width:100%; max-height:110px; object-fit:contain; margin-top:6px; border-radius:8px;">
+      </div>
+      <button class="btn-submit" onclick="adminAddGame()">Add Game</button>
+      <div id="admGameStatus" class="status-banner-box success"></div>
+      <div id="admGamesList" style="margin-top:8px;"></div>
+    </div>
+
+    <div class="admin-section">
+      <h4>4. Add Banner & Photo</h4>
+      <div class="form-group"><div class="input-wrap"><input type="text" id="admBanTitle" placeholder="Banner Title (optional)"></div></div>
+      <div class="form-group"><div class="input-wrap"><input type="text" id="admBanSub" placeholder="Subtitle (optional)"></div></div>
+      <div class="form-group">
+        <label style="font-size:12px;">Choose Banner Photo</label>
+        <div class="native-file-box">
+          <input type="file" id="admBanFile" accept="image/*" onchange="handleAdminFileSelect(this, 'banner')">
+        </div>
+        <img id="admBanPreview" style="display:none; width:100%; max-height:110px; object-fit:contain; margin-top:6px; border-radius:8px;">
+      </div>
+      <button class="btn-submit" onclick="adminAddBanner()">Post Banner</button>
+      <div id="admBannerStatus" class="status-banner-box success"></div>
+      <div id="admBannersList" style="margin-top:8px;"></div>
+    </div>
+
+    <div class="admin-section">
+      <h4>5. Send Notification & Photo</h4>
+      <div class="form-group"><div class="input-wrap"><input type="text" id="admNotifText" placeholder="Write notification message..."></div></div>
+      <div class="form-group">
+        <label style="font-size:12px;">Choose Notification Photo (optional)</label>
+        <div class="native-file-box">
+          <input type="file" id="admNotifFile" accept="image/*" onchange="handleAdminFileSelect(this, 'notif')">
+        </div>
+        <img id="admNotifPreview" style="display:none; width:100%; max-height:110px; object-fit:contain; margin-top:6px; border-radius:8px;">
+      </div>
+      <button class="btn-submit" onclick="adminSendNotif()">Send Notification</button>
+      <div id="admNotifStatus" class="status-banner-box success"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // 1. UNIFIED WALLET SYSTEM (Syncs Main Website, Aviator & Chicken Road)
+  // =========================================================================
+  const LelaWallet = (function () {
+    const USER_KEY = 'lb_current_user';
+    const USERS_LIST_KEY = 'lb_users';
+    const SHARED_BAL_KEYS = ['lela_bet_balance', 'user_balance', 'wallet_balance', 'balance'];
+    const SHARED_USER_KEY = 'lela_bet_username';
+    let inMemoryBalance = 0;
+    let listeners = [];
+
+    function syncSharedStorage(bal, phoneStr) {
+      const formatted = bal.toFixed(2);
+      try {
+        SHARED_BAL_KEYS.forEach(k => localStorage.setItem(k, formatted));
+        if (phoneStr) localStorage.setItem(SHARED_USER_KEY, phoneStr);
+      } catch (e) {}
+    }
+
+    function getBalance() {
+      try {
+        const rawUser = localStorage.getItem(USER_KEY);
+        if (rawUser) {
+          const user = JSON.parse(rawUser);
+          inMemoryBalance = Math.max(0, parseFloat(user.balance) || 0);
+          syncSharedStorage(inMemoryBalance, user.phone || 'LELA User');
+          return inMemoryBalance;
+        }
+        const sharedVal = localStorage.getItem('lela_bet_balance');
+        if (sharedVal !== null && !isNaN(parseFloat(sharedVal))) {
+          inMemoryBalance = Math.max(0, parseFloat(sharedVal));
+          return inMemoryBalance;
+        }
+      } catch (e) {}
+      return inMemoryBalance;
+    }
+
+    function saveBalance(newBalance) {
+      const cleanBalance = Math.max(0, parseFloat(Number(newBalance).toFixed(2)));
+      inMemoryBalance = cleanBalance;
+      let activePhone = 'LELA User';
+
+      try {
+        const rawUser = localStorage.getItem(USER_KEY);
+        if (rawUser) {
+          const user = JSON.parse(rawUser);
+          user.balance = cleanBalance;
+          activePhone = user.phone || activePhone;
+          localStorage.setItem(USER_KEY, JSON.stringify(user));
+
+          if (typeof currentUser !== 'undefined' && currentUser && currentUser.phone === user.phone) {
+            currentUser.balance = cleanBalance;
+          }
+
+          const rawList = localStorage.getItem(USERS_LIST_KEY);
+          if (rawList) {
+            const usersList = JSON.parse(rawList);
+            const idx = usersList.findIndex(u => u.phone === user.phone);
+            if (idx !== -1) {
+              usersList[idx].balance = cleanBalance;
+              localStorage.setItem(USERS_LIST_KEY, JSON.stringify(usersList));
+              if (typeof users !== 'undefined') users = usersList;
+            }
+          }
+        }
+      } catch (e) {}
+
+      syncSharedStorage(cleanBalance, activePhone);
+
+      const iframe = document.getElementById('gameIframeEl');
+      if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage({ type: 'SYNC_BALANCE', balance: cleanBalance }, '*');
+        iframe.contentWindow.postMessage({ type: 'SET_BALANCE', balance: cleanBalance }, '*');
+      }
+
+      const avBalEl = document.getElementById('avBalanceDisplay');
+      if (avBalEl) avBalEl.innerText = cleanBalance.toFixed(2) + ' ETB';
+
+      const iframeBalEl = document.getElementById('iframeGameBal');
+      if (iframeBalEl) iframeBalEl.innerText = 'ETB ' + cleanBalance.toFixed(2);
+
+      notifyListeners(cleanBalance);
+      if (typeof updateAuthUI === 'function') updateAuthUI();
+      return cleanBalance;
+    }
+
+    function deductBet(amount) {
+      const bet = parseFloat(amount);
+      const current = getBalance();
+      if (isNaN(bet) || bet <= 0) return { success: false, message: 'Please enter a valid amount' };
+      if (current < bet) return { success: false, message: 'Insufficient balance!' };
+      const updated = saveBalance(current - bet);
+      return { success: true, balance: updated };
+    }
+
+    function addWinnings(amount) {
+      const win = parseFloat(amount);
+      if (isNaN(win) || win <= 0) return getBalance();
+      return saveBalance(getBalance() + win);
+    }
+
+    function onBalanceChange(callback) {
+      if (typeof callback === 'function') {
+        listeners.push(callback);
+        callback(getBalance());
+      }
+    }
+
+    function notifyListeners(bal) {
+      listeners.forEach(cb => cb(bal));
+    }
+
+    window.addEventListener('message', (event) => {
+      if (!event.data || !event.data.type) return;
+      const iframe = document.getElementById('gameIframeEl');
+
+      if (event.data.type === 'GET_BALANCE') {
+        const bal = getBalance();
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage({ type: 'SYNC_BALANCE', balance: bal }, '*');
+          iframe.contentWindow.postMessage({ type: 'SET_BALANCE', balance: bal }, '*');
+        }
+      }
+
+      if (event.data.type === 'DEDUCT_BET') {
+        const res = deductBet(event.data.amount);
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage({
+            type: 'BET_RESULT',
+            requestId: event.data.requestId || null,
+            success: res.success,
+            balance: getBalance(),
+            message: res.message || ''
+          }, '*');
+        }
+      }
+
+      if (event.data.type === 'ADD_WINNINGS') {
+        const updated = addWinnings(event.data.amount);
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage({ type: 'SYNC_BALANCE', balance: updated }, '*');
+        }
+      }
+
+      if (event.data.type === 'UPDATE_PARENT_BALANCE' || event.data.type === 'SET_BALANCE') {
+        if (typeof event.data.balance !== 'undefined') {
+          saveBalance(event.data.balance);
+        }
+      }
+
+      if (event.data.type === 'CLOSE_GAME') {
+        if (typeof event.data.balance !== 'undefined') {
+          saveBalance(event.data.balance);
+        }
+        closeIframeGame();
+      }
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === USER_KEY || SHARED_BAL_KEYS.includes(event.key)) {
+        const bal = getBalance();
+        if (typeof currentUser !== 'undefined' && currentUser) {
+          currentUser.balance = bal;
+        }
+        notifyListeners(bal);
+        if (typeof updateAuthUI === 'function') updateAuthUI();
+      }
+    });
+
+    return { getBalance, saveBalance, deductBet, addWinnings, onBalanceChange };
+  })();
+
+  const defaultBanners = [
+    { id: 1, title: 'Instant Deposit & Withdrawal!', sub: 'Fast Cash In & Cash Out via Telebirr & CBE Birr', img: '' },
+    { id: 2, title: 'Casino Cash Back 15%', sub: 'Get cashback on all Crash & Slot games', img: '' },
+    { id: 3, title: 'Multi-Bet Boost up to 500%', sub: 'Combine matches and boost your winnings!', img: '' }
+  ];
+
+  const defaultGames = [
+    { id: 1, name: 'Aviator', cat: 'Crash Games', prov: 'Spribe', builtIn: 'aviator', url: '', color: 'linear-gradient(135deg,#b71540,#eb2f06)', icon: 'fa-plane-up', img: '' },
+    { id: 2, name: 'Chicken Road', cat: 'Crash Games', prov: 'InOut', url: '', color: 'linear-gradient(135deg,#e67e22,#f39c12)', icon: 'fa-feather-pointed', img: '' },
+    { id: 3, name: 'Crash X', cat: 'Crash Games', prov: 'Turbo Games', builtIn: 'aviator', url: '', color: 'linear-gradient(135deg,#006266,#12cbc4)', icon: 'fa-chart-line', img: '' },
+    { id: 4, name: 'JetX', cat: 'Crash Games', prov: 'Smartsoft', builtIn: 'aviator', url: '', color: 'linear-gradient(135deg,#1e3799,#4a69bd)', icon: 'fa-rocket', img: '' },
+    { id: 5, name: 'Fast Keno', cat: 'Keno & Lottery', prov: 'Keno', url: '', color: 'linear-gradient(135deg,#6F1E51,#B53471)', icon: 'fa-ticket', img: '' },
+    { id: 6, name: '16 Coins', cat: 'Instant Win', prov: 'Wazdan', url: '', color: 'linear-gradient(135deg,#009432,#A3CB38)', icon: 'fa-coins', img: '' },
+    { id: 7, name: '2021 Hit Slot', cat: 'Slots', prov: 'Endorphina', url: '', color: 'linear-gradient(135deg,#EA2027,#EE5A24)', icon: 'fa-7', img: '' }
+  ];
+
+  const sampleMatches = [
+    { id: 101, sport: 'Football', league: 'Spain • La Liga [1]', time: '04/12 23:00', timeTag: 'Today', top: true, home: 'Alaves', away: 'Espanyol', more: '+977', odds: [2.35, 3.10, 3.25] },
+    { id: 102, sport: 'Football', league: 'Germany • Bundesliga [1]', time: '04/12 22:30', timeTag: 'Today', top: true, home: 'Bayern Munchen', away: 'SC Paderborn 07', more: '+907', odds: [1.12, 8.29, 11.7] },
+    { id: 103, sport: 'Football', league: 'Italy • Serie A [1]', time: '04/12 22:45', timeTag: 'Today', top: true, home: 'Bologna', away: 'AS Roma', more: '+936', odds: [4.29, 3.41, 1.71] },
+    { id: 104, sport: 'Football', league: 'France • Ligue 1 [1]', time: '04/12 22:45', timeTag: 'Today', top: true, home: 'Toulouse', away: 'Paris Saint Germain', more: '+947', odds: [5.85, 4.68, 1.37] },
+    { id: 105, sport: 'Basketball', league: 'USA • NBA', time: '05/12 03:30', timeTag: '30D', top: true, home: 'LA Lakers', away: 'Boston Celtics', more: '+210', odds: [1.95, 14.5, 1.88] },
+    { id: 106, sport: 'Tennis', league: 'ATP • Madrid Open', time: '05/12 14:00', timeTag: 'Tomorrow', top: false, home: 'C. Alcaraz', away: 'J. Sinner', more: '+85', odds: [1.80, 12.0, 2.02] }
+  ];
+
+  let banners = JSON.parse(localStorage.getItem('lb_banners')) || defaultBanners;
+  let games = JSON.parse(localStorage.getItem('lb_games')) || defaultGames;
+
+  let gamesMigrated = false;
+  games = games.map(g => {
+    const lowName = (g.name || '').toLowerCase();
+    if ((lowName.includes('aviator') || lowName === 'jetx' || lowName === 'crash x') && (!g.url || g.url.includes('yonikende-pixel.github.io/Aviator1'))) {
+      gamesMigrated = true;
+      return { ...g, builtIn: 'aviator', url: '' };
+    }
+    return g;
+  });
+  if (gamesMigrated) {
+    localStorage.setItem('lb_games', JSON.stringify(games));
+  }
+
+  let users = JSON.parse(localStorage.getItem('lb_users')) || [];
+  let currentUser = JSON.parse(localStorage.getItem('lb_current_user')) || null;
+  let notifications = JSON.parse(localStorage.getItem('lb_notifs')) || [{ text: 'Welcome to LELA bet!', img: '' }];
+  let deposits = JSON.parse(localStorage.getItem('lb_deposits')) || [];
+  let withdrawals = JSON.parse(localStorage.getItem('lb_withdrawals')) || [];
+  let placedBets = JSON.parse(localStorage.getItem('lb_bets')) || [];
+  let tgConfig = JSON.parse(localStorage.getItem('lb_tg_config')) || {
+    channel: '@lela_bet',
+    channelUrl: 'https://t.me/lela_bet',
+    botToken: '',
+    supportLink: 'https://t.me/Lela_support'
+  };
+
+  let activeBannerIdx = 0;
+  let currentGameFilter = 'Top';
+  let currentSport = 'Football';
+  let currentTimeFilter = 'Today';
+  let onlyTopMatches = false;
+  let activeSlipNum = 1;
+  let slips = { 1: [], 2: [], 3: [] };
+  let logoTapCount = 0;
+  let currentScreenshotBase64 = '';
+  let adminSelectedImages = { game: '', banner: '', notif: '' };
+  let pendingDeleteAction = null;
+
+  // Game Settings Edit State
+  let editingGameIndex = -1;
+  let editingGamePhotoBase64 = '';
+
+  // 15-Minute Countdown Timer State
+  let depositCountdownInterval = null;
+  let depositCountdownSeconds = 15 * 60;
+
+  function startDepositCountdown() {
+    const box = document.getElementById('depositCountdownBox');
+    const display = document.getElementById('depositTimerDisplay');
+    if (!box || !display) return;
+    box.style.display = 'block';
+
+    if (depositCountdownInterval) return; // Already running
+
+    depositCountdownSeconds = 15 * 60;
+    updateCountdownDisplay();
+
+    depositCountdownInterval = setInterval(() => {
+      depositCountdownSeconds--;
+      if (depositCountdownSeconds <= 0) {
+        clearInterval(depositCountdownInterval);
+        depositCountdownInterval = null;
+        display.innerText = '00:00 (EXPIRED)';
+        display.style.color = 'var(--red)';
+        return;
+      }
+      updateCountdownDisplay();
+    }, 1000);
+  }
+
+  function resetDepositCountdown() {
+    if (depositCountdownInterval) {
+      clearInterval(depositCountdownInterval);
+      depositCountdownInterval = null;
+    }
+    depositCountdownSeconds = 15 * 60;
+    const box = document.getElementById('depositCountdownBox');
+    const display = document.getElementById('depositTimerDisplay');
+    if (display) {
+      display.innerText = '15:00';
+      display.style.color = 'var(--gold)';
+    }
+    if (box) box.style.display = 'none';
+  }
+
+  function updateCountdownDisplay() {
+    const display = document.getElementById('depositTimerDisplay');
+    if (!display) return;
+    const mins = Math.floor(depositCountdownSeconds / 60);
+    const secs = depositCountdownSeconds % 60;
+    display.innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }
+
+  function requestProtectedDelete(label, callback) {
+    pendingDeleteAction = callback;
+    document.getElementById('deleteTargetLabel').innerText = `Enter admin password to delete "${label}"`;
+    document.getElementById('deletePassInput').value = '';
+    openModal('deleteConfirmModal');
+  }
+
+  function executeProtectedDelete() {
+    const pass = document.getElementById('deletePassInput').value.trim();
+    if (pass !== '46161962') {
+      return showToast('Incorrect password! Delete failed.', 'error');
+    }
+    closeModal('deleteConfirmModal');
+    if (typeof pendingDeleteAction === 'function') {
+      pendingDeleteAction();
+      pendingDeleteAction = null;
+      showToast('Successfully deleted!', 'success');
+    }
+  }
+
+  function copyAccountNumber(num, label) {
+    startDepositCountdown();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(num).then(() => {
+        showToast(`${label} number (${num}) copied! Complete payment within 15 minutes.`, 'success');
+      }).catch(() => fallbackCopy(num, label));
+    } else {
+      fallbackCopy(num, label);
+    }
+  }
+
+  function fallbackCopy(num, label) {
+    const temp = document.createElement('input');
+    temp.value = num;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand('copy');
+    document.body.removeChild(temp);
+    showToast(`${label} number (${num}) copied! Complete payment within 15 minutes.`, 'success');
+  }
+
+  function switchView(viewId, subTab) {
+    document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+    document.getElementById(viewId).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (viewId === 'gamesView') renderFullGamesLobby();
+    if (viewId === 'profileView') updateAuthUI();
+    if (viewId === 'walletView') {
+      if (!currentUser) {
+        switchView('homeView');
+        return openModal('loginModal');
+      }
+      toggleDWTab(subTab || 'deposit');
+      renderUserWalletHistory();
+    }
+  }
+
+  function navClick(tab, el) {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+    if (tab === 'home') switchView('homeView');
+    if (tab === 'games') switchView('gamesView');
+    if (tab === 'bets') {
+      renderMyBetsModal();
+      openModal('myBetsModal');
+    }
+    if (tab === 'profile') {
+      if (!currentUser) openModal('loginModal');
+      else switchView('profileView');
+    }
+  }
+
+  function renderBanners() {
+    const slider = document.getElementById('bannerSlider');
+    const dots = document.getElementById('bannerDots');
+    if (activeBannerIdx >= banners.length) activeBannerIdx = 0;
+    slider.innerHTML = '';
+    dots.innerHTML = '';
+    banners.forEach((b, i) => {
+      const slide = document.createElement('div');
+      slide.className = 'banner-slide' + (i === activeBannerIdx ? ' active' : '');
+      if (b.img) slide.style.backgroundImage = `url('${b.img}')`;
+      const hasText = b.title || b.sub;
+      slide.innerHTML = `
+        ${hasText ? '<div class="banner-overlay"></div>' : ''}
+        <div class="banner-content">
+          ${b.title ? `<h3>${b.title}</h3>` : ''}
+          ${b.sub ? `<p>${b.sub}</p>` : ''}
+          ${!b.img ? `<div class="banner-tags"><span class="b-tag">Fast Cash In!</span><span class="b-tag" style="background:var(--gold);">Fast Cash Out!</span></div>` : ''}
+        </div>
+      `;
+      slider.appendChild(slide);
+      const dot = document.createElement('div');
+      dot.className = 'b-dot' + (i === activeBannerIdx ? ' active' : '');
+      dot.onclick = () => { activeBannerIdx = i; renderBanners(); };
+      dots.appendChild(dot);
+    });
+  }
+
+  function filterGames(cat, el) {
+    currentGameFilter = cat;
+    document.querySelectorAll('.g-pill').forEach(p => p.classList.remove('active'));
+    if (el) el.classList.add('active');
+    renderHomeGames();
+  }
+
+  function selectTopCat(tag, el) {
+    document.querySelectorAll('.top-cat-item').forEach(i => i.classList.remove('active'));
+    if (el) el.classList.add('active');
+    currentGameFilter = 'Top';
+    renderHomeGames();
+  }
+
+  function gameCardHTML(g) {
+    return `
+      <div class="game-card" onclick="openGameById(${g.id})">
+        <div class="game-thumb" style="${g.img ? `background-image:url('${g.img}');` : `background:${g.color};`}">
+          <span class="game-badge">${g.prov || 'HOT'}</span>
+          ${!g.img ? `<i class="fa-solid ${g.icon || 'fa-gamepad'}"></i>` : ''}
+        </div>
+        <div class="game-title">${g.name}</div>
+        <div class="game-prov">${g.prov || 'LELA Games'}</div>
+      </div>
+    `;
+  }
+
+  function renderHomeGames() {
+    const grid = document.getElementById('homeGamesGrid');
+    let list = currentGameFilter === 'Top' ? games : games.filter(g => g.cat === currentGameFilter);
+    grid.innerHTML = list.length ? list.map(gameCardHTML).join('') : `<div style="grid-column:1/-1; text-align:center; padding:16px; color:var(--text-muted); font-size:12px;">No games in this category</div>`;
+  }
+
+  function renderFullGamesLobby() {
+    const q = document.getElementById('gameSearchInput').value.toLowerCase();
+    const prov = document.getElementById('providerFilterSelect').value;
+    let filtered = games.filter(g => {
+      const matchQ = g.name.toLowerCase().includes(q);
+      const matchP = prov === 'all' || g.prov === prov;
+      return matchQ && matchP;
+    });
+    document.getElementById('lobbyTopGames').innerHTML = filtered.map(gameCardHTML).join('');
+    document.getElementById('lobbyFeaturedGames').innerHTML = filtered.filter(g => g.cat === 'Crash Games' || g.url || g.builtIn).map(gameCardHTML).join('');
+  }
+
+  function openGameById(id) {
+    const game = games.find(g => g.id === id);
+    if (!game) return;
+    if (game.url && game.url.trim()) {
+      return openGameInIframe(game.name, game.url.trim());
+    }
+    if (game.builtIn === 'aviator' || game.name.toLowerCase().includes('aviator')) {
+      return openBuiltInAviator();
+    }
+    return showToast(`Game URL for "${game.name}" has not been added in Admin Panel yet!`, 'warning');
+  }
+
+  function openFirstGameByKeyword(kw) {
+    if (kw.toLowerCase() === 'aviator') {
+      const avGame = games.find(g => g.name.toLowerCase().includes('aviator'));
+      if (avGame && avGame.url && avGame.url.trim()) return openGameInIframe(avGame.name, avGame.url.trim());
+      return openBuiltInAviator();
+    }
+    const found = games.find(g => g.name.toLowerCase().includes(kw.toLowerCase()));
+    if (found) {
+      if (found.url && found.url.trim()) return openGameInIframe(found.name, found.url.trim());
+      if (found.builtIn === 'aviator') return openBuiltInAviator();
+      return showToast(`Game URL for "${found.name}" has not been added in Admin Panel yet!`, 'warning');
+    }
+    switchView('gamesView');
+  }
+
+  function openGameInIframe(title, url) {
+    let finalUrl = url;
+    if (!/^https?:\/\//i.test(finalUrl)) finalUrl = 'https://' + finalUrl;
+    const bal = LelaWallet.getBalance();
+    const username = currentUser ? currentUser.phone : 'Guest';
+
+    try {
+      const urlObj = new URL(finalUrl);
+      urlObj.searchParams.set('balance', bal.toFixed(2));
+      urlObj.searchParams.set('user', username);
+      finalUrl = urlObj.toString();
+    } catch (e) {
+      const sep = finalUrl.includes('?') ? '&' : '?';
+      finalUrl += `${sep}balance=${bal.toFixed(2)}&user=${encodeURIComponent(username)}`;
+    }
+
+    document.getElementById('iframeGameTitle').innerText = title;
+    document.getElementById('iframeGameBal').innerText = 'ETB ' + bal.toFixed(2);
+    const iframe = document.getElementById('gameIframeEl');
+
+    iframe.onload = () => {
+      const latestBal = LelaWallet.getBalance();
+      if (iframe.contentWindow) {
+        iframe.contentWindow.postMessage({ type: 'SYNC_BALANCE', balance: latestBal, user: username }, '*');
+        iframe.contentWindow.postMessage({ type: 'SET_BALANCE', balance: latestBal, user: username }, '*');
+      }
+    };
+
+    iframe.src = finalUrl;
+    document.getElementById('iframeGameModal').classList.add('open');
+  }
+
+  function closeIframeGame() {
+    const iframe = document.getElementById('gameIframeEl');
+    iframe.src = 'about:blank';
+    document.getElementById('iframeGameModal').classList.remove('open');
+    updateAuthUI();
+  }
+
+  function filterSport(sport, el) {
+    currentSport = sport;
+    document.querySelectorAll('.sport-tab').forEach(t => t.classList.remove('active'));
+    if (el) el.classList.add('active');
+    renderMatches();
+  }
+
+  function setTimeFilter(val) {
+    currentTimeFilter = val;
+    document.getElementById('selectedTimeLabel').innerText = val;
+    closeModal('timeModal');
+    renderMatches();
+  }
+
+  function toggleTopMatches(isTop) {
+    onlyTopMatches = isTop;
+    document.getElementById('allLeaguesBtn').classList.toggle('purple-active', !isTop);
+    document.getElementById('topMatchesBtn').classList.toggle('purple-active', isTop);
+    renderMatches();
+  }
+
+  function renderMatches() {
+    const container = document.getElementById('matchesContainer');
+    const q = document.getElementById('matchSearchInput').value.toLowerCase();
+    let list = sampleMatches.filter(m => m.sport === currentSport);
+    if (onlyTopMatches) list = list.filter(m => m.top);
+    if (q) list = list.filter(m => m.home.toLowerCase().includes(q) || m.away.toLowerCase().includes(q));
+
+    const currentSlip = slips[activeSlipNum];
+    container.innerHTML = list.length ? list.map(m => {
+      const sel1 = currentSlip.some(s => s.matchId === m.id && s.pick === '1');
+      const selX = currentSlip.some(s => s.matchId === m.id && s.pick === 'X');
+      const sel2 = currentSlip.some(s => s.matchId === m.id && s.pick === '2');
+      return `
+        <div class="match-card">
+          <div class="match-league"><span>${m.league}</span><span>${m.time}</span></div>
+          <div class="match-teams-row">
+            <div class="team-names">${m.home}<br>${m.away}</div>
+            <span class="match-more">${m.more}</span>
+          </div>
+          <div class="odds-row">
+            <button class="odd-btn ${sel1 ? 'selected' : ''}" onclick="toggleOdd(${m.id}, '${m.home} vs ${m.away}', '1', ${m.odds[0]})"><span class="odd-label">1</span><span class="odd-val">${m.odds[0].toFixed(2)}</span></button>
+            <button class="odd-btn ${selX ? 'selected' : ''}" onclick="toggleOdd(${m.id}, '${m.home} vs ${m.away}', 'X', ${m.odds[1]})"><span class="odd-label">X</span><span class="odd-val">${m.odds[1].toFixed(2)}</span></button>
+            <button class="odd-btn ${sel2 ? 'selected' : ''}" onclick="toggleOdd(${m.id}, '${m.home} vs ${m.away}', '2', ${m.odds[2]})"><span class="odd-label">2</span><span class="odd-val">${m.odds[2].toFixed(2)}</span></button>
+          </div>
+        </div>
+      `;
+    }).join('') : `<div style="text-align:center; padding:20px; color:var(--text-muted); font-size:13px;">No matches found</div>`;
+  }
+
+  function toggleOdd(matchId, matchName, pick, odd) {
+    let slip = slips[activeSlipNum];
+    const idx = slip.findIndex(s => s.matchId === matchId);
+    if (idx > -1) {
+      if (slip[idx].pick === pick) slip.splice(idx, 1);
+      else slip[idx] = { matchId, matchName, pick, odd };
+    } else {
+      slip.push({ matchId, matchName, pick, odd });
+    }
+    renderMatches();
+    updateSlipUI();
+  }
+
+  function switchSlip(num, el) {
+    activeSlipNum = num;
+    el.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('purple-active'));
+    el.classList.add('purple-active');
+    renderMatches();
+    updateSlipUI();
+  }
+
+  function updateSlipUI() {
+    const slip = slips[activeSlipNum];
+    document.getElementById('barSlipCount').innerText = slip.length;
+    document.getElementById('modalSlipCount').innerText = slip.length;
+    const listEl = document.getElementById('slipItemsList');
+    const stakeArea = document.getElementById('slipStakeArea');
+
+    if (!slip.length) {
+      listEl.innerHTML = '';
+      stakeArea.style.display = 'none';
+      return;
+    }
+    stakeArea.style.display = 'block';
+    let totalOdd = 1;
+    listEl.innerHTML = slip.map((item, i) => {
+      totalOdd *= item.odd;
+      return `<div class="admin-list-item"><div><strong>${item.matchName}</strong><br><span style="color:var(--gold);">Pick: ${item.pick} @ ${item.odd.toFixed(2)}</span></div><button class="btn-del" onclick="slips[activeSlipNum].splice(${i},1);renderMatches();updateSlipUI();">X</button></div>`;
+    }).join('');
+    document.getElementById('totalOddsVal').innerText = totalOdd.toFixed(2);
+    updatePotentialWin();
+  }
+
+  function updatePotentialWin() {
+    const odd = parseFloat(document.getElementById('totalOddsVal').innerText) || 1;
+    const stake = parseFloat(document.getElementById('betStakeInput').value) || 0;
+    document.getElementById('possibleWinVal').innerText = 'ETB ' + (odd * stake).toFixed(2);
+  }
+
+  function placeBet() {
+    const slip = slips[activeSlipNum];
+    if (slip.length < 3) return showToast('Please select at least 3 matches', 'warning');
+    if (!currentUser) return openModal('loginModal');
+    const stake = parseFloat(document.getElementById('betStakeInput').value) || 0;
+    const res = LelaWallet.deductBet(stake);
+    if (!res.success) return showToast(res.message, 'error');
+
+    const code = 'LB' + Math.floor(100000 + Math.random() * 900000);
+    placedBets.unshift({ phone: currentUser.phone, code, count: slip.length, stake, win: document.getElementById('possibleWinVal').innerText, status: 'Pending' });
+    localStorage.setItem('lb_bets', JSON.stringify(placedBets));
+    slips[activeSlipNum] = [];
+    renderMatches();
+    updateSlipUI();
+    closeModal('betSlipModal');
+    showToast(`Bet placed! Ticket code: ${code}`, 'success');
+  }
+
+  function handleRegister() {
+    const phone = document.getElementById('regPhone').value.trim();
+    const pass = document.getElementById('regPass').value.trim();
+    const confirm = document.getElementById('regPassConfirm').value.trim();
+    if (!phone || !pass) return showToast('Please enter phone number and password', 'warning');
+    if (pass !== confirm) return showToast('Passwords do not match', 'error');
+    if (users.some(u => u.phone === phone)) return showToast('This phone number is already registered', 'error');
+
+    const newUser = { phone, pass, balance: 0.00, bonus: 20.00 };
+    users.push(newUser);
+    localStorage.setItem('lb_users', JSON.stringify(users));
+    currentUser = newUser;
+    localStorage.setItem('lb_current_user', JSON.stringify(currentUser));
+    LelaWallet.saveBalance(0.00);
+    closeModal('registerModal');
+    updateAuthUI();
+    showToast('Registration successful! You received 20 ETB bonus', 'success');
+  }
+
+  function handleLogin() {
+    const phone = document.getElementById('loginPhone').value.trim();
+    const pass = document.getElementById('loginPass').value.trim();
+    const user = users.find(u => u.phone === phone && u.pass === pass);
+    if (!user) return showToast('Invalid phone number or password', 'error');
+    currentUser = user;
+    localStorage.setItem('lb_current_user', JSON.stringify(currentUser));
+    LelaWallet.saveBalance(user.balance || 0);
+    closeModal('loginModal');
+    updateAuthUI();
+    showToast('Welcome back!', 'success');
+  }
+
+  function handleChangePassword() {
+    if (!currentUser) return;
+    const oldP = document.getElementById('cpOldPass').value.trim();
+    const newP = document.getElementById('cpNewPass').value.trim();
+    const confP = document.getElementById('cpConfirmPass').value.trim();
+
+    if (oldP !== currentUser.pass) return showToast('Current password is incorrect!', 'error');
+    if (newP.length < 6) return showToast('New password must be at least 6 characters', 'warning');
+    if (newP !== confP) return showToast('New passwords do not match', 'error');
+
+    currentUser.pass = newP;
+    saveUser();
+    document.getElementById('cpOldPass').value = '';
+    document.getElementById('cpNewPass').value = '';
+    document.getElementById('cpConfirmPass').value = '';
+    closeModal('changePassModal');
+    showToast('Password updated successfully!', 'success');
+  }
+
+  function handleLogout() {
+    currentUser = null;
+    localStorage.removeItem('lb_current_user');
+    localStorage.setItem('lela_bet_balance', '0.00');
+    updateAuthUI();
+    switchView('homeView');
+    showToast('Signed out', 'warning');
+  }
+
+  function saveUser() {
+    if (!currentUser) return;
+    localStorage.setItem('lb_current_user', JSON.stringify(currentUser));
+    const idx = users.findIndex(u => u.phone === currentUser.phone);
+    if (idx > -1) users[idx] = currentUser;
+    localStorage.setItem('lb_users', JSON.stringify(users));
+    updateAuthUI();
+  }
+
+  function updateAuthUI() {
+    const guest = document.getElementById('guestHeader');
+    const userH = document.getElementById('userHeader');
+    if (currentUser) {
+      const latestBal = LelaWallet.getBalance();
+      currentUser.balance = latestBal;
+      guest.style.display = 'none';
+      userH.style.display = 'flex';
+      const balStr = 'ETB ' + latestBal.toFixed(2);
+      const bonStr = 'ETB ' + (currentUser.bonus || 0).toFixed(2);
+      document.getElementById('headerBalance').innerText = balStr;
+      document.getElementById('headerBonus').innerText = bonStr;
+      document.getElementById('profPhoneDisplay').innerHTML = `<i class="fa-solid fa-phone"></i> ${currentUser.phone}`;
+      document.getElementById('profPlayBal').innerText = balStr;
+      document.getElementById('profPayBal').innerText = balStr;
+      document.getElementById('profBonBal').innerText = bonStr;
+      document.getElementById('wdAvailBal').innerText = balStr;
+      const iframeBalEl = document.getElementById('iframeGameBal');
+      if (iframeBalEl) iframeBalEl.innerText = balStr;
+      const avBalEl = document.getElementById('avBalanceDisplay');
+      if (avBalEl) avBalEl.innerText = latestBal.toFixed(2) + ' ETB';
+      if (notifications.length) document.getElementById('notifDot').style.display = 'block';
+    } else {
+      guest.style.display = 'flex';
+      userH.style.display = 'none';
+    }
+  }
+
+  function toggleDWTab(tab) {
+    document.getElementById('tabDepositBtn').classList.toggle('active', tab === 'deposit');
+    document.getElementById('tabWithdrawBtn').classList.toggle('active', tab === 'withdraw');
+    document.getElementById('depositSection').style.display = tab === 'deposit' ? 'block' : 'none';
+    document.getElementById('withdrawSection').style.display = tab === 'withdraw' ? 'block' : 'none';
+  }
+
+  function setDepAmt(val) {
+    document.getElementById('depAmountInput').value = val;
+    startDepositCountdown();
+  }
+
+  function previewScreenshot(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      currentScreenshotBase64 = e.target.result;
+      const img = document.getElementById('depScreenshotPreview');
+      img.src = currentScreenshotBase64;
+      img.style.display = 'block';
+      showToast('Receipt screenshot selected!', 'success');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  async function forwardReceiptToTelegram(depObj) {
+    const channelId = tgConfig.channel || '@lela_bet';
+    if (!tgConfig.botToken) return;
+    try {
+      const caption = `💰 LELA bet New Deposit\n👤 Phone: ${depObj.phone}\n💵 Amount: ETB ${depObj.amount}\n🧾 TxID: ${depObj.txId}\n📢 Channel: ${channelId}\n⏳ Status: Pending Admin Approval`;
+      if (depObj.screenshot) {
+        const res = await fetch(depObj.screenshot);
+        const blob = await res.blob();
+        const fd = new FormData();
+        fd.append('chat_id', channelId);
+        fd.append('photo', blob, 'receipt.jpg');
+        fd.append('caption', caption);
+        await fetch(`https://api.telegram.org/bot${tgConfig.botToken}/sendPhoto`, { method: 'POST', body: fd });
+      } else {
+        await fetch(`https://api.telegram.org/bot${tgConfig.botToken}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: channelId, text: caption })
+        });
+      }
+    } catch (err) {}
+  }
+
+  function submitDepositRequest() {
+    if (!currentUser) return openModal('loginModal');
+    const amount = parseFloat(document.getElementById('depAmountInput').value);
+    const txId = document.getElementById('depTxIdInput').value.trim();
+    if (!amount || amount < 50) return showToast('Minimum deposit is 50 ETB', 'warning');
+    if (!txId && !currentScreenshotBase64) return showToast('Please enter Transaction ID or upload receipt screenshot', 'warning');
+
+    const newDep = {
+      id: Date.now(),
+      phone: currentUser.phone,
+      amount,
+      txId: txId || 'Screenshot Attached',
+      screenshot: currentScreenshotBase64,
+      channelRef: tgConfig.channel || '@lela_bet',
+      status: 'Pending'
+    };
+
+    deposits.unshift(newDep);
+    localStorage.setItem('lb_deposits', JSON.stringify(deposits));
+    forwardReceiptToTelegram(newDep);
+
+    document.getElementById('depAmountInput').value = '';
+    document.getElementById('depTxIdInput').value = '';
+    document.getElementById('depScreenshotFile').value = '';
+    currentScreenshotBase64 = '';
+    document.getElementById('depScreenshotPreview').style.display = 'none';
+    resetDepositCountdown();
+
+    const greenAlert = document.getElementById('depositGreenAlert');
+    greenAlert.className = 'status-banner-box warning';
+    greenAlert.innerHTML = `<i class="fa-solid fa-hourglass-half" style="font-size:18px;"></i><br>Submitted! Please wait a moment while the admin verifies your deposit (Pending)`;
+    greenAlert.style.display = 'block';
+    renderUserWalletHistory();
+    showToast('Submitted! Please wait while admin verifies your deposit (Pending)', 'warning');
+  }
+
+  function submitWithdrawRequest() {
+    if (!currentUser) return openModal('loginModal');
+    const amount = parseFloat(document.getElementById('wdAmountInput').value);
+    const fullName = document.getElementById('wdFullNameInput').value.trim();
+    const phone = document.getElementById('wdPhoneInput').value.trim();
+
+    if (!amount || amount < 50) return showToast('Minimum withdrawal is 50 ETB', 'warning');
+    if (!fullName || !phone) return showToast('Please enter full name and phone number', 'warning');
+
+    const res = LelaWallet.deductBet(amount);
+    if (!res.success) return showToast(res.message, 'error');
+
+    withdrawals.unshift({
+      id: Date.now(),
+      userPhone: currentUser.phone,
+      telebirrName: fullName,
+      telebirrPhone: phone,
+      amount,
+      status: 'Pending'
+    });
+    localStorage.setItem('lb_withdrawals', JSON.stringify(withdrawals));
+    document.getElementById('wdAmountInput').value = '';
+    document.getElementById('withdrawGreenAlert').style.display = 'block';
+    renderUserWalletHistory();
+    showToast('Withdrawal request submitted! (Pending)', 'warning');
+  }
+
+  function renderUserWalletHistory() {
+    if (!currentUser) return;
+    const myDeps = deposits.filter(d => d.phone === currentUser.phone);
+
+    // Update top status banner based on user's latest deposit
+    const statusBox = document.getElementById('depositGreenAlert');
+    if (myDeps.length > 0 && statusBox) {
+      const latest = myDeps[0];
+      statusBox.style.display = 'block';
+      if (latest.status === 'Accepted') {
+        statusBox.className = 'status-banner-box success';
+        statusBox.innerHTML = `<i class="fa-solid fa-circle-check" style="font-size:18px;"></i><br>Approved! (ጸድቋል) — ETB ${latest.amount} has been added to your balance.`;
+      } else if (latest.status === 'Rejected') {
+        statusBox.className = 'status-banner-box error';
+        statusBox.innerHTML = `<i class="fa-solid fa-circle-xmark" style="font-size:18px;"></i><br>Rejected! (ሪጀክት ሆኖብሃል) — Please check your payment details and submit a valid screenshot again.`;
+      } else {
+        statusBox.className = 'status-banner-box warning';
+        statusBox.innerHTML = `<i class="fa-solid fa-hourglass-half" style="font-size:18px;"></i><br>Submitted! Please wait a moment while the admin verifies your deposit (Pending)`;
+      }
+    }
+
+    document.getElementById('userDepositHistoryList').innerHTML = myDeps.length
+      ? myDeps.map(d => {
+          let statusLabel = '⏳ Pending (Waiting for admin verification)';
+          let statusColor = 'var(--gold)';
+          if (d.status === 'Accepted') {
+            statusLabel = '✅ Approved! (ጸድቋል)';
+            statusColor = 'var(--green)';
+          } else if (d.status === 'Rejected') {
+            statusLabel = '❌ Rejected! Please submit a valid screenshot again.';
+            statusColor = 'var(--red)';
+          }
+          return `
+            <div class="admin-list-item">
+              <div>
+                <strong>Deposit: ETB ${d.amount}</strong> (${d.txId})<br>
+                <span style="color:${statusColor}; font-weight:800;">
+                  ${statusLabel}
+                </span>
+              </div>
+              <button class="btn-del" onclick="deleteDepositById(${d.id})"><i class="fa-solid fa-trash"></i> Delete</button>
+            </div>
+          `;
+        }).join('')
+      : 'No deposits yet';
+
+    const myWds = withdrawals.filter(w => w.userPhone === currentUser.phone);
+    document.getElementById('userWithdrawHistoryList').innerHTML = myWds.length
+      ? myWds.map(w => {
+          let statusLabel = '⏳ Pending (Waiting for admin verification)';
+          let statusColor = 'var(--gold)';
+          if (w.status === 'Accepted') {
+            statusLabel = '✅ Approved!';
+            statusColor = 'var(--green)';
+          } else if (w.status === 'Rejected') {
+            statusLabel = '❌ Rejected (Refunded to balance)';
+            statusColor = 'var(--red)';
+          }
+          return `
+            <div class="admin-list-item">
+              <div>
+                <strong>Withdraw: ETB ${w.amount}</strong> (${w.telebirrPhone})<br>
+                <span style="color:${statusColor}; font-weight:800;">
+                  ${statusLabel}
+                </span>
+              </div>
+              <button class="btn-del" onclick="deleteWithdrawById(${w.id})"><i class="fa-solid fa-trash"></i> Delete</button>
+            </div>
+          `;
+        }).join('')
+      : 'No withdrawals yet';
+
+    const allTx = [
+      ...myDeps.map(d => `Deposit ETB ${d.amount} - ${d.status === 'Accepted' ? 'Approved' : d.status}`),
+      ...myWds.map(w => `Withdraw ETB ${w.amount} - ${w.status === 'Accepted' ? 'Approved' : w.status}`)
+    ];
+    document.getElementById('txListBody').innerHTML = allTx.length
+      ? allTx.map(t => `<div class="admin-list-item">${t}</div>`).join('')
+      : 'No transactions yet';
+  }
+
+  function deleteDepositById(id) {
+    requestProtectedDelete('Deposit Request', () => {
+      deposits = deposits.filter(d => d.id !== id);
+      localStorage.setItem('lb_deposits', JSON.stringify(deposits));
+      renderUserWalletHistory();
+      renderAdminData();
+    });
+  }
+
+  function deleteWithdrawById(id) {
+    requestProtectedDelete('Withdrawal Request', () => {
+      withdrawals = withdrawals.filter(w => w.id !== id);
+      localStorage.setItem('lb_withdrawals', JSON.stringify(withdrawals));
+      renderUserWalletHistory();
+      renderAdminData();
+    });
+  }
+
+  function renderMyBetsModal() {
+    const box = document.getElementById('myBetsList');
+    box.innerHTML = placedBets.length
+      ? placedBets.map(b => `<div class="admin-list-item"><div><strong>${b.code}</strong> (${b.count} Picks)<br>Stake: ETB ${b.stake} • Win: ${b.win}</div><span style="color:var(--gold);">${b.status}</span></div>`).join('')
+      : 'No bets found';
+  }
+
+  function openNotifModal() {
+    document.getElementById('notifDot').style.display = 'none';
+    document.getElementById('notifListContainer').innerHTML = notifications.length
+      ? notifications.map(n => {
+          const txt = typeof n === 'string' ? n : n.text;
+          const img = typeof n === 'object' && n.img ? `<img src="${n.img}" style="width:100%; max-height:140px; object-fit:cover; border-radius:8px; margin-top:6px;">` : '';
+          return `<div class="admin-list-item" style="flex-direction:column; align-items:flex-start; color:#fff;"><span>${txt}</span>${img}</div>`;
+        }).join('')
+      : 'No notifications yet';
+    openModal('notifModal');
+  }
+
+  function handleLogoTap() {
+    logoTapCount++;
+    if (logoTapCount >= 10) {
+      logoTapCount = 0;
+      openModal('adminLoginModal');
+    }
+  }
+
+  function verifyAdmin() {
+    const p = document.getElementById('adminPassInput').value.trim();
+    if (p === '46161962') {
+      document.getElementById('adminPassInput').value = '';
+      closeModal('adminLoginModal');
+      document.getElementById('admTgChannel').value = tgConfig.channel || '@lela_bet';
+      document.getElementById('admTgBotToken').value = tgConfig.botToken || '';
+      document.getElementById('admSupportLink').value = tgConfig.supportLink || 'https://t.me/Lela_support';
+      renderAdminData();
+      openModal('adminPanelModal');
+      showToast('Admin Panel Unlocked!', 'success');
+    } else {
+      showToast('Incorrect Admin Password!', 'error');
+    }
+  }
+
+  function showAdminConfirmation(elId, msg) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${msg}`;
+    el.style.display = 'block';
+    setTimeout(() => { el.style.display = 'none'; }, 4000);
+  }
+
+  function saveTelegramSettings() {
+    tgConfig.channel = document.getElementById('admTgChannel').value.trim() || '@lela_bet';
+    tgConfig.botToken = document.getElementById('admTgBotToken').value.trim();
+    tgConfig.supportLink = document.getElementById('admSupportLink').value.trim() || 'https://t.me/Lela_support';
+    localStorage.setItem('lb_tg_config', JSON.stringify(tgConfig));
+    applySupportLinks();
+    showAdminConfirmation('admTgStatus', 'Telegram settings saved!');
+    showToast('Telegram settings saved!', 'success');
+  }
+
+  function applySupportLinks() {
+    document.querySelectorAll('a[href*="Lela_support"]').forEach(a => {
+      a.href = tgConfig.supportLink || 'https://t.me/Lela_support';
+    });
+  }
+
+  function handleAdminFileSelect(input, type) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      adminSelectedImages[type] = e.target.result;
+      if (type === 'game') {
+        const p = document.getElementById('admGamePreview');
+        p.src = e.target.result;
+        p.style.display = 'block';
+      } else if (type === 'banner') {
+        const p = document.getElementById('admBanPreview');
+        p.src = e.target.result;
+        p.style.display = 'block';
+      } else if (type === 'notif') {
+        const p = document.getElementById('admNotifPreview');
+        p.src = e.target.result;
+        p.style.display = 'block';
+      }
+      showToast('Photo selected successfully!', 'success');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function renderAdminData() {
+    document.getElementById('admDepositsList').innerHTML = deposits.length ? deposits.map(d => `
+      <div class="admin-list-item" style="flex-direction:column; align-items:flex-start;">
+        <div style="width:100%; display:flex; justify-content:space-between;">
+          <span><strong>${d.phone}</strong> • <strong style="color:var(--gold);">ETB ${d.amount}</strong></span>
+          <span style="color:${d.status==='Accepted'?'var(--green)':d.status==='Rejected'?'var(--red)':'var(--gold)'}; font-weight:800;">${d.status}</span>
+        </div>
+        <span style="font-size:11px; color:var(--text-muted);">ID: ${d.txId}</span>
+        <a href="https://t.me/lela_bet" target="_blank" style="font-size:11px; color:#2aabee; text-decoration:none; margin-top:2px;">
+          <i class="fa-brands fa-telegram"></i> Channel: https://t.me/lela_bet
+        </a>
+        ${d.screenshot ? `<img src="${d.screenshot}" style="width:100%; max-height:170px; object-fit:contain; border-radius:8px; margin:6px 0; border:1px solid var(--border);">` : '<span style="color:var(--text-muted); font-size:11px;">No screenshot attached</span>'}
+        <div style="display:flex; gap:6px; width:100%; margin-top:4px;">
+          ${d.status === 'Pending' ? `<button class="btn-approve" style="flex:1;" onclick="adminHandleDeposit(${d.id}, 'Accepted')">Accept</button>` : ''}
+          ${d.status === 'Pending' ? `<button class="btn-del" style="flex:1; background:var(--gold); color:#08120e;" onclick="adminHandleDeposit(${d.id}, 'Rejected')">Reject</button>` : ''}
+          <button class="btn-del" style="flex:1;" onclick="deleteDepositById(${d.id})"><i class="fa-solid fa-trash"></i> Delete</button>
+        </div>
+      </div>
+    `).join('') : 'No deposit requests';
+
+    document.getElementById('admWithdrawsList').innerHTML = withdrawals.length ? withdrawals.map(w => `
+      <div class="admin-list-item" style="flex-direction:column; align-items:flex-start;">
+        <div style="width:100%; display:flex; justify-content:space-between;">
+          <span><strong>${w.telebirrName}</strong> (${w.telebirrPhone})</span>
+          <span style="color:${w.status==='Accepted'?'var(--green)':w.status==='Rejected'?'var(--red)':'var(--gold)'}; font-weight:800;">${w.status}</span>
+        </div>
+        <div style="color:var(--gold); font-weight:800;">Amount: ETB ${w.amount}</div>
+        <div style="display:flex; gap:6px; width:100%; margin-top:6px;">
+          ${w.status === 'Pending' ? `<button class="btn-approve" style="flex:1;" onclick="adminHandleWithdraw(${w.id}, 'Accepted')">Accept</button>` : ''}
+          ${w.status === 'Pending' ? `<button class="btn-del" style="flex:1; background:var(--gold); color:#08120e;" onclick="adminHandleWithdraw(${w.id}, 'Rejected')">Reject</button>` : ''}
+          <button class="btn-del" style="flex:1;" onclick="deleteWithdrawById(${w.id})"><i class="fa-solid fa-trash"></i> Delete</button>
+        </div>
+      </div>
+    `).join('') : 'No withdrawal requests';
+
+    document.getElementById('admGamesList').innerHTML = games.map((g, i) => `
+      <div class="admin-list-item">
+        <div style="display:flex; align-items:center; gap:8px; overflow:hidden;">
+          ${g.img ? `<img src="${g.img}" style="width:28px; height:28px; border-radius:6px; object-fit:cover; flex-shrink:0;">` : `<span style="width:28px; height:28px; border-radius:6px; background:${g.color}; display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="fa-solid ${g.icon || 'fa-gamepad'}"></i></span>`}
+          <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${g.name} (${g.cat})</span>
+        </div>
+        <button class="btn-settings-gear" onclick="openEditGameModal(${i})"><i class="fa-solid fa-gear"></i> Settings</button>
+      </div>
+    `).join('');
+
+    document.getElementById('admBannersList').innerHTML = banners.map((b, i) => `
+      <div class="admin-list-item">
+        <span>${b.title || 'Banner #' + (i+1)}</span>
+        <button class="btn-del" onclick="adminDeleteBanner(${i})"><i class="fa-solid fa-trash"></i> Delete</button>
+      </div>
+    `).join('');
+  }
+
+  // Open Game Settings Modal (Edit Photo, Name, URL, Category or Delete)
+  function openEditGameModal(index) {
+    const g = games[index];
+    if (!g) return;
+    editingGameIndex = index;
+    editingGamePhotoBase64 = g.img || '';
+
+    document.getElementById('editGameNameInput').value = g.name || '';
+    document.getElementById('editGameCatInput').value = g.cat || 'Crash Games';
+    document.getElementById('editGameProvInput').value = g.prov || '';
+    document.getElementById('editGameUrlInput').value = g.url || '';
+    document.getElementById('editGamePhotoFile').value = '';
+
+    const preview = document.getElementById('editGamePhotoPreview');
+    if (editingGamePhotoBase64) {
+      preview.src = editingGamePhotoBase64;
+      preview.style.display = 'block';
+    } else {
+      preview.style.display = 'none';
+    }
+
+    openModal('editGameModal');
+  }
+
+  function handleEditGamePhotoSelect(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      editingGamePhotoBase64 = e.target.result;
+      const preview = document.getElementById('editGamePhotoPreview');
+      preview.src = editingGamePhotoBase64;
+      preview.style.display = 'block';
+      showToast('New game photo selected!', 'success');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function saveEditedGame() {
+    if (editingGameIndex < 0 || !games[editingGameIndex]) return;
+    const newName = document.getElementById('editGameNameInput').value.trim();
+    const newCat = document.getElementById('editGameCatInput').value;
+    const newProv = document.getElementById('editGameProvInput').value.trim() || 'LELA Games';
+    const newUrl = document.getElementById('editGameUrlInput').value.trim();
+
+    if (!newName) return showToast('Please enter game name', 'warning');
+
+    games[editingGameIndex].name = newName;
+    games[editingGameIndex].cat = newCat;
+    games[editingGameIndex].prov = newProv;
+    games[editingGameIndex].url = newUrl;
+    games[editingGameIndex].img = editingGamePhotoBase64;
+
+    if (newUrl) {
+      delete games[editingGameIndex].builtIn;
+    }
+
+    localStorage.setItem('lb_games', JSON.stringify(games));
+    renderHomeGames();
+    renderFullGamesLobby();
+    renderAdminData();
+    closeModal('editGameModal');
+    showToast(`"${newName}" updated successfully!`, 'success');
+  }
+
+  function deleteEditedGame() {
+    if (editingGameIndex < 0 || !games[editingGameIndex]) return;
+    const idx = editingGameIndex;
+    const g = games[idx];
+    closeModal('editGameModal');
+    requestProtectedDelete(`Game: ${g.name}`, () => {
+      games.splice(idx, 1);
+      localStorage.setItem('lb_games', JSON.stringify(games));
+      renderHomeGames();
+      renderFullGamesLobby();
+      renderAdminData();
+    });
+  }
+
+  function adminDeleteBanner(index) {
+    const b = banners[index];
+    if (!b) return;
+    requestProtectedDelete(`Banner: ${b.title || 'Banner #' + (index + 1)}`, () => {
+      banners.splice(index, 1);
+      localStorage.setItem('lb_banners', JSON.stringify(banners));
+      renderBanners();
+      renderAdminData();
+    });
+  }
+
+  function adminHandleDeposit(id, action) {
+    const dep = deposits.find(d => d.id === id);
+    if (!dep) return;
+    dep.status = action;
+    if (action === 'Accepted') {
+      const uIdx = users.findIndex(u => u.phone === dep.phone);
+      if (uIdx > -1) {
+        users[uIdx].balance += dep.amount;
+        localStorage.setItem('lb_users', JSON.stringify(users));
+        if (currentUser && currentUser.phone === dep.phone) {
+          LelaWallet.saveBalance(users[uIdx].balance);
+        }
+      }
+      showToast('Deposit approved and added to user balance!', 'success');
+    } else {
+      showToast('Deposit rejected! User notified to resubmit valid screenshot.', 'error');
+    }
+    localStorage.setItem('lb_deposits', JSON.stringify(deposits));
+    updateAuthUI();
+    renderUserWalletHistory();
+    renderAdminData();
+  }
+
+  function adminHandleWithdraw(id, action) {
+    const wd = withdrawals.find(w => w.id === id);
+    if (!wd) return;
+    wd.status = action;
+    if (action === 'Rejected') {
+      const uIdx = users.findIndex(u => u.phone === wd.userPhone);
+      if (uIdx > -1) {
+        users[uIdx].balance += wd.amount;
+        localStorage.setItem('lb_users', JSON.stringify(users));
+        if (currentUser && currentUser.phone === wd.userPhone) {
+          LelaWallet.saveBalance(users[uIdx].balance);
+        }
+      }
+      showToast('Withdrawal rejected and refunded to balance', 'warning');
+    } else {
+      showToast('Withdrawal approved!', 'success');
+    }
+    localStorage.setItem('lb_withdrawals', JSON.stringify(withdrawals));
+    updateAuthUI();
+    renderUserWalletHistory();
+    renderAdminData();
+  }
+
+  function adminAddGame() {
+    const name = document.getElementById('admGameName').value.trim();
+    const cat = document.getElementById('admGameCat').value;
+    const prov = document.getElementById('admGameProv').value.trim() || 'Spribe';
+    const url = document.getElementById('admGameUrl').value.trim();
+    if (!name) return showToast('Please enter game name', 'warning');
+
+    const existingIdx = games.findIndex(g => g.name.toLowerCase() === name.toLowerCase());
+    if (existingIdx > -1) {
+      if (url) {
+        games[existingIdx].url = url;
+        delete games[existingIdx].builtIn;
+      }
+      if (adminSelectedImages.game) games[existingIdx].img = adminSelectedImages.game;
+      games[existingIdx].prov = prov;
+      games[existingIdx].cat = cat;
+    } else {
+      games.unshift({
+        id: Date.now(),
+        name,
+        cat,
+        prov,
+        url,
+        color: 'linear-gradient(135deg,#6c3ce9,#3b6ef6)',
+        icon: 'fa-gamepad',
+        img: adminSelectedImages.game
+      });
+    }
+
+    localStorage.setItem('lb_games', JSON.stringify(games));
+    document.getElementById('admGameName').value = '';
+    document.getElementById('admGameProv').value = '';
+    document.getElementById('admGameUrl').value = '';
+    document.getElementById('admGameFile').value = '';
+    adminSelectedImages.game = '';
+    document.getElementById('admGamePreview').style.display = 'none';
+    renderHomeGames();
+    renderFullGamesLobby();
+    renderAdminData();
+    showAdminConfirmation('admGameStatus', `"${name}" added!`);
+    showToast(`"${name}" added!`, 'success');
+  }
+
+  function adminAddBanner() {
+    const title = document.getElementById('admBanTitle').value.trim();
+    const sub = document.getElementById('admBanSub').value.trim();
+    if (!title && !adminSelectedImages.banner) return showToast('Please enter title or select photo', 'warning');
+
+    banners.unshift({
+      id: Date.now(),
+      title,
+      sub,
+      img: adminSelectedImages.banner
+    });
+    activeBannerIdx = 0;
+    localStorage.setItem('lb_banners', JSON.stringify(banners));
+    document.getElementById('admBanTitle').value = '';
+    document.getElementById('admBanSub').value = '';
+    document.getElementById('admBanFile').value = '';
+    adminSelectedImages.banner = '';
+    document.getElementById('admBanPreview').style.display = 'none';
+    renderBanners();
+    renderAdminData();
+    showAdminConfirmation('admBannerStatus', 'Banner posted successfully!');
+    showToast('Banner posted!', 'success');
+  }
+
+  function adminSendNotif() {
+    const txt = document.getElementById('admNotifText').value.trim();
+    if (!txt && !adminSelectedImages.notif) return showToast('Please enter message or select photo', 'warning');
+
+    notifications.unshift({ text: txt, img: adminSelectedImages.notif });
+    localStorage.setItem('lb_notifs', JSON.stringify(notifications));
+    document.getElementById('admNotifText').value = '';
+    document.getElementById('admNotifFile').value = '';
+    adminSelectedImages.notif = '';
+    document.getElementById('admNotifPreview').style.display = 'none';
+    updateAuthUI();
+    showAdminConfirmation('admNotifStatus', 'Notification sent!');
+    showToast('Notification sent!', 'success');
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  function toggleDrawer() { document.getElementById('sideDrawer').classList.toggle('open'); }
+  function openInfoModal(title, body) {
+    document.getElementById('infoModalTitle').innerText = title;
+    document.getElementById('infoModalBody').innerText = body;
+    openModal('infoModal');
+  }
+  function showToast(msg, type = 'success') {
+    const t = document.getElementById('toast');
+    t.className = 'toast ' + (type === 'error' ? 'error' : type === 'warning' ? 'warning' : '');
+    t.innerText = msg;
+    t.style.display = 'block';
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => { t.style.display = 'none'; }, 3500);
+  }
+
+  // =========================================================================
+  // 2. INTEGRATED AVIATOR ENGINE (Directly Connected to LelaWallet)
+  // =========================================================================
+  let avInitialized = false;
+  let avModalOpen = false;
+  let avAnimFrameId = null;
+
+  const AvAudioCtx = window.AudioContext || window.webkitAudioContext;
+  let avAudioCtx = null;
+  let avMasterGain = null;
+  let avReverbSend = null;
+  let avMusicLoopTimer = null;
+  let avIsPlayingMusic = false;
+  let avSoundEnabled = true;
+
+  function avDismissSplash() {
+    const splash = document.getElementById('avSplashOverlay');
+    if (splash && splash.classList.contains('show')) {
+      splash.style.opacity = '0';
+      setTimeout(() => {
+        splash.classList.remove('show');
+        splash.style.opacity = '1';
+      }, 300);
+    }
+  }
+
+  function avInitAudio() {
+    if (!avAudioCtx && AvAudioCtx) {
+      avAudioCtx = new AvAudioCtx();
+      const cleanFilter = avAudioCtx.createBiquadFilter();
+      cleanFilter.type = 'lowpass';
+      cleanFilter.frequency.setValueAtTime(1600, avAudioCtx.currentTime);
+
+      const compressor = avAudioCtx.createDynamicsCompressor();
+      compressor.threshold.setValueAtTime(-16, avAudioCtx.currentTime);
+      compressor.knee.setValueAtTime(20, avAudioCtx.currentTime);
+      compressor.ratio.setValueAtTime(8, avAudioCtx.currentTime);
+
+      avMasterGain = avAudioCtx.createGain();
+      avMasterGain.gain.setValueAtTime(avSoundEnabled ? 1.15 : 0, avAudioCtx.currentTime);
+
+      const delay = avAudioCtx.createDelay();
+      delay.delayTime.setValueAtTime(0.32, avAudioCtx.currentTime);
+      const feedback = avAudioCtx.createGain();
+      feedback.gain.setValueAtTime(0.35, avAudioCtx.currentTime);
+      const wetFilter = avAudioCtx.createBiquadFilter();
+      wetFilter.type = 'lowpass';
+      wetFilter.frequency.setValueAtTime(950, avAudioCtx.currentTime);
+
+      avReverbSend = avAudioCtx.createGain();
+      avReverbSend.gain.setValueAtTime(0.45, avAudioCtx.currentTime);
+
+      avReverbSend.connect(delay);
+      delay.connect(wetFilter);
+      wetFilter.connect(feedback);
+      feedback.connect(delay);
+      wetFilter.connect(avMasterGain);
+
+      avMasterGain.connect(cleanFilter);
+      cleanFilter.connect(compressor);
+      compressor.connect(avAudioCtx.destination);
+    }
+    if (avAudioCtx && avAudioCtx.state === 'suspended') {
+      avAudioCtx.resume();
+    }
+  }
+
+  function avUnlockAndStartMusic() {
+    avDismissSplash();
+    avInitAudio();
+    if (avSoundEnabled && !avIsPlayingMusic && avModalOpen) {
+      avStartClassical();
+    }
+  }
+
+  function avToggleSound() {
+    avSoundEnabled = !avSoundEnabled;
+    const btn = document.getElementById('avSoundToggleBtn');
+    avInitAudio();
+    if (avSoundEnabled) {
+      btn.innerText = '🔊';
+      btn.classList.remove('muted');
+      if (avMasterGain && avAudioCtx) avMasterGain.gain.setValueAtTime(1.15, avAudioCtx.currentTime);
+      if (!avIsPlayingMusic && avModalOpen) avStartClassical();
+    } else {
+      btn.innerText = '🔇';
+      btn.classList.add('muted');
+      if (avMasterGain && avAudioCtx) avMasterGain.gain.setValueAtTime(0, avAudioCtx.currentTime);
+      avStopClassical();
+    }
+  }
+
+  const avChords = [
+    { bass: 87.31, pad: [174.61, 220.00, 261.63, 329.63], bell: [659.25, 523.25, 440.00, 523.25] },
+    { bass: 82.41, pad: [164.81, 196.00, 246.94, 293.66], bell: [587.33, 493.88, 392.00, 493.88] },
+    { bass: 73.42, pad: [146.83, 174.61, 220.00, 261.63], bell: [523.25, 440.00, 349.23, 440.00] },
+    { bass: 65.41, pad: [130.81, 164.81, 196.00, 246.94], bell: [493.88, 392.00, 329.63, 392.00] }
+  ];
+
+  function avPlayChordBar(barIndex) {
+    if (!avIsPlayingMusic || !avSoundEnabled || !avModalOpen || !avAudioCtx || avAudioCtx.state !== 'running') return;
+    const now = avAudioCtx.currentTime;
+    const chord = avChords[barIndex % avChords.length];
+    const barDuration = 3.2;
+
+    chord.pad.forEach((freq) => {
+      const osc = avAudioCtx.createOscillator();
+      const padGain = avAudioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      padGain.gain.setValueAtTime(0.0001, now);
+      padGain.gain.linearRampToValueAtTime(0.085, now + 0.9);
+      padGain.gain.setValueAtTime(0.085, now + barDuration - 0.9);
+      padGain.gain.linearRampToValueAtTime(0.0001, now + barDuration + 0.25);
+      osc.connect(padGain);
+      padGain.connect(avMasterGain);
+      padGain.connect(avReverbSend);
+      osc.start(now);
+      osc.stop(now + barDuration + 0.3);
+    });
+
+    const bassOsc = avAudioCtx.createOscillator();
+    const bassGain = avAudioCtx.createGain();
+    bassOsc.type = 'sine';
+    bassOsc.frequency.setValueAtTime(chord.bass, now);
+    bassGain.gain.setValueAtTime(0.0001, now);
+    bassGain.gain.linearRampToValueAtTime(0.22, now + 0.6);
+    bassGain.gain.linearRampToValueAtTime(0.0001, now + barDuration + 0.2);
+    bassOsc.connect(bassGain);
+    bassGain.connect(avMasterGain);
+    bassOsc.start(now);
+    bassOsc.stop(now + barDuration + 0.25);
+
+    chord.bell.forEach((noteFreq, idx) => {
+      const noteTime = now + idx * 0.8;
+      const bellOsc = avAudioCtx.createOscillator();
+      const bellGain = avAudioCtx.createGain();
+      bellOsc.type = 'sine';
+      bellOsc.frequency.setValueAtTime(noteFreq, noteTime);
+      bellGain.gain.setValueAtTime(0.0001, noteTime);
+      bellGain.gain.linearRampToValueAtTime(0.14, noteTime + 0.04);
+      bellGain.gain.exponentialRampToValueAtTime(0.0005, noteTime + 1.15);
+      bellOsc.connect(bellGain);
+      bellGain.connect(avMasterGain);
+      bellGain.connect(avReverbSend);
+      bellOsc.start(noteTime);
+      bellOsc.stop(noteTime + 1.2);
+    });
+  }
+
+  function avStartClassical() {
+    if (!avSoundEnabled || !avModalOpen) return;
+    avInitAudio();
+    if (avIsPlayingMusic) return;
+    avIsPlayingMusic = true;
+    let bar = 0;
+    avPlayChordBar(bar++);
+    avMusicLoopTimer = setInterval(() => {
+      if (!avIsPlayingMusic || !avSoundEnabled || !avModalOpen) return;
+      avPlayChordBar(bar++);
+    }, 3200);
+  }
+
+  function avStopClassical() {
+    avIsPlayingMusic = false;
+    if (avMusicLoopTimer) {
+      clearInterval(avMusicLoopTimer);
+      avMusicLoopTimer = null;
+    }
+  }
+
+  function avPlayTakeoffSound() {
+    if (!avSoundEnabled || !avModalOpen || !avAudioCtx || avAudioCtx.state !== 'running') return;
+    const now = avAudioCtx.currentTime;
+    const osc = avAudioCtx.createOscillator();
+    const gain = avAudioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(280, now);
+    osc.frequency.exponentialRampToValueAtTime(560, now + 0.32);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.18, now + 0.07);
+    gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.38);
+    osc.connect(gain);
+    gain.connect(avMasterGain);
+    gain.connect(avReverbSend);
+    osc.start(now);
+    osc.stop(now + 0.4);
+  }
+
+  function avPlayFlewAwaySound() {
+    if (!avSoundEnabled || !avModalOpen || !avAudioCtx || avAudioCtx.state !== 'running') return;
+    const now = avAudioCtx.currentTime;
+    const duration = 0.65;
+    const osc = avAudioCtx.createOscillator();
+    const gain = avAudioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(440, now);
+    osc.frequency.exponentialRampToValueAtTime(140, now + duration);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.24, now + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0005, now + duration);
+    osc.connect(gain);
+    gain.connect(avMasterGain);
+    gain.connect(avReverbSend);
+    osc.start(now);
+    osc.stop(now + duration + 0.05);
+  }
+
+  function avPlayCashoutChime() {
+    if (!avSoundEnabled || !avModalOpen || !avAudioCtx || avAudioCtx.state !== 'running') return;
+    const now = avAudioCtx.currentTime;
+    const osc = avAudioCtx.createOscillator();
+    const gain = avAudioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(587.33, now);
+    osc.frequency.setValueAtTime(880.00, now + 0.08);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.16, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.28);
+    osc.connect(gain);
+    gain.connect(avMasterGain);
+    osc.start(now);
+    osc.stop(now + 0.3);
+  }
+
+  let avRoundHistoryList = [
+    3.52, 1.12, 1.48, 1.38, 10.91, 26.90, 1.01,
+    2.15, 5.40, 1.24, 14.32, 1.85, 3.10, 1.03,
+    7.82, 2.45, 1.67, 11.20, 1.08, 4.19, 2.02
+  ];
+
+  function avGetHistoryColorClass(val) {
+    if (val < 2) return 'av-hist-blue';
+    if (val < 10) return 'av-hist-purple';
+    return 'av-hist-pink';
+  }
+
+  function avRenderHistoryUI() {
+    const bar = document.getElementById('avHistoryBar');
+    const grid = document.getElementById('avHistoryGrid');
+    if (bar) {
+      bar.innerHTML = avRoundHistoryList.slice(0, 14).map(val =>
+        `<div class="av-history-item ${avGetHistoryColorClass(val)}">${val.toFixed(2)}x</div>`
+      ).join('');
+    }
+    if (grid) {
+      grid.innerHTML = avRoundHistoryList.map(val =>
+        `<div class="av-history-grid-item ${avGetHistoryColorClass(val)}">${val.toFixed(2)}x</div>`
+      ).join('');
+    }
+  }
+
+  function avAddHistory(val) {
+    avRoundHistoryList.unshift(val);
+    if (avRoundHistoryList.length > 60) avRoundHistoryList.pop();
+    avRenderHistoryUI();
+  }
+
+  function avToggleHistoryModal() {
+    const modal = document.getElementById('avHistoryModal');
+    if (modal) modal.classList.toggle('open');
+  }
+
+  const avRegisteredUsersPool = [
+    { name: '25191***42', avatar: '🦁' },
+    { name: '25194***89', avatar: '🦅' },
+    { name: 'Dawit_M', avatar: '🐺' },
+    { name: '25192***15', avatar: '🐯' },
+    { name: 'Selam_A', avatar: '🦊' },
+    { name: '25196***03', avatar: '🐼' },
+    { name: 'Bereket_T', avatar: '🐨' },
+    { name: '25193***77', avatar: '🐸' },
+    { name: 'Hanna_K', avatar: '🦋' },
+    { name: '25197***61', avatar: '🦄' },
+    { name: 'Robel_G', avatar: '🐲' },
+    { name: '25198***24', avatar: '🦈' }
+  ];
+
+  let avLiveRoundBets = [];
+  let avMyBetsHistory = [];
+  let avCurrentBoardTab = 'ALL';
+
+  function avSwitchBoardTab(tab) {
+    avCurrentBoardTab = tab;
+    document.getElementById('avTabAllBets').classList.toggle('active', tab === 'ALL');
+    document.getElementById('avTabMyBets').classList.toggle('active', tab === 'MY');
+    document.getElementById('avTabTopBets').classList.toggle('active', tab === 'TOP');
+    avRenderBetsBoard();
+  }
+
+  function avGenerateRoundUsers() {
+    avLiveRoundBets = [];
+    const betAmounts = [5, 10, 20, 25, 50, 100, 150, 200, 500, 1000];
+    const shuffled = [...avRegisteredUsersPool].sort(() => Math.random() - 0.5).slice(0, 9);
+
+    shuffled.forEach((user, idx) => {
+      const amount = betAmounts[Math.floor(Math.random() * betAmounts.length)];
+      const r = Math.random();
+      let targetCashout;
+      if (r < 0.45) targetCashout = +(1.15 + Math.random() * 0.95).toFixed(2);
+      else if (r < 0.80) targetCashout = +(2.00 + Math.random() * 2.50).toFixed(2);
+      else targetCashout = +(4.50 + Math.random() * 8.00).toFixed(2);
+
+      avLiveRoundBets.push({
+        id: 'bot_' + idx,
+        name: user.name,
+        avatar: user.avatar,
+        amount: amount,
+        targetCashout: targetCashout,
+        cashoutMult: null,
+        payout: 0,
+        status: 'ACTIVE',
+        isMe: false
+      });
+    });
+
+    avRenderBetsBoard();
+  }
+
+  function avAddMyBetToBoard(slot, amount) {
+    const entryId = `me_${Date.now()}_${slot}`;
+    const displayUser = currentUser ? `${currentUser.phone} (You)` : 'You';
+    const betObj = {
+      id: entryId,
+      slot: slot,
+      name: displayUser,
+      avatar: '⭐',
+      amount: amount,
+      targetCashout: null,
+      cashoutMult: null,
+      payout: 0,
+      status: 'ACTIVE',
+      isMe: true
+    };
+    avLiveRoundBets.unshift(betObj);
+    avMyBetsHistory.unshift(betObj);
+    if (avMyBetsHistory.length > 25) avMyBetsHistory.pop();
+    avRenderBetsBoard();
+    return entryId;
+  }
+
+  function avRemoveMyBetFromBoard(entryId) {
+    avLiveRoundBets = avLiveRoundBets.filter(b => b.id !== entryId);
+    avMyBetsHistory = avMyBetsHistory.filter(b => b.id !== entryId);
+    avRenderBetsBoard();
+  }
+
+  function avMarkMyBetWon(entryId, mult) {
+    const item = avLiveRoundBets.find(b => b.id === entryId);
+    if (item && item.status === 'ACTIVE') {
+      item.status = 'WON';
+      item.cashoutMult = mult;
+      item.payout = item.amount * mult;
+      avRenderBetsBoard();
+    }
+  }
+
+  function avUpdateSimulatedUsersCashouts(currentMult) {
+    let changed = false;
+    avLiveRoundBets.forEach(b => {
+      if (!b.isMe && b.status === 'ACTIVE' && currentMult >= b.targetCashout) {
+        b.status = 'WON';
+        b.cashoutMult = b.targetCashout;
+        b.payout = b.amount * b.targetCashout;
+        changed = true;
+      }
+    });
+    if (changed) avRenderBetsBoard();
+  }
+
+  function avFinalizeRemainingBetsAsLost() {
+    avLiveRoundBets.forEach(b => {
+      if (b.status === 'ACTIVE') {
+        b.status = 'LOST';
+        b.payout = 0;
+      }
+    });
+    avRenderBetsBoard();
+  }
+
+  function avRenderBetsBoard() {
+    const container = document.getElementById('avBetsListContainer');
+    if (!container) return;
+
+    let listToDisplay = [];
+    if (avCurrentBoardTab === 'ALL') {
+      listToDisplay = [...avLiveRoundBets].sort((a, b) => {
+        if (a.isMe !== b.isMe) return a.isMe ? -1 : 1;
+        if (a.status === 'WON' && b.status !== 'WON') return -1;
+        if (a.status !== 'WON' && b.status === 'WON') return 1;
+        return 0;
+      });
+    } else if (avCurrentBoardTab === 'MY') {
+      listToDisplay = avMyBetsHistory;
+    } else if (avCurrentBoardTab === 'TOP') {
+      listToDisplay = avLiveRoundBets
+        .filter(b => b.status === 'WON')
+        .sort((a, b) => b.payout - a.payout);
+    }
+
+    document.getElementById('avTotalBetsCount').innerText = avLiveRoundBets.length;
+    document.getElementById('avCashedOutCount').innerText = avLiveRoundBets.filter(b => b.status === 'WON').length;
+
+    if (listToDisplay.length === 0) {
+      container.innerHTML = `<div style="text-align:center; padding:16px; font-size:12px; color:#666;">No bets to display yet</div>`;
+      return;
+    }
+
+    container.innerHTML = listToDisplay.map(b => {
+      const rowClass = b.status === 'WON' ? 'won' : b.status === 'LOST' ? 'lost' : '';
+      const meClass = b.isMe ? 'is-me' : '';
+      let multHtml = `<span class="av-mult-pill">-</span>`;
+      let payoutHtml = `<span>-</span>`;
+
+      if (b.status === 'WON') {
+        multHtml = `<span class="av-mult-pill">✓ ${b.cashoutMult.toFixed(2)}x</span>`;
+        payoutHtml = `<span>${b.payout.toFixed(2)}</span><span class="av-status-icon win-check">✓</span>`;
+      } else if (b.status === 'LOST') {
+        multHtml = `<span class="av-mult-pill">✕ Lost</span>`;
+        payoutHtml = `<span>0.00</span><span class="av-status-icon loss-cross">✕</span>`;
+      }
+
+      return `
+        <div class="av-bet-row ${rowClass} ${meClass}">
+          <div class="av-user-cell">
+            <div class="av-user-avatar">${b.avatar}</div>
+            <div class="av-user-name">${b.name}</div>
+          </div>
+          <div class="av-bet-amt-cell">${b.amount.toFixed(2)}</div>
+          <div class="av-mult-cell">${multHtml}</div>
+          <div class="av-payout-cell">${payoutHtml}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  let avGameState = 'WAITING';
+  let avMultiplier = 1.00;
+  let avCrashPoint = 1.00;
+  let avPhaseStartTime = 0;
+  const AV_WAITING_DURATION = 4200;
+
+  const avBets = {
+    1: { amount: 4.00, status: 'IDLE', boardId: null },
+    2: { amount: 4.00, status: 'IDLE', boardId: null }
+  };
+
+  function avResizeCanvas() {
+    const canvas = document.getElementById('avGameCanvas');
+    if (canvas) {
+      const screen = document.getElementById('avGameScreen');
+      canvas.width = (screen && screen.clientWidth) ? screen.clientWidth : Math.min(window.innerWidth - 20, 430);
+      canvas.height = 255;
+    }
+  }
+  window.addEventListener('resize', avResizeCanvas);
+
+  function avUpdateBalanceUI() {
+    const bal = LelaWallet.getBalance();
+    const el = document.getElementById('avBalanceDisplay');
+    if (el) el.innerText = bal.toFixed(2) + ' ETB';
+  }
+
+  function avAdjustBet(slot, delta) {
+    avUnlockAndStartMusic();
+    if (avBets[slot].status !== 'IDLE') return;
+    const input = document.getElementById(`avBetInput${slot}`);
+    let val = Math.max(1, parseFloat(input.value) + delta);
+    input.value = val.toFixed(2);
+    avBets[slot].amount = val;
+    avUpdateButtonUI(slot);
+  }
+
+  function avSetBet(slot, val) {
+    avUnlockAndStartMusic();
+    if (avBets[slot].status !== 'IDLE') return;
+    document.getElementById(`avBetInput${slot}`).value = val.toFixed(2);
+    avBets[slot].amount = val;
+    avUpdateButtonUI(slot);
+  }
+
+  document.getElementById('avBetInput1').addEventListener('input', (e) => {
+    avBets[1].amount = parseFloat(e.target.value) || 0;
+    avUpdateButtonUI(1);
+  });
+  document.getElementById('avBetInput2').addEventListener('input', (e) => {
+    avBets[2].amount = parseFloat(e.target.value) || 0;
+    avUpdateButtonUI(2);
+  });
+
+  function avHandleBetClick(slot) {
+    avUnlockAndStartMusic();
+    const bet = avBets[slot];
+    bet.amount = parseFloat(document.getElementById(`avBetInput${slot}`).value);
+
+    if (bet.status === 'IDLE') {
+      if (!currentUser) {
+        return showToast('Please log in to your account first!', 'warning');
+      }
+      const res = LelaWallet.deductBet(bet.amount);
+      if (!res.success) {
+        return showToast(res.message, 'error');
+      }
+      avUpdateBalanceUI();
+      bet.status = 'QUEUED';
+      bet.boardId = avAddMyBetToBoard(slot, bet.amount);
+      avUpdateButtonUI(slot);
+    } else if (bet.status === 'QUEUED') {
+      LelaWallet.addWinnings(bet.amount);
+      avUpdateBalanceUI();
+      if (bet.boardId) avRemoveMyBetFromBoard(bet.boardId);
+      bet.boardId = null;
+      bet.status = 'IDLE';
+      avUpdateButtonUI(slot);
+    } else if (bet.status === 'ACTIVE' && avGameState === 'FLYING') {
+      const winAmount = bet.amount * avMultiplier;
+      LelaWallet.addWinnings(winAmount);
+      avUpdateBalanceUI();
+      avPlayCashoutChime();
+      if (bet.boardId) avMarkMyBetWon(bet.boardId, avMultiplier);
+      bet.boardId = null;
+      bet.status = 'IDLE';
+      avUpdateButtonUI(slot);
+      showToast(`Cashed out! +${winAmount.toFixed(2)} ETB`, 'success');
+    }
+  }
+
+  function avUpdateButtonUI(slot) {
+    const btn = document.getElementById(`avActionBtn${slot}`);
+    if (!btn) return;
+    const bet = avBets[slot];
+    btn.className = 'av-action-btn';
+
+    if (bet.status === 'IDLE') {
+      btn.innerHTML = `Bet <span>${bet.amount.toFixed(2)} ETB</span>`;
+    } else if (bet.status === 'QUEUED') {
+      btn.classList.add('av-btn-cancel');
+      btn.innerHTML = `Cancel <span>Waiting...</span>`;
+    } else if (bet.status === 'ACTIVE') {
+      btn.classList.add('av-btn-cashout');
+      btn.innerHTML = `Cash Out <span>${(bet.amount * avMultiplier).toFixed(2)} ETB</span>`;
+    }
+  }
+
+  function avGenerateCrashPoint() {
+    const r = Math.random();
+    if (r < 0.06) return 1.00;
+    return Math.max(1.02, (1 / (1 - r)) * 0.96);
+  }
+
+  function avDrawPlaneAndCurve(elapsedSec) {
+    const canvas = document.getElementById('avGameCanvas');
+    const ctx = canvas.getContext('2d');
+    const planeWrapper = document.getElementById('avPlaneWrapper');
+    const w = canvas.width || 380;
+    const h = canvas.height || 255;
+    ctx.clearRect(0, 0, w, h);
+
+    const startX = 12;
+    const startY = h - 12;
+    const maxX = w - 108;
+    const maxY = 62;
+
+    const progressRatio = Math.min(Math.max(elapsedSec / 2.2, 0), 1.0);
+    const baseEndX = startX + (maxX - startX) * progressRatio;
+    const baseEndY = startY - (startY - maxY) * Math.pow(progressRatio, 1.08);
+
+    let hoverY = 0;
+    if (progressRatio >= 0.98) {
+      const strength = Math.min((elapsedSec - 2.2) / 0.8, 1);
+      if (strength > 0) {
+        hoverY = (1 - Math.cos((elapsedSec - 2.2) * 1.6)) * 12 * strength;
+      }
+    }
+
+    const endX = baseEndX;
+    const endY = baseEndY + hoverY;
+
+    const grad = ctx.createLinearGradient(0, endY, 0, startY);
+    grad.addColorStop(0, 'rgba(255, 8, 68, 0.82)');
+    grad.addColorStop(0.55, 'rgba(230, 5, 58, 0.46)');
+    grad.addColorStop(1, 'rgba(200, 0, 45, 0.16)');
+
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.quadraticCurveTo(startX + (endX - startX) * 0.5, startY, endX, endY);
+    ctx.lineTo(endX, startY);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.quadraticCurveTo(startX + (endX - startX) * 0.5, startY, endX, endY);
+    ctx.strokeStyle = '#ff0a43';
+    ctx.lineWidth = 6;
+    ctx.shadowColor = '#ff0a43';
+    ctx.shadowBlur = 18;
+    ctx.stroke();
+    ctx.restore();
+
+    planeWrapper.style.opacity = '1';
+    planeWrapper.style.left = `${endX - 18}px`;
+    planeWrapper.style.top = `${endY - 30}px`;
+    planeWrapper.style.transform = `rotate(${-11 * progressRatio}deg)`;
+  }
+
+  function avEnterWaitingState(now) {
+    const canvas = document.getElementById('avGameCanvas');
+    const ctx = canvas.getContext('2d');
+    const planeWrapper = document.getElementById('avPlaneWrapper');
+    const h = canvas.height || 255;
+
+    avGameState = 'WAITING';
+    avPhaseStartTime = now;
+    ctx.clearRect(0, 0, canvas.width, h);
+
+    planeWrapper.style.transition = 'none';
+    planeWrapper.style.opacity = '1';
+    planeWrapper.style.left = '14px';
+    planeWrapper.style.top = `${h - 56}px`;
+    planeWrapper.style.transform = 'rotate(-5deg)';
+
+    document.getElementById('avWaitingBanner').style.display = 'flex';
+    document.getElementById('avRoundProgressFill').style.width = '100%';
+    document.getElementById('avMultiplierDisplay').style.display = 'none';
+    document.getElementById('avStatusText').style.display = 'none';
+
+    avGenerateRoundUsers();
+  }
+
+  function avEnterFlyingState(now) {
+    avGameState = 'FLYING';
+    avPhaseStartTime = now;
+    avMultiplier = 1.00;
+    avCrashPoint = avGenerateCrashPoint();
+
+    if (avSoundEnabled && !avIsPlayingMusic && avModalOpen) avStartClassical();
+    avPlayTakeoffSound();
+
+    document.getElementById('avWaitingBanner').style.display = 'none';
+    document.getElementById('avMultiplierDisplay').style.display = 'block';
+    const multText = document.getElementById('avMultiplierText');
+    multText.style.color = '#ffffff';
+    multText.style.fontSize = '62px';
+    multText.innerText = '1.00x';
+    document.getElementById('avStatusText').style.display = 'none';
+    document.getElementById('avPlayerCount').innerText = Math.floor(650 + Math.random() * 250);
+
+    [1, 2].forEach(slot => {
+      if (avBets[slot].status === 'QUEUED') {
+        avBets[slot].status = 'ACTIVE';
+        avUpdateButtonUI(slot);
+      }
+    });
+  }
+
+  function avEnterCrashedState(now) {
+    const canvas = document.getElementById('avGameCanvas');
+    const ctx = canvas.getContext('2d');
+    const planeWrapper = document.getElementById('avPlaneWrapper');
+    const w = canvas.width || 380;
+
+    avGameState = 'CRASHED';
+    avPhaseStartTime = now;
+    avPlayFlewAwaySound();
+
+    const multText = document.getElementById('avMultiplierText');
+    const statusText = document.getElementById('avStatusText');
+    multText.innerText = avMultiplier.toFixed(2) + 'x';
+    multText.style.color = '#e6053a';
+    statusText.style.display = 'block';
+    statusText.innerText = 'FLEW AWAY!';
+
+    planeWrapper.style.transition = 'left 0.45s ease-in, top 0.45s ease-in, opacity 0.45s ease-in';
+    planeWrapper.style.left = `${w + 60}px`;
+    planeWrapper.style.top = '-60px';
+    planeWrapper.style.opacity = '0';
+
+    ctx.clearRect(0, 0, w, canvas.height);
+    avAddHistory(avMultiplier);
+    avFinalizeRemainingBetsAsLost();
+
+    [1, 2].forEach(slot => {
+      if (avBets[slot].status === 'ACTIVE') {
+        avBets[slot].status = 'IDLE';
+        avBets[slot].boardId = null;
+        avUpdateButtonUI(slot);
+      }
+    });
+  }
+
+  function avGameEngineLoop(now) {
+    if (!avModalOpen) return;
+
+    if (avGameState === 'WAITING') {
+      const elapsed = now - avPhaseStartTime;
+      const remainingRatio = Math.max(0, 1 - (elapsed / AV_WAITING_DURATION));
+      document.getElementById('avRoundProgressFill').style.width = `${remainingRatio * 100}%`;
+
+      if (elapsed >= AV_WAITING_DURATION) {
+        avEnterFlyingState(now);
+      }
+    } else if (avGameState === 'FLYING') {
+      const elapsedSec = (now - avPhaseStartTime) / 1000;
+      avMultiplier = Math.pow(Math.E, 0.035 * elapsedSec);
+
+      if (avMultiplier >= avCrashPoint) {
+        avMultiplier = avCrashPoint;
+        avEnterCrashedState(now);
+      } else {
+        document.getElementById('avMultiplierText').innerText = avMultiplier.toFixed(2) + 'x';
+        avDrawPlaneAndCurve(elapsedSec);
+        avUpdateSimulatedUsersCashouts(avMultiplier);
+
+        [1, 2].forEach(slot => {
+          if (avBets[slot].status === 'ACTIVE') avUpdateButtonUI(slot);
+        });
+      }
+    } else if (avGameState === 'CRASHED') {
+      const elapsed = now - avPhaseStartTime;
+      if (elapsed >= 2600) {
+        avEnterWaitingState(now);
+      }
+    }
+
+    avAnimFrameId = requestAnimationFrame(avGameEngineLoop);
+  }
+
+  function openBuiltInAviator() {
+    avModalOpen = true;
+    const modal = document.getElementById('aviatorFullModal');
+    modal.classList.add('open');
+    modal.scrollTop = 0;
+
+    const splash = document.getElementById('avSplashOverlay');
+    splash.classList.add('show');
+    setTimeout(avDismissSplash, 1200);
+
+    avUpdateBalanceUI();
+    avResizeCanvas();
+
+    if (!avInitialized) {
+      avInitialized = true;
+      avRenderHistoryUI();
+    }
+
+    avEnterWaitingState(performance.now());
+    if (avAnimFrameId) cancelAnimationFrame(avAnimFrameId);
+    avAnimFrameId = requestAnimationFrame(avGameEngineLoop);
+  }
+
+  function closeBuiltInAviator() {
+    avModalOpen = false;
+    avStopClassical();
+    if (avAnimFrameId) {
+      cancelAnimationFrame(avAnimFrameId);
+      avAnimFrameId = null;
+    }
+    document.getElementById('aviatorFullModal').classList.remove('open');
+    updateAuthUI();
+  }
+
+  // =========================================================================
+  // 3. INITIALIZE MAIN WEBSITE
+  // =========================================================================
+  renderBanners();
+  renderHomeGames();
+  renderMatches();
+  updateAuthUI();
+  applySupportLinks();
+  setInterval(() => {
+    if (banners.length > 1) {
+      activeBannerIdx = (activeBannerIdx + 1) % banners.length;
+      const slides = document.querySelectorAll('.banner-slide');
+      const dots = document.querySelectorAll('.b-dot');
+      slides.forEach((s, i) => s.classList.toggle('active', i === activeBannerIdx));
+      dots.forEach((d, i) => d.classList.toggle('active', i === activeBannerIdx));
+    }
+  }, 3500);
+</script>
+</body>
+</html>
