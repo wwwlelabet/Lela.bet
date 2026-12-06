@@ -1155,7 +1155,7 @@
     <div class="top-cat-item" onclick="openBuiltInAviator()"><i class="fa-solid fa-plane-up"></i> Aviator</div>
     <div class="top-cat-item" onclick="openFirstGameByKeyword('chicken')"><i class="fa-solid fa-feather-pointed"></i> Chicken Road</div>
     <div class="top-cat-item" onclick="openFirstGameByKeyword('jet')"><i class="fa-solid fa-rocket"></i> JetX</div>
-    <div class="top-cat-item" onclick="openFirstGameByKeyword('plinko')"><i class="fa-solid fa-circle-dot"></i> Plinko</div>
+    <div class="top-cat-item" onclick="openFirstGameByKeyword('keno')"><i class="fa-solid fa-ticket"></i> Fast Keno</div>
   </div>
 
   <div class="banner-wrapper">
@@ -1234,8 +1234,8 @@
         <option value="Spribe">Spribe</option>
         <option value="Smartsoft">Smartsoft</option>
         <option value="InOut">InOut</option>
+        <option value="Keno">Keno</option>
         <option value="Wazdan">Wazdan</option>
-        <option value="Turbo Games">Turbo Games</option>
       </select>
     </div>
   </div>
@@ -1432,8 +1432,7 @@
     </div>
   </div>
 </div>
-
-<div id="profileView" class="view-section profile-view-wrap">
+  <div id="profileView" class="view-section profile-view-wrap">
   <div class="prof-top-card">
     <div class="prof-user-row">
       <div class="prof-avatar-info">
@@ -1976,7 +1975,7 @@
     </div>
 
     <div class="admin-section">
-      <h4>3. Add & Manage Games (Synced to Supabase)</h4>
+      <h4>3. Add & Manage Games</h4>
       <div class="form-group"><div class="input-wrap"><input type="text" id="admGameName" placeholder="Game Name (e.g. Chicken Road)"></div></div>
       <div class="form-group">
         <div class="input-wrap">
@@ -2004,7 +2003,7 @@
     </div>
 
     <div class="admin-section">
-      <h4>4. Add Banner & Photo (Synced to Supabase)</h4>
+      <h4>4. Add Banner & Photo</h4>
       <div class="form-group"><div class="input-wrap"><input type="text" id="admBanTitle" placeholder="Banner Title (optional)"></div></div>
       <div class="form-group"><div class="input-wrap"><input type="text" id="admBanSub" placeholder="Subtitle (optional)"></div></div>
       <div class="form-group">
@@ -2020,7 +2019,7 @@
     </div>
 
     <div class="admin-section">
-      <h4>5. Send Notification & Photo (Synced to Supabase)</h4>
+      <h4>5. Send Notification & Photo</h4>
       <div class="form-group"><div class="input-wrap"><input type="text" id="admNotifText" placeholder="Write notification message..."></div></div>
       <div class="form-group">
         <label style="font-size:12px;">Choose Notification Photo (optional)</label>
@@ -2037,7 +2036,7 @@
 
 <script>
   // =========================================================================
-  // 0. SUPABASE CLOUD CONNECTION (Shared across all devices & users)
+  // 0. SUPABASE CLOUD CONNECTION
   // =========================================================================
   const SUPABASE_URL = 'https://Mcryeyjozgibrimxmdbw.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_IIPu537BjgWVj2kSKPoboA_PPLfh1yf';
@@ -2048,15 +2047,13 @@
   async function syncCloudFromSupabase() {
     if (!sbClient) return;
     try {
-      const { data: rows, error } = await sbClient
-        .from('lela_store')
-        .select('*');
-
+      const { data: rows, error } = await sbClient.from('lela_store').select('*');
       if (error || !rows || !rows.length) return;
 
       rows.forEach(row => {
         if (row.key === 'games' && Array.isArray(row.value) && row.value.length) {
           games = row.value;
+          ensureCoreGamesHaveLinks();
           localStorage.setItem('lb_games', JSON.stringify(games));
         }
         if (row.key === 'banners' && Array.isArray(row.value) && row.value.length) {
@@ -2073,24 +2070,18 @@
       renderHomeGames();
       renderFullGamesLobby();
       updateAuthUI();
-    } catch (e) {
-      console.warn('Supabase sync fallback to localStorage:', e);
-    }
+    } catch (e) {}
   }
 
   async function pushCloudToSupabase(key, value) {
     if (!sbClient) return;
     try {
-      await sbClient
-        .from('lela_store')
-        .upsert({ key: key, value: value }, { onConflict: 'key' });
-    } catch (e) {
-      console.warn('Supabase push skipped:', e);
-    }
+      await sbClient.from('lela_store').upsert({ key: key, value: value }, { onConflict: 'key' });
+    } catch (e) {}
   }
 
   // =========================================================================
-  // 1. UNIFIED WALLET SYSTEM (Syncs Main Website, Aviator & Chicken Road)
+  // 1. UNIFIED WALLET SYSTEM (Syncs Main Website, Aviator, Chicken Road, Fast Keno & JetX)
   // =========================================================================
   const LelaWallet = (function () {
     const USER_KEY = 'lb_current_user';
@@ -2267,12 +2258,13 @@
     { id: 3, title: 'Multi-Bet Boost up to 500%', sub: 'Combine matches and boost your winnings!', img: '' }
   ];
 
+  // Built-in Games with Permanent Live Links (Aviator, Chicken Road, Fast Keno, JetX)
   const defaultGames = [
     { id: 1, name: 'Aviator', cat: 'Crash Games', prov: 'Spribe', builtIn: 'aviator', url: '', color: 'linear-gradient(135deg,#b71540,#eb2f06)', icon: 'fa-plane-up', img: '' },
-    { id: 2, name: 'Chicken Road', cat: 'Crash Games', prov: 'InOut', url: '', color: 'linear-gradient(135deg,#e67e22,#f39c12)', icon: 'fa-feather-pointed', img: '' },
-    { id: 3, name: 'Crash X', cat: 'Crash Games', prov: 'Turbo Games', builtIn: 'aviator', url: '', color: 'linear-gradient(135deg,#006266,#12cbc4)', icon: 'fa-chart-line', img: '' },
-    { id: 4, name: 'JetX', cat: 'Crash Games', prov: 'Smartsoft', builtIn: 'aviator', url: '', color: 'linear-gradient(135deg,#1e3799,#4a69bd)', icon: 'fa-rocket', img: '' },
-    { id: 5, name: 'Fast Keno', cat: 'Keno & Lottery', prov: 'Keno', url: '', color: 'linear-gradient(135deg,#6F1E51,#B53471)', icon: 'fa-ticket', img: '' },
+    { id: 2, name: 'Chicken Road', cat: 'Crash Games', prov: 'InOut', url: 'https://wwwlelabet.github.io/Chicken-Road/', color: 'linear-gradient(135deg,#e67e22,#f39c12)', icon: 'fa-feather-pointed', img: '' },
+    { id: 3, name: 'Fast Keno', cat: 'Keno & Lottery', prov: 'Keno', url: 'https://wwwlelabet.github.io/Fast-keno/', color: 'linear-gradient(135deg,#6F1E51,#B53471)', icon: 'fa-ticket', img: '' },
+    { id: 4, name: 'JetX', cat: 'Crash Games', prov: 'Smartsoft', url: 'https://wwwlelabet.github.io/Jet-x/', color: 'linear-gradient(135deg,#1e3799,#4a69bd)', icon: 'fa-rocket', img: '' },
+    { id: 5, name: 'Crash X', cat: 'Crash Games', prov: 'Turbo Games', builtIn: 'aviator', url: '', color: 'linear-gradient(135deg,#006266,#12cbc4)', icon: 'fa-chart-line', img: '' },
     { id: 6, name: '16 Coins', cat: 'Instant Win', prov: 'Wazdan', url: '', color: 'linear-gradient(135deg,#009432,#A3CB38)', icon: 'fa-coins', img: '' },
     { id: 7, name: '2021 Hit Slot', cat: 'Slots', prov: 'Endorphina', url: '', color: 'linear-gradient(135deg,#EA2027,#EE5A24)', icon: 'fa-7', img: '' }
   ];
@@ -2288,6 +2280,47 @@
 
   let banners = JSON.parse(localStorage.getItem('lb_banners')) || defaultBanners;
   let games = JSON.parse(localStorage.getItem('lb_games')) || defaultGames;
+
+  function ensureCoreGamesHaveLinks() {
+    let changed = false;
+    const corePresets = [
+      { key: 'aviator', name: 'Aviator', cat: 'Crash Games', prov: 'Spribe', builtIn: 'aviator', url: '', color: 'linear-gradient(135deg,#b71540,#eb2f06)', icon: 'fa-plane-up' },
+      { key: 'chicken', name: 'Chicken Road', cat: 'Crash Games', prov: 'InOut', url: 'https://wwwlelabet.github.io/Chicken-Road/', color: 'linear-gradient(135deg,#e67e22,#f39c12)', icon: 'fa-feather-pointed' },
+      { key: 'keno', name: 'Fast Keno', cat: 'Keno & Lottery', prov: 'Keno', url: 'https://wwwlelabet.github.io/Fast-keno/', color: 'linear-gradient(135deg,#6F1E51,#B53471)', icon: 'fa-ticket' },
+      { key: 'jet', name: 'JetX', cat: 'Crash Games', prov: 'Smartsoft', url: 'https://wwwlelabet.github.io/Jet-x/', color: 'linear-gradient(135deg,#1e3799,#4a69bd)', icon: 'fa-rocket' }
+    ];
+
+    corePresets.forEach((preset, idx) => {
+      const existing = games.find(g => (g.name || '').toLowerCase().includes(preset.key));
+      if (existing) {
+        if (preset.builtIn === 'aviator' && !existing.url) {
+          if (existing.builtIn !== 'aviator') { existing.builtIn = 'aviator'; changed = true; }
+        } else if (preset.url && (!existing.url || existing.url.includes('yonikende-pixel.github.io/Aviator1'))) {
+          existing.url = preset.url;
+          delete existing.builtIn;
+          changed = true;
+        }
+      } else {
+        games.splice(idx, 0, {
+          id: Date.now() + idx + 10,
+          name: preset.name,
+          cat: preset.cat,
+          prov: preset.prov,
+          builtIn: preset.builtIn || undefined,
+          url: preset.url,
+          color: preset.color,
+          icon: preset.icon,
+          img: ''
+        });
+        changed = true;
+      }
+    });
+
+    if (changed) {
+      localStorage.setItem('lb_games', JSON.stringify(games));
+    }
+  }
+  ensureCoreGamesHaveLinks();
 
   let users = JSON.parse(localStorage.getItem('lb_users')) || [];
   let currentUser = JSON.parse(localStorage.getItem('lb_current_user')) || null;
@@ -2524,17 +2557,20 @@
   }
 
   function openFirstGameByKeyword(kw) {
-    if (kw.toLowerCase() === 'aviator') {
+    const low = kw.toLowerCase();
+    if (low === 'aviator') {
       const avGame = games.find(g => g.name.toLowerCase().includes('aviator'));
       if (avGame && avGame.url && avGame.url.trim()) return openGameInIframe(avGame.name, avGame.url.trim());
       return openBuiltInAviator();
     }
-    const found = games.find(g => g.name.toLowerCase().includes(kw.toLowerCase()));
+    const found = games.find(g => g.name.toLowerCase().includes(low));
     if (found) {
       if (found.url && found.url.trim()) return openGameInIframe(found.name, found.url.trim());
       if (found.builtIn === 'aviator') return openBuiltInAviator();
-      return showToast(`Game URL for "${found.name}" has not been added in Admin Panel yet!`, 'warning');
     }
+    if (low === 'chicken') return openGameInIframe('Chicken Road', 'https://wwwlelabet.github.io/Chicken-Road/');
+    if (low === 'keno') return openGameInIframe('Fast Keno', 'https://wwwlelabet.github.io/Fast-keno/');
+    if (low === 'jet') return openGameInIframe('JetX', 'https://wwwlelabet.github.io/Jet-x/');
     switchView('gamesView');
   }
 
@@ -3207,7 +3243,7 @@
     renderFullGamesLobby();
     renderAdminData();
     closeModal('editGameModal');
-    showToast(`"${newName}" updated & synced to Supabase!`, 'success');
+    showToast(`"${newName}" updated successfully!`, 'success');
   }
 
   function deleteEditedGame() {
@@ -3323,8 +3359,8 @@
     renderHomeGames();
     renderFullGamesLobby();
     renderAdminData();
-    showAdminConfirmation('admGameStatus', `"${name}" added & synced to Supabase!`);
-    showToast(`"${name}" added & synced!`, 'success');
+    showAdminConfirmation('admGameStatus', `"${name}" added!`);
+    showToast(`"${name}" added!`, 'success');
   }
 
   function adminAddBanner() {
@@ -3348,8 +3384,8 @@
     document.getElementById('admBanPreview').style.display = 'none';
     renderBanners();
     renderAdminData();
-    showAdminConfirmation('admBannerStatus', 'Banner posted & synced to Supabase!');
-    showToast('Banner posted & synced!', 'success');
+    showAdminConfirmation('admBannerStatus', 'Banner posted successfully!');
+    showToast('Banner posted!', 'success');
   }
 
   function adminSendNotif() {
@@ -3364,7 +3400,7 @@
     adminSelectedImages.notif = '';
     document.getElementById('admNotifPreview').style.display = 'none';
     updateAuthUI();
-    showAdminConfirmation('admNotifStatus', 'Notification sent & synced!');
+    showAdminConfirmation('admNotifStatus', 'Notification sent!');
     showToast('Notification sent!', 'success');
   }
 
@@ -4171,3 +4207,4 @@
 </script>
 </body>
 </html>
+
