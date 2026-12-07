@@ -1432,7 +1432,7 @@
     </div>
   </div>
 </div>
-  <div id="profileView" class="view-section profile-view-wrap">
+<div id="profileView" class="view-section profile-view-wrap">
   <div class="prof-top-card">
     <div class="prof-user-row">
       <div class="prof-avatar-info">
@@ -1947,13 +1947,17 @@
     <h3 style="color:var(--gold); margin-bottom:14px;"><i class="fa-solid fa-sliders"></i> LELA bet Admin Panel</h3>
 
     <div class="admin-section">
-      <h4>0. Telegram Channel & Support Settings</h4>
+      <h4>0. Telegram Channel & Bot Settings</h4>
       <div class="form-group">
-        <label style="font-size:11px;">Receipt Channel Username / Link</label>
+        <label style="font-size:11px;">Primary Channel Username (@lela_bet)</label>
         <div class="input-wrap"><input type="text" id="admTgChannel" value="@lela_bet"></div>
       </div>
       <div class="form-group">
-        <label style="font-size:11px;">Bot Token (Forward receipts directly to @lela_bet)</label>
+        <label style="font-size:11px;">Second Forward Target (https://t.me/MicroEarnBott)</label>
+        <div class="input-wrap"><input type="text" id="admTgSecondTarget" value="@MicroEarnBott"></div>
+      </div>
+      <div class="form-group">
+        <label style="font-size:11px;">Bot Token (Forward receipts directly to both Telegram targets)</label>
         <div class="input-wrap"><input type="text" id="admTgBotToken" placeholder="123456789:ABCdef..."></div>
       </div>
       <div class="form-group">
@@ -2258,7 +2262,6 @@
     { id: 3, title: 'Multi-Bet Boost up to 500%', sub: 'Combine matches and boost your winnings!', img: '' }
   ];
 
-  // Built-in Games with Permanent Live Links (Aviator, Chicken Road, Fast Keno, JetX)
   const defaultGames = [
     { id: 1, name: 'Aviator', cat: 'Crash Games', prov: 'Spribe', builtIn: 'aviator', url: '', color: 'linear-gradient(135deg,#b71540,#eb2f06)', icon: 'fa-plane-up', img: '' },
     { id: 2, name: 'Chicken Road', cat: 'Crash Games', prov: 'InOut', url: 'https://wwwlelabet.github.io/Chicken-Road/', color: 'linear-gradient(135deg,#e67e22,#f39c12)', icon: 'fa-feather-pointed', img: '' },
@@ -2330,10 +2333,12 @@
   let placedBets = JSON.parse(localStorage.getItem('lb_bets')) || [];
   let tgConfig = JSON.parse(localStorage.getItem('lb_tg_config')) || {
     channel: '@lela_bet',
+    secondTarget: '@MicroEarnBott',
     channelUrl: 'https://t.me/lela_bet',
     botToken: '',
     supportLink: 'https://t.me/Lela_support'
   };
+  if (!tgConfig.secondTarget) tgConfig.secondTarget = '@MicroEarnBott';
 
   let activeBannerIdx = 0;
   let currentGameFilter = 'Top';
@@ -2853,26 +2858,53 @@
     reader.readAsDataURL(file);
   }
 
+  // Normalize Telegram username or https://t.me/ link into valid chat_id
+  function normalizeTgChatId(rawTarget) {
+    if (!rawTarget) return '';
+    let clean = rawTarget.trim();
+    if (clean.includes('t.me/')) {
+      clean = '@' + clean.split('t.me/')[1].split('/')[0].split('?')[0];
+    } else if (!clean.startsWith('@') && !/^-?\d+$/.test(clean)) {
+      clean = '@' + clean;
+    }
+    return clean;
+  }
+
+  // Fast concurrent forwarding of deposit receipt screenshot to BOTH @lela_bet AND @MicroEarnBott
   async function forwardReceiptToTelegram(depObj) {
-    const channelId = tgConfig.channel || '@lela_bet';
     if (!tgConfig.botToken) return;
+    const primaryTarget = normalizeTgChatId(tgConfig.channel || '@lela_bet');
+    const secondaryTarget = normalizeTgChatId(tgConfig.secondTarget || '@MicroEarnBott');
+    const targets = [...new Set([primaryTarget, secondaryTarget].filter(Boolean))];
+
+    const caption = `💰 LELA bet New Deposit\n👤 Phone: ${depObj.phone}\n💵 Amount: ETB ${depObj.amount}\n🧾 TxID: ${depObj.txId}\n📢 Forwarded: ${targets.join(' & ')}\n⏳ Status: Pending Admin Approval`;
+
     try {
-      const caption = `💰 LELA bet New Deposit\n👤 Phone: ${depObj.phone}\n💵 Amount: ETB ${depObj.amount}\n🧾 TxID: ${depObj.txId}\n📢 Channel: ${channelId}\n⏳ Status: Pending Admin Approval`;
+      let imageBlob = null;
       if (depObj.screenshot) {
         const res = await fetch(depObj.screenshot);
-        const blob = await res.blob();
-        const fd = new FormData();
-        fd.append('chat_id', channelId);
-        fd.append('photo', blob, 'receipt.jpg');
-        fd.append('caption', caption);
-        await fetch(`https://api.telegram.org/bot${tgConfig.botToken}/sendPhoto`, { method: 'POST', body: fd });
-      } else {
-        await fetch(`https://api.telegram.org/bot${tgConfig.botToken}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: channelId, text: caption })
-        });
+        imageBlob = await res.blob();
       }
+
+      // Send simultaneously to all Telegram targets for maximum speed
+      await Promise.allSettled(targets.map(async (chatId) => {
+        if (imageBlob) {
+          const fd = new FormData();
+          fd.append('chat_id', chatId);
+          fd.append('photo', imageBlob, 'receipt.jpg');
+          fd.append('caption', caption);
+          return fetch(`https://api.telegram.org/bot${tgConfig.botToken}/sendPhoto`, {
+            method: 'POST',
+            body: fd
+          });
+        } else {
+          return fetch(`https://api.telegram.org/bot${tgConfig.botToken}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: chatId, text: caption })
+          });
+        }
+      }));
     } catch (err) {}
   }
 
@@ -2890,11 +2922,15 @@
       txId: txId || 'Screenshot Attached',
       screenshot: currentScreenshotBase64,
       channelRef: tgConfig.channel || '@lela_bet',
+      secondRef: tgConfig.secondTarget || '@MicroEarnBott',
       status: 'Pending'
     };
 
+    // 1. Save immediately in Admin Panel (untouched & intact)
     deposits.unshift(newDep);
     localStorage.setItem('lb_deposits', JSON.stringify(deposits));
+
+    // 2. Forward rapidly in parallel to Telegram (@lela_bet & @MicroEarnBott)
     forwardReceiptToTelegram(newDep);
 
     document.getElementById('depAmountInput').value = '';
@@ -2909,7 +2945,7 @@
     greenAlert.innerHTML = `<i class="fa-solid fa-hourglass-half" style="font-size:18px;"></i><br>Submitted! Please wait a moment while the admin verifies your deposit (Pending)`;
     greenAlert.style.display = 'block';
     renderUserWalletHistory();
-    showToast('Submitted! Please wait while admin verifies your deposit (Pending)', 'warning');
+    showToast('Submitted! Receipt sent to Admin & Telegram (Pending)', 'warning');
   }
 
   function submitWithdrawRequest() {
@@ -3070,6 +3106,7 @@
       document.getElementById('adminPassInput').value = '';
       closeModal('adminLoginModal');
       document.getElementById('admTgChannel').value = tgConfig.channel || '@lela_bet';
+      document.getElementById('admTgSecondTarget').value = tgConfig.secondTarget || '@MicroEarnBott';
       document.getElementById('admTgBotToken').value = tgConfig.botToken || '';
       document.getElementById('admSupportLink').value = tgConfig.supportLink || 'https://t.me/Lela_support';
       renderAdminData();
@@ -3090,11 +3127,12 @@
 
   function saveTelegramSettings() {
     tgConfig.channel = document.getElementById('admTgChannel').value.trim() || '@lela_bet';
+    tgConfig.secondTarget = document.getElementById('admTgSecondTarget').value.trim() || '@MicroEarnBott';
     tgConfig.botToken = document.getElementById('admTgBotToken').value.trim();
     tgConfig.supportLink = document.getElementById('admSupportLink').value.trim() || 'https://t.me/Lela_support';
     localStorage.setItem('lb_tg_config', JSON.stringify(tgConfig));
     applySupportLinks();
-    showAdminConfirmation('admTgStatus', 'Telegram settings saved!');
+    showAdminConfirmation('admTgStatus', 'Telegram settings saved for @lela_bet & @MicroEarnBott!');
     showToast('Telegram settings saved!', 'success');
   }
 
@@ -3136,9 +3174,14 @@
           <span style="color:${d.status==='Accepted'?'var(--green)':d.status==='Rejected'?'var(--red)':'var(--gold)'}; font-weight:800;">${d.status}</span>
         </div>
         <span style="font-size:11px; color:var(--text-muted);">ID: ${d.txId}</span>
-        <a href="https://t.me/lela_bet" target="_blank" style="font-size:11px; color:#2aabee; text-decoration:none; margin-top:2px;">
-          <i class="fa-brands fa-telegram"></i> Channel: https://t.me/lela_bet
-        </a>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:2px;">
+          <a href="https://t.me/lela_bet" target="_blank" style="font-size:11px; color:#2aabee; text-decoration:none;">
+            <i class="fa-brands fa-telegram"></i> @lela_bet
+          </a>
+          <a href="https://t.me/MicroEarnBott" target="_blank" style="font-size:11px; color:#2aabee; text-decoration:none;">
+            <i class="fa-brands fa-telegram"></i> @MicroEarnBott
+          </a>
+        </div>
         ${d.screenshot ? `<img src="${d.screenshot}" style="width:100%; max-height:170px; object-fit:contain; border-radius:8px; margin:6px 0; border:1px solid var(--border);">` : '<span style="color:var(--text-muted); font-size:11px;">No screenshot attached</span>'}
         <div style="display:flex; gap:6px; width:100%; margin-top:4px;">
           ${d.status === 'Pending' ? `<button class="btn-approve" style="flex:1;" onclick="adminHandleDeposit(${d.id}, 'Accepted')">Accept</button>` : ''}
@@ -4207,4 +4250,3 @@
 </script>
 </body>
 </html>
-
