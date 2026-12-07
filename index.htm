@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta property="og:image" content="https://wwwlelabet.github.io/Lela.bet/1796576582249.jpg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>LELA bet</title>
@@ -816,6 +815,10 @@
     cursor: pointer;
     margin-top: 6px;
   }
+  .btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
   .admin-section { background: var(--bg-input); padding: 12px; border-radius: 12px; margin-bottom: 14px; }
   .admin-section h4 { color: var(--gold); font-size: 14px; margin-bottom: 10px; }
   .admin-list-item {
@@ -870,7 +873,9 @@
   .toast.error { background: #2e151b; border-color: var(--red); color: #ff6b7a; }
   .toast.warning { background: #2c2412; border-color: var(--gold); color: var(--gold); }
 
-  /* INTEGRATED AVIATOR STYLES */
+  /* =========================================================
+     INTEGRATED AVIATOR FULL-SCREEN ENGINE STYLES
+  ========================================================= */
   .aviator-full-modal {
     position: fixed;
     inset: 0;
@@ -881,7 +886,10 @@
     align-items: flex-start;
     overflow-y: auto;
   }
-  .aviator-full-modal.open { display: flex !important; }
+  .aviator-full-modal.open {
+    display: flex !important;
+  }
+
   .av-app-container {
     width: 100%;
     max-width: 450px;
@@ -894,6 +902,7 @@
     min-height: 100vh;
     user-select: none;
   }
+
   .av-splash-overlay {
     position: fixed;
     inset: 0;
@@ -931,7 +940,14 @@
     0% { transform: scale(0.7); opacity: 0.4; }
     100% { transform: scale(1.2); opacity: 1; }
   }
-  .av-header { display: flex; justify-content: space-between; align-items: center; padding: 4px 2px; flex-shrink: 0; }
+
+  .av-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 2px;
+    flex-shrink: 0;
+  }
   .av-back-btn {
     background-color: #1f2024;
     color: #ffffff;
@@ -964,14 +980,22 @@
   }
   .av-sound-btn.muted { opacity: 0.45; border-color: #e6053a; }
   .av-menu-icon { color: #888; font-size: 18px; cursor: pointer; padding: 2px 4px; }
+
   .av-history-bar-wrapper { display: flex; align-items: center; gap: 6px; padding: 2px; position: relative; flex-shrink: 0; }
   .av-history-bar { display: flex; align-items: center; gap: 8px; overflow-x: auto; flex: 1; padding: 2px; scrollbar-width: none; }
   .av-history-bar::-webkit-scrollbar { display: none; }
-  .av-history-item { font-size: 12px; font-weight: 700; white-space: nowrap; background-color: rgba(255, 255, 255, 0.04); padding: 2px 7px; border-radius: 10px; }
+  .av-history-item {
+    font-size: 12px; font-weight: 700; white-space: nowrap;
+    background-color: rgba(255, 255, 255, 0.04); padding: 2px 7px; border-radius: 10px;
+  }
   .av-hist-blue { color: #34b4eb; }
   .av-hist-purple { color: #913ef8; }
   .av-hist-pink { color: #c017b4; }
-  .av-history-more { background-color: #252629; color: #fff; border: 1px solid #383a40; padding: 3px 11px; border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+  .av-history-more {
+    background-color: #252629; color: #fff; border: 1px solid #383a40;
+    padding: 3px 11px; border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+
   .av-history-modal {
     display: none; position: absolute; top: 82px; left: 10px; right: 10px;
     background-color: #1b1c1f; border: 1px solid #2f333a; border-radius: 14px;
@@ -984,6 +1008,7 @@
   .av-history-close-btn { background-color: #2c2e33; color: #fff; border: none; width: 24px; height: 24px; border-radius: 50%; font-size: 12px; font-weight: bold; cursor: pointer; }
   .av-history-grid { display: flex; flex-wrap: wrap; gap: 6px; max-height: 180px; overflow-y: auto; }
   .av-history-grid-item { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 12px; background-color: #141517; border: 1px solid #26282e; }
+
   .av-game-screen {
     position: relative;
     width: 100%;
@@ -1004,10 +1029,28 @@
     background: repeating-conic-gradient(from -8deg, rgba(255, 255, 255, 0.055) 0deg 10deg, transparent 10deg 21deg);
     animation: avSpinRays 50s linear infinite; pointer-events: none;
   }
-  @keyframes avSpinRays { 0% { transform: translate(-50%, 50%) rotate(0deg); } 100% { transform: translate(-50%, 50%) rotate(360deg); } }
-  #avGameCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; display: block; }
-  .av-plane-wrapper { position: absolute; z-index: 3; width: 95px; pointer-events: none; transform-origin: center center; }
+  @keyframes avSpinRays {
+    0% { transform: translate(-50%, 50%) rotate(0deg); }
+    100% { transform: translate(-50%, 50%) rotate(360deg); }
+  }
+  #avGameCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    display: block;
+  }
+  .av-plane-wrapper {
+    position: absolute;
+    z-index: 3;
+    width: 95px;
+    pointer-events: none;
+    transform-origin: center center;
+  }
   .av-plane-svg { width: 100%; height: auto; display: block; overflow: visible; filter: drop-shadow(0 0 10px rgba(255, 10, 65, 0.7)); }
+
   .av-waiting-banner {
     position: relative; z-index: 12; display: flex; flex-direction: column;
     align-items: center; justify-content: center; text-align: center; gap: 8px;
@@ -1036,6 +1079,7 @@
   .av-since-text { font-size: 10px; color: #888; }
   .av-round-progress-track { width: 180px; height: 5px; background-color: rgba(255, 255, 255, 0.15); border-radius: 10px; overflow: hidden; margin-top: 4px; }
   .av-round-progress-fill { height: 100%; width: 100%; background-color: #e6053a; border-radius: 10px; box-shadow: 0 0 8px #e6053a; transition: width 0.05s linear; }
+
   .av-multiplier-display { position: relative; z-index: 10; text-align: center; display: none; }
   .av-multiplier-text { font-size: 62px; font-weight: 800; color: #ffffff; letter-spacing: -1px; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95); }
   .av-status-text { font-size: 17px; color: #e6053a; font-weight: 800; margin-top: 2px; letter-spacing: 0.5px; display: none; }
@@ -1049,6 +1093,7 @@
   .av-avatar:first-child { margin-left: 0; background: #ff5722; }
   .av-avatar:nth-child(2) { background: #ffc107; }
   .av-avatar:nth-child(3) { background: #e0e0e0; }
+
   .av-bet-panel { background-color: #1b1c1d; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; position: relative; flex-shrink: 0; }
   .av-tabs { display: flex; background-color: #141516; border-radius: 20px; padding: 2px; width: 200px; margin: 0 auto; }
   .av-tab { flex: 1; text-align: center; padding: 4px 0; font-size: 12px; border-radius: 18px; cursor: pointer; color: #888; }
@@ -1069,6 +1114,7 @@
   .av-action-btn span { font-size: 16px; font-weight: 500; margin-top: 2px; }
   .av-btn-cancel { background-color: #dc3545; border-color: #e4606d; box-shadow: 0 3px 0 #a71d2a; }
   .av-btn-cashout { background-color: #e67e22; border-color: #f39c12; box-shadow: 0 3px 0 #b35c0e; }
+
   .av-bets-board { background-color: #1b1c1d; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 8px; border: 1px solid #26282c; flex-shrink: 0; }
   .av-board-tabs { display: flex; background-color: #141516; border-radius: 20px; padding: 3px; width: 100%; }
   .av-board-tab { flex: 1; text-align: center; padding: 5px 0; font-size: 12px; font-weight: 600; border-radius: 18px; cursor: pointer; color: #888; }
@@ -1171,10 +1217,6 @@
     <div class="g-pill" onclick="filterGames('Instant Win', this)"><i class="fa-solid fa-bolt"></i> Instant Win</div>
     <div class="g-pill" onclick="filterGames('Slots', this)"><i class="fa-solid fa-7"></i> Slots</div>
     <div class="g-pill" onclick="filterGames('Live Casino', this)"><i class="fa-solid fa-dice"></i> Live Casino</div>
-    <div class="g-pill" onclick="filterGames('Table Games', this)"><i class="fa-solid fa-spade"></i> Table Games</div>
-    <div class="g-pill" onclick="filterGames('Game Shows', this)"><i class="fa-solid fa-tv"></i> Game Shows</div>
-    <div class="g-pill" onclick="filterGames('Shooting', this)"><i class="fa-solid fa-crosshairs"></i> Shooting</div>
-    <div class="g-pill" onclick="filterGames('Video Poker', this)"><i class="fa-solid fa-diamond"></i> Video Poker</div>
   </div>
 
   <div class="games-grid" id="homeGamesGrid"></div>
@@ -1234,8 +1276,8 @@
         <option value="Spribe">Spribe</option>
         <option value="Smartsoft">Smartsoft</option>
         <option value="InOut">InOut</option>
-        <option value="Keno">Keno</option>
         <option value="Wazdan">Wazdan</option>
+        <option value="Turbo Games">Turbo Games</option>
       </select>
     </div>
   </div>
@@ -1246,6 +1288,7 @@
   <div class="games-grid" id="lobbyFeaturedGames"></div>
 </div>
 
+<!-- External Iframe Game Modal (JetX, Fast Keno, Chicken Road & other external games) -->
 <div id="iframeGameModal" class="iframe-game-view">
   <div class="iframe-top-bar">
     <button class="iframe-back-btn" onclick="closeIframeGame()"><i class="fa-solid fa-arrow-left"></i> Back</button>
@@ -1255,6 +1298,7 @@
   <iframe id="gameIframeEl" class="game-iframe-el" allow="autoplay; fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
 </div>
 
+<!-- Built-in Integrated Aviator Game Modal -->
 <div id="aviatorFullModal" class="aviator-full-modal">
   <div class="av-splash-overlay" id="avSplashOverlay" onclick="avDismissSplash()">
     <div class="av-splash-powered">POWERED BY</div>
@@ -1357,6 +1401,7 @@
       </div>
     </div>
 
+    <!-- Bet Panel 1 -->
     <div class="av-bet-panel">
       <div class="av-tabs">
         <div class="av-tab active">Bet</div>
@@ -1383,6 +1428,7 @@
       </div>
     </div>
 
+    <!-- Bet Panel 2 -->
     <div class="av-bet-panel">
       <div class="av-tabs">
         <div class="av-tab active">Bet</div>
@@ -1409,6 +1455,7 @@
       </div>
     </div>
 
+    <!-- Live User Bets & Leaderboard -->
     <div class="av-bets-board">
       <div class="av-board-tabs">
         <div class="av-board-tab active" id="avTabAllBets" onclick="avSwitchBoardTab('ALL')">All Bets</div>
@@ -1432,6 +1479,7 @@
     </div>
   </div>
 </div>
+
 <div id="profileView" class="view-section profile-view-wrap">
   <div class="prof-top-card">
     <div class="prof-user-row">
@@ -1505,10 +1553,10 @@
       </div>
       <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
     </a>
-    <a href="https://t.me/lela_bet" target="_blank" class="prof-menu-item" style="text-decoration:none; color:#fff;">
+    <a href="https://t.me/MicroEarnBott" target="_blank" class="prof-menu-item" style="text-decoration:none; color:#fff;">
       <div class="prof-menu-left">
         <div class="prof-menu-icon" style="color:var(--gold);"><i class="fa-solid fa-bullhorn"></i></div>
-        <div class="prof-menu-text"><h4>Official Telegram Channel</h4><p>https://t.me/lela_bet</p></div>
+        <div class="prof-menu-text"><h4>Official Telegram Bot</h4><p>https://t.me/MicroEarnBott</p></div>
       </div>
       <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
     </a>
@@ -1547,6 +1595,7 @@
       <button class="btn-copy-num" onclick="copyAccountNumber('0967339098', 'CBE Birr')"><i class="fa-regular fa-copy"></i> Copy</button>
     </div>
 
+    <!-- 15-Minute Countdown Box -->
     <div id="depositCountdownBox" class="countdown-alert-box">
       <div class="countdown-timer-text"><i class="fa-regular fa-clock"></i> <span id="depositTimerDisplay">15:00</span></div>
       <div class="countdown-warning-desc">
@@ -1583,7 +1632,7 @@
       <img id="depScreenshotPreview" style="display:none; width:100%; max-height:150px; object-fit:contain; margin-top:8px; border-radius:8px; border:1px solid var(--border);">
     </div>
 
-    <button class="btn-submit" onclick="submitDepositRequest()">Submit Deposit</button>
+    <button class="btn-submit" id="submitDepositBtn" onclick="submitDepositRequest()">Submit Deposit</button>
 
     <div id="depositGreenAlert" class="status-banner-box warning">
       <i class="fa-solid fa-hourglass-half" style="font-size:18px;"></i><br>
@@ -1611,7 +1660,7 @@
       <label>Phone number</label>
       <div class="input-wrap"><input type="tel" id="wdPhoneInput" placeholder="09xxxxxxxx"></div>
     </div>
-    <button class="btn-submit" onclick="submitWithdrawRequest()">Request Withdrawal</button>
+    <button class="btn-submit" id="submitWithdrawBtn" onclick="submitWithdrawRequest()">Request Withdrawal</button>
 
     <div id="withdrawGreenAlert" class="status-banner-box warning">
       <i class="fa-solid fa-hourglass-half" style="font-size:18px;"></i><br>
@@ -1626,7 +1675,7 @@
 <footer>
   <div class="footer-links">
     <a href="https://t.me/Lela_support" target="_blank">Customer Service</a>
-    <a href="https://t.me/lela_bet" target="_blank">Telegram Channel</a>
+    <a href="https://t.me/MicroEarnBott" target="_blank">Telegram Bot</a>
     <a onclick="openInfoModal('Privacy Policy', 'Your personal information and account details are strictly protected.')">Privacy Policy</a>
     <a onclick="openInfoModal('Terms of Use', '18+ only. Please play responsibly.')">Terms of Use</a>
   </div>
@@ -1638,8 +1687,8 @@
     <a href="https://t.me/Lela_support" target="_blank" class="btn-support">
       <i class="fa-regular fa-paper-plane"></i> Customer Service (@Lela_support)
     </a>
-    <a href="https://t.me/lela_bet" target="_blank" class="btn-support">
-      <i class="fa-brands fa-telegram"></i> Channel (@lela_bet)
+    <a href="https://t.me/MicroEarnBott" target="_blank" class="btn-support">
+      <i class="fa-brands fa-telegram"></i> Bot (@MicroEarnBott)
     </a>
   </div>
   <div class="footer-copy">© 2026 LELA bet</div>
@@ -1702,28 +1751,10 @@
   <div class="drawer-row" onclick="toggleDrawer(); openModal('promoModal')"><div class="drawer-row-left"><i class="fa-solid fa-gift" style="color:var(--gold);"></i> Bonuses</div></div>
   <div class="drawer-row" onclick="toggleDrawer(); openInfoModal('FAQ & How to Play', '1. Register an account 2. Deposit via Telebirr or CBE Birr 3. Pick your favorite games or matches and win!')"><div class="drawer-row-left"><i class="fa-regular fa-circle-question"></i> FAQ / How to play</div></div>
   <a href="https://t.me/Lela_support" target="_blank" class="drawer-row" style="text-decoration:none;"><div class="drawer-row-left"><i class="fa-brands fa-telegram" style="color:#2aabee;"></i> Customer Service (@Lela_support)</div></a>
-  <a href="https://t.me/lela_bet" target="_blank" class="drawer-row" style="text-decoration:none;"><div class="drawer-row-left"><i class="fa-solid fa-bullhorn" style="color:var(--gold);"></i> Telegram Channel (@lela_bet)</div></a>
+  <a href="https://t.me/MicroEarnBott" target="_blank" class="drawer-row" style="text-decoration:none;"><div class="drawer-row-left"><i class="fa-solid fa-bullhorn" style="color:var(--gold);"></i> Telegram Bot (@MicroEarnBott)</div></a>
 </div>
 
-<div class="modal-backdrop" id="deleteConfirmModal" style="z-index: 320;">
-  <div class="modal-card">
-    <button class="modal-close" onclick="closeModal('deleteConfirmModal')"><i class="fa-solid fa-xmark"></i></button>
-    <div class="auth-header">
-      <div class="auth-icon-box" style="background:rgba(255,71,87,0.2); color:var(--red);"><i class="fa-solid fa-trash-can"></i></div>
-      <h3 style="color:var(--red);">Confirm Delete</h3>
-      <p id="deleteTargetLabel" style="font-size:12px; color:var(--text-muted); margin-top:4px;">Enter admin password to delete</p>
-    </div>
-    <div class="form-group">
-      <label>Password</label>
-      <div class="input-wrap"><i class="fa-solid fa-lock"></i><input type="password" id="deletePassInput" placeholder="••••••••"></div>
-    </div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-      <button class="btn-submit" style="background:var(--bg-pill);" onclick="closeModal('deleteConfirmModal')">Cancel</button>
-      <button class="btn-submit" style="background:var(--red);" onclick="executeProtectedDelete()">Delete</button>
-    </div>
-  </div>
-</div>
-
+<!-- Game Settings / Edit Modal -->
 <div class="modal-backdrop" id="editGameModal" style="z-index: 310;">
   <div class="modal-card">
     <button class="modal-close" onclick="closeModal('editGameModal')"><i class="fa-solid fa-xmark"></i></button>
@@ -1787,14 +1818,14 @@
       <p>Sign in to your account</p>
     </div>
     <div class="form-group">
-      <label>Phone Number or Email</label>
-      <div class="input-wrap"><i class="fa-solid fa-phone"></i><input type="text" id="loginPhone" placeholder="09xxxxxxxx or email"></div>
+      <label>Phone Number</label>
+      <div class="input-wrap"><i class="fa-solid fa-phone"></i><input type="text" id="loginPhone" placeholder="09xxxxxxxx"></div>
     </div>
     <div class="form-group">
       <label>Password</label>
       <div class="input-wrap"><i class="fa-solid fa-lock"></i><input type="password" id="loginPass" placeholder="••••••••"></div>
     </div>
-    <button class="btn-submit" onclick="handleLogin()">Sign In</button>
+    <button class="btn-submit" id="loginSubmitBtn" onclick="handleLogin()">Sign In</button>
     <div style="text-align:center; margin-top:14px; font-size:13px; color:var(--text-muted);">
       Don't have an account? <span style="color:var(--purple-hover); font-weight:700; cursor:pointer;" onclick="closeModal('loginModal'); openModal('registerModal')">Create one</span>
     </div>
@@ -1821,7 +1852,7 @@
       <label>Confirm Password</label>
       <div class="input-wrap"><i class="fa-solid fa-lock"></i><input type="password" id="regPassConfirm" placeholder="••••••••"></div>
     </div>
-    <button class="btn-submit" onclick="handleRegister()">Create Account</button>
+    <button class="btn-submit" id="regSubmitBtn" onclick="handleRegister()">Create Account</button>
   </div>
 </div>
 
@@ -1947,17 +1978,13 @@
     <h3 style="color:var(--gold); margin-bottom:14px;"><i class="fa-solid fa-sliders"></i> LELA bet Admin Panel</h3>
 
     <div class="admin-section">
-      <h4>0. Telegram Channel & Bot Settings</h4>
+      <h4>0. Telegram Bot & Support Settings</h4>
       <div class="form-group">
-        <label style="font-size:11px;">Primary Channel Username (@lela_bet)</label>
-        <div class="input-wrap"><input type="text" id="admTgChannel" value="@lela_bet"></div>
+        <label style="font-size:11px;">Forward Bot / Chat ID (e.g. @MicroEarnBott or Chat ID)</label>
+        <div class="input-wrap"><input type="text" id="admTgChannel" value="@MicroEarnBott"></div>
       </div>
       <div class="form-group">
-        <label style="font-size:11px;">Second Forward Target (https://t.me/MicroEarnBott)</label>
-        <div class="input-wrap"><input type="text" id="admTgSecondTarget" value="@MicroEarnBott"></div>
-      </div>
-      <div class="form-group">
-        <label style="font-size:11px;">Bot Token (Forward receipts directly to both Telegram targets)</label>
+        <label style="font-size:11px;">Bot Token (Forward receipts directly to Telegram)</label>
         <div class="input-wrap"><input type="text" id="admTgBotToken" placeholder="123456789:ABCdef..."></div>
       </div>
       <div class="form-group">
@@ -1969,17 +1996,17 @@
     </div>
 
     <div class="admin-section">
-      <h4>1. Deposit Requests</h4>
-      <div id="admDepositsList" style="font-size:12px; color:var(--text-muted);">No deposit requests</div>
+      <h4>1. Deposit Requests (All Registered Users)</h4>
+      <div id="admDepositsList" style="font-size:12px; color:var(--text-muted);">Loading requests...</div>
     </div>
 
     <div class="admin-section">
       <h4>2. Withdrawal Requests</h4>
-      <div id="admWithdrawsList" style="font-size:12px; color:var(--text-muted);">No withdrawal requests</div>
+      <div id="admWithdrawsList" style="font-size:12px; color:var(--text-muted);">Loading requests...</div>
     </div>
 
     <div class="admin-section">
-      <h4>3. Add & Manage Games</h4>
+      <h4>3. Add & Manage Games (Visible to All Users)</h4>
       <div class="form-group"><div class="input-wrap"><input type="text" id="admGameName" placeholder="Game Name (e.g. Chicken Road)"></div></div>
       <div class="form-group">
         <div class="input-wrap">
@@ -2007,7 +2034,7 @@
     </div>
 
     <div class="admin-section">
-      <h4>4. Add Banner & Photo</h4>
+      <h4>4. Add Banner & Photo (Visible to All Users)</h4>
       <div class="form-group"><div class="input-wrap"><input type="text" id="admBanTitle" placeholder="Banner Title (optional)"></div></div>
       <div class="form-group"><div class="input-wrap"><input type="text" id="admBanSub" placeholder="Subtitle (optional)"></div></div>
       <div class="form-group">
@@ -2023,7 +2050,7 @@
     </div>
 
     <div class="admin-section">
-      <h4>5. Send Notification & Photo</h4>
+      <h4>5. Send Notification & Photo (Visible to All Users)</h4>
       <div class="form-group"><div class="input-wrap"><input type="text" id="admNotifText" placeholder="Write notification message..."></div></div>
       <div class="form-group">
         <label style="font-size:12px;">Choose Notification Photo (optional)</label>
@@ -2040,56 +2067,17 @@
 
 <script>
   // =========================================================================
-  // 0. SUPABASE CLOUD CONNECTION
+  // 0. SUPABASE INITIALIZATION (Project: sakjgzbqfchpmlxiyixh)
   // =========================================================================
-  const SUPABASE_URL = 'https://Mcryeyjozgibrimxmdbw.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_IIPu537BjgWVj2kSKPoboA_PPLfh1yf';
-  const sbClient = (window.supabase && window.supabase.createClient)
-    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-    : null;
-
-  async function syncCloudFromSupabase() {
-    if (!sbClient) return;
-    try {
-      const { data: rows, error } = await sbClient.from('lela_store').select('*');
-      if (error || !rows || !rows.length) return;
-
-      rows.forEach(row => {
-        if (row.key === 'games' && Array.isArray(row.value) && row.value.length) {
-          games = row.value;
-          ensureCoreGamesHaveLinks();
-          localStorage.setItem('lb_games', JSON.stringify(games));
-        }
-        if (row.key === 'banners' && Array.isArray(row.value) && row.value.length) {
-          banners = row.value;
-          localStorage.setItem('lb_banners', JSON.stringify(banners));
-        }
-        if (row.key === 'notifs' && Array.isArray(row.value) && row.value.length) {
-          notifications = row.value;
-          localStorage.setItem('lb_notifs', JSON.stringify(notifications));
-        }
-      });
-
-      renderBanners();
-      renderHomeGames();
-      renderFullGamesLobby();
-      updateAuthUI();
-    } catch (e) {}
-  }
-
-  async function pushCloudToSupabase(key, value) {
-    if (!sbClient) return;
-    try {
-      await sbClient.from('lela_store').upsert({ key: key, value: value }, { onConflict: 'key' });
-    } catch (e) {}
-  }
+  const SUPABASE_URL = 'https://sakjgzbqfchpmlxiyixh.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_iDf1wkezjnXTvU4rthEkLg_pZAoFySD';
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   // =========================================================================
-  // 1. UNIFIED WALLET SYSTEM (Syncs Main Website, Aviator, Chicken Road, Fast Keno & JetX)
+  // 1. UNIFIED WALLET SYSTEM (Syncs Main Website, Games & Supabase)
   // =========================================================================
   const LelaWallet = (function () {
     const USER_KEY = 'lb_current_user';
-    const USERS_LIST_KEY = 'lb_users';
     const SHARED_BAL_KEYS = ['lela_bet_balance', 'user_balance', 'wallet_balance', 'balance'];
     const SHARED_USER_KEY = 'lela_bet_username';
     let inMemoryBalance = 0;
@@ -2105,6 +2093,11 @@
 
     function getBalance() {
       try {
+        if (typeof currentUser !== 'undefined' && currentUser) {
+          inMemoryBalance = Math.max(0, parseFloat(currentUser.balance) || 0);
+          syncSharedStorage(inMemoryBalance, currentUser.phone || 'LELA User');
+          return inMemoryBalance;
+        }
         const rawUser = localStorage.getItem(USER_KEY);
         if (rawUser) {
           const user = JSON.parse(rawUser);
@@ -2112,13 +2105,15 @@
           syncSharedStorage(inMemoryBalance, user.phone || 'LELA User');
           return inMemoryBalance;
         }
-        const sharedVal = localStorage.getItem('lela_bet_balance');
-        if (sharedVal !== null && !isNaN(parseFloat(sharedVal))) {
-          inMemoryBalance = Math.max(0, parseFloat(sharedVal));
-          return inMemoryBalance;
-        }
       } catch (e) {}
       return inMemoryBalance;
+    }
+
+    async function syncBalanceToSupabase(phone, cleanBalance) {
+      if (!phone) return;
+      try {
+        await sb.from('profiles').update({ balance: cleanBalance }).eq('phone', phone);
+      } catch (e) {}
     }
 
     function saveBalance(newBalance) {
@@ -2137,17 +2132,7 @@
           if (typeof currentUser !== 'undefined' && currentUser && currentUser.phone === user.phone) {
             currentUser.balance = cleanBalance;
           }
-
-          const rawList = localStorage.getItem(USERS_LIST_KEY);
-          if (rawList) {
-            const usersList = JSON.parse(rawList);
-            const idx = usersList.findIndex(u => u.phone === user.phone);
-            if (idx !== -1) {
-              usersList[idx].balance = cleanBalance;
-              localStorage.setItem(USERS_LIST_KEY, JSON.stringify(usersList));
-              if (typeof users !== 'undefined') users = usersList;
-            }
-          }
+          syncBalanceToSupabase(user.phone, cleanBalance);
         }
       } catch (e) {}
 
@@ -2242,17 +2227,6 @@
       }
     });
 
-    window.addEventListener('storage', (event) => {
-      if (event.key === USER_KEY || SHARED_BAL_KEYS.includes(event.key)) {
-        const bal = getBalance();
-        if (typeof currentUser !== 'undefined' && currentUser) {
-          currentUser.balance = bal;
-        }
-        notifyListeners(bal);
-        if (typeof updateAuthUI === 'function') updateAuthUI();
-      }
-    });
-
     return { getBalance, saveBalance, deductBet, addWinnings, onBalanceChange };
   })();
 
@@ -2265,8 +2239,8 @@
   const defaultGames = [
     { id: 1, name: 'Aviator', cat: 'Crash Games', prov: 'Spribe', builtIn: 'aviator', url: '', color: 'linear-gradient(135deg,#b71540,#eb2f06)', icon: 'fa-plane-up', img: '' },
     { id: 2, name: 'Chicken Road', cat: 'Crash Games', prov: 'InOut', url: 'https://wwwlelabet.github.io/Chicken-Road/', color: 'linear-gradient(135deg,#e67e22,#f39c12)', icon: 'fa-feather-pointed', img: '' },
-    { id: 3, name: 'Fast Keno', cat: 'Keno & Lottery', prov: 'Keno', url: 'https://wwwlelabet.github.io/Fast-keno/', color: 'linear-gradient(135deg,#6F1E51,#B53471)', icon: 'fa-ticket', img: '' },
-    { id: 4, name: 'JetX', cat: 'Crash Games', prov: 'Smartsoft', url: 'https://wwwlelabet.github.io/Jet-x/', color: 'linear-gradient(135deg,#1e3799,#4a69bd)', icon: 'fa-rocket', img: '' },
+    { id: 3, name: 'JetX', cat: 'Crash Games', prov: 'Smartsoft', url: 'https://wwwlelabet.github.io/Jet-x/', color: 'linear-gradient(135deg,#1e3799,#4a69bd)', icon: 'fa-rocket', img: '' },
+    { id: 4, name: 'Fast Keno', cat: 'Keno & Lottery', prov: 'Keno', url: 'https://wwwlelabet.github.io/Fast-keno/', color: 'linear-gradient(135deg,#6F1E51,#B53471)', icon: 'fa-ticket', img: '' },
     { id: 5, name: 'Crash X', cat: 'Crash Games', prov: 'Turbo Games', builtIn: 'aviator', url: '', color: 'linear-gradient(135deg,#006266,#12cbc4)', icon: 'fa-chart-line', img: '' },
     { id: 6, name: '16 Coins', cat: 'Instant Win', prov: 'Wazdan', url: '', color: 'linear-gradient(135deg,#009432,#A3CB38)', icon: 'fa-coins', img: '' },
     { id: 7, name: '2021 Hit Slot', cat: 'Slots', prov: 'Endorphina', url: '', color: 'linear-gradient(135deg,#EA2027,#EE5A24)', icon: 'fa-7', img: '' }
@@ -2283,62 +2257,17 @@
 
   let banners = JSON.parse(localStorage.getItem('lb_banners')) || defaultBanners;
   let games = JSON.parse(localStorage.getItem('lb_games')) || defaultGames;
-
-  function ensureCoreGamesHaveLinks() {
-    let changed = false;
-    const corePresets = [
-      { key: 'aviator', name: 'Aviator', cat: 'Crash Games', prov: 'Spribe', builtIn: 'aviator', url: '', color: 'linear-gradient(135deg,#b71540,#eb2f06)', icon: 'fa-plane-up' },
-      { key: 'chicken', name: 'Chicken Road', cat: 'Crash Games', prov: 'InOut', url: 'https://wwwlelabet.github.io/Chicken-Road/', color: 'linear-gradient(135deg,#e67e22,#f39c12)', icon: 'fa-feather-pointed' },
-      { key: 'keno', name: 'Fast Keno', cat: 'Keno & Lottery', prov: 'Keno', url: 'https://wwwlelabet.github.io/Fast-keno/', color: 'linear-gradient(135deg,#6F1E51,#B53471)', icon: 'fa-ticket' },
-      { key: 'jet', name: 'JetX', cat: 'Crash Games', prov: 'Smartsoft', url: 'https://wwwlelabet.github.io/Jet-x/', color: 'linear-gradient(135deg,#1e3799,#4a69bd)', icon: 'fa-rocket' }
-    ];
-
-    corePresets.forEach((preset, idx) => {
-      const existing = games.find(g => (g.name || '').toLowerCase().includes(preset.key));
-      if (existing) {
-        if (preset.builtIn === 'aviator' && !existing.url) {
-          if (existing.builtIn !== 'aviator') { existing.builtIn = 'aviator'; changed = true; }
-        } else if (preset.url && (!existing.url || existing.url.includes('yonikende-pixel.github.io/Aviator1'))) {
-          existing.url = preset.url;
-          delete existing.builtIn;
-          changed = true;
-        }
-      } else {
-        games.splice(idx, 0, {
-          id: Date.now() + idx + 10,
-          name: preset.name,
-          cat: preset.cat,
-          prov: preset.prov,
-          builtIn: preset.builtIn || undefined,
-          url: preset.url,
-          color: preset.color,
-          icon: preset.icon,
-          img: ''
-        });
-        changed = true;
-      }
-    });
-
-    if (changed) {
-      localStorage.setItem('lb_games', JSON.stringify(games));
-    }
-  }
-  ensureCoreGamesHaveLinks();
-
-  let users = JSON.parse(localStorage.getItem('lb_users')) || [];
   let currentUser = JSON.parse(localStorage.getItem('lb_current_user')) || null;
   let notifications = JSON.parse(localStorage.getItem('lb_notifs')) || [{ text: 'Welcome to LELA bet!', img: '' }];
-  let deposits = JSON.parse(localStorage.getItem('lb_deposits')) || [];
-  let withdrawals = JSON.parse(localStorage.getItem('lb_withdrawals')) || [];
+  let deposits = [];
+  let withdrawals = [];
   let placedBets = JSON.parse(localStorage.getItem('lb_bets')) || [];
   let tgConfig = JSON.parse(localStorage.getItem('lb_tg_config')) || {
-    channel: '@lela_bet',
-    secondTarget: '@MicroEarnBott',
-    channelUrl: 'https://t.me/lela_bet',
+    channel: '@MicroEarnBott',
+    channelUrl: 'https://t.me/MicroEarnBott',
     botToken: '',
     supportLink: 'https://t.me/Lela_support'
   };
-  if (!tgConfig.secondTarget) tgConfig.secondTarget = '@MicroEarnBott';
 
   let activeBannerIdx = 0;
   let currentGameFilter = 'Top';
@@ -2350,19 +2279,112 @@
   let logoTapCount = 0;
   let currentScreenshotBase64 = '';
   let adminSelectedImages = { game: '', banner: '', notif: '' };
-  let pendingDeleteAction = null;
+  let isSubmittingDeposit = false;
 
+  // Game Settings Edit State
   let editingGameIndex = -1;
   let editingGamePhotoBase64 = '';
 
+  // 15-Minute Countdown Timer State
   let depositCountdownInterval = null;
   let depositCountdownSeconds = 15 * 60;
+
+  // =========================================================================
+  // SUPABASE CLOUD SYNC FUNCTIONS (Games, Banners, Notifications, Wallet)
+  // =========================================================================
+  async function loadCloudSharedContent() {
+    try {
+      const { data } = await sb.from('app_settings').select('*');
+      if (data && data.length > 0) {
+        data.forEach(row => {
+          if (row.key === 'games' && Array.isArray(row.value) && row.value.length > 0) {
+            games = row.value;
+            localStorage.setItem('lb_games', JSON.stringify(games));
+          } else if (row.key === 'banners' && Array.isArray(row.value) && row.value.length > 0) {
+            banners = row.value;
+            localStorage.setItem('lb_banners', JSON.stringify(banners));
+          } else if (row.key === 'notifications' && Array.isArray(row.value)) {
+            notifications = row.value;
+            localStorage.setItem('lb_notifs', JSON.stringify(notifications));
+          } else if (row.key === 'tgConfig' && row.value) {
+            tgConfig = row.value;
+            localStorage.setItem('lb_tg_config', JSON.stringify(tgConfig));
+          }
+        });
+        renderBanners();
+        renderHomeGames();
+        renderFullGamesLobby();
+        updateAuthUI();
+        applySupportLinks();
+      } else {
+        // Seed initial default games/banners into Supabase if empty
+        await saveCloudSetting('games', games);
+        await saveCloudSetting('banners', banners);
+      }
+    } catch (e) {}
+  }
+
+  async function saveCloudSetting(key, value) {
+    try {
+      await sb.from('app_settings').upsert({
+        key: key,
+        value: value,
+        updated_at: new Date().toISOString()
+      });
+    } catch (e) {}
+  }
+
+  async function refreshCurrentUserFromSupabase() {
+    if (!currentUser || !currentUser.phone) return;
+    try {
+      const { data } = await sb.from('profiles').select('*').eq('phone', currentUser.phone).maybeSingle();
+      if (data) {
+        currentUser.id = data.id;
+        currentUser.balance = parseFloat(data.balance) || 0;
+        currentUser.bonus = parseFloat(data.bonus) || 0;
+        localStorage.setItem('lb_current_user', JSON.stringify(currentUser));
+        updateAuthUI();
+      }
+    } catch (e) {}
+  }
+
+  async function fetchWalletTransactionsFromSupabase() {
+    try {
+      const { data, error } = await sb.from('Wallet').select('*').order('created_at', { ascending: false });
+      if (!error && data) {
+        deposits = data
+          .filter(row => row.type === 'Deposit' || (row.Deposit !== null && row.Deposit !== undefined))
+          .map(row => ({
+            id: row.id,
+            phone: row.phone || 'Unknown',
+            amount: parseFloat(row.Deposit) || 0,
+            txId: row.tx_id || 'Screenshot Attached',
+            screenshot: row.Screenshot || '',
+            status: row.status || 'Pending',
+            created_at: row.created_at
+          }));
+
+        withdrawals = data
+          .filter(row => row.type === 'Withdraw' || (row.Withdraw !== null && row.Withdraw !== undefined))
+          .map(row => ({
+            id: row.id,
+            userPhone: row.phone || 'Unknown',
+            telebirrName: row.full_name || 'User',
+            telebirrPhone: row.tx_id || row.phone || '',
+            amount: parseFloat(row.Withdraw) || 0,
+            status: row.status || 'Pending',
+            created_at: row.created_at
+          }));
+      }
+    } catch (e) {}
+  }
 
   function startDepositCountdown() {
     const box = document.getElementById('depositCountdownBox');
     const display = document.getElementById('depositTimerDisplay');
     if (!box || !display) return;
     box.style.display = 'block';
+
     if (depositCountdownInterval) return;
 
     depositCountdownSeconds = 15 * 60;
@@ -2404,26 +2426,6 @@
     display.innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   }
 
-  function requestProtectedDelete(label, callback) {
-    pendingDeleteAction = callback;
-    document.getElementById('deleteTargetLabel').innerText = `Enter admin password to delete "${label}"`;
-    document.getElementById('deletePassInput').value = '';
-    openModal('deleteConfirmModal');
-  }
-
-  function executeProtectedDelete() {
-    const pass = document.getElementById('deletePassInput').value.trim();
-    if (pass !== '46161962') {
-      return showToast('Incorrect password! Delete failed.', 'error');
-    }
-    closeModal('deleteConfirmModal');
-    if (typeof pendingDeleteAction === 'function') {
-      pendingDeleteAction();
-      pendingDeleteAction = null;
-      showToast('Successfully deleted!', 'success');
-    }
-  }
-
   function copyAccountNumber(num, label) {
     startDepositCountdown();
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2445,20 +2447,24 @@
     showToast(`${label} number (${num}) copied! Complete payment within 15 minutes.`, 'success');
   }
 
-  function switchView(viewId, subTab) {
+  async function switchView(viewId, subTab) {
     document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
     document.getElementById(viewId).classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     if (viewId === 'gamesView') renderFullGamesLobby();
-    if (viewId === 'profileView') updateAuthUI();
+    if (viewId === 'profileView') {
+      await refreshCurrentUserFromSupabase();
+      updateAuthUI();
+    }
     if (viewId === 'walletView') {
       if (!currentUser) {
         switchView('homeView');
         return openModal('loginModal');
       }
       toggleDWTab(subTab || 'deposit');
-      renderUserWalletHistory();
+      await refreshCurrentUserFromSupabase();
+      await renderUserWalletHistory();
     }
   }
 
@@ -2480,6 +2486,7 @@
   function renderBanners() {
     const slider = document.getElementById('bannerSlider');
     const dots = document.getElementById('bannerDots');
+    if (!slider || !dots) return;
     if (activeBannerIdx >= banners.length) activeBannerIdx = 0;
     slider.innerHTML = '';
     dots.innerHTML = '';
@@ -2533,20 +2540,27 @@
 
   function renderHomeGames() {
     const grid = document.getElementById('homeGamesGrid');
+    if (!grid) return;
     let list = currentGameFilter === 'Top' ? games : games.filter(g => g.cat === currentGameFilter);
     grid.innerHTML = list.length ? list.map(gameCardHTML).join('') : `<div style="grid-column:1/-1; text-align:center; padding:16px; color:var(--text-muted); font-size:12px;">No games in this category</div>`;
   }
 
   function renderFullGamesLobby() {
-    const q = document.getElementById('gameSearchInput').value.toLowerCase();
-    const prov = document.getElementById('providerFilterSelect').value;
+    const searchEl = document.getElementById('gameSearchInput');
+    const provEl = document.getElementById('providerFilterSelect');
+    const topEl = document.getElementById('lobbyTopGames');
+    const featEl = document.getElementById('lobbyFeaturedGames');
+    if (!topEl || !featEl) return;
+
+    const q = searchEl ? searchEl.value.toLowerCase() : '';
+    const prov = provEl ? provEl.value : 'all';
     let filtered = games.filter(g => {
       const matchQ = g.name.toLowerCase().includes(q);
       const matchP = prov === 'all' || g.prov === prov;
       return matchQ && matchP;
     });
-    document.getElementById('lobbyTopGames').innerHTML = filtered.map(gameCardHTML).join('');
-    document.getElementById('lobbyFeaturedGames').innerHTML = filtered.filter(g => g.cat === 'Crash Games' || g.url || g.builtIn).map(gameCardHTML).join('');
+    topEl.innerHTML = filtered.map(gameCardHTML).join('');
+    featEl.innerHTML = filtered.filter(g => g.cat === 'Crash Games' || g.url || g.builtIn).map(gameCardHTML).join('');
   }
 
   function openGameById(id) {
@@ -2562,20 +2576,17 @@
   }
 
   function openFirstGameByKeyword(kw) {
-    const low = kw.toLowerCase();
-    if (low === 'aviator') {
+    if (kw.toLowerCase() === 'aviator') {
       const avGame = games.find(g => g.name.toLowerCase().includes('aviator'));
       if (avGame && avGame.url && avGame.url.trim()) return openGameInIframe(avGame.name, avGame.url.trim());
       return openBuiltInAviator();
     }
-    const found = games.find(g => g.name.toLowerCase().includes(low));
+    const found = games.find(g => g.name.toLowerCase().includes(kw.toLowerCase()));
     if (found) {
       if (found.url && found.url.trim()) return openGameInIframe(found.name, found.url.trim());
       if (found.builtIn === 'aviator') return openBuiltInAviator();
+      return showToast(`Game URL for "${found.name}" has not been added in Admin Panel yet!`, 'warning');
     }
-    if (low === 'chicken') return openGameInIframe('Chicken Road', 'https://wwwlelabet.github.io/Chicken-Road/');
-    if (low === 'keno') return openGameInIframe('Fast Keno', 'https://wwwlelabet.github.io/Fast-keno/');
-    if (low === 'jet') return openGameInIframe('JetX', 'https://wwwlelabet.github.io/Jet-x/');
     switchView('gamesView');
   }
 
@@ -2735,39 +2746,98 @@
     showToast(`Bet placed! Ticket code: ${code}`, 'success');
   }
 
-  function handleRegister() {
+  // =========================================================================
+  // AUTHENTICATION WITH SUPABASE PROFILES TABLE
+  // =========================================================================
+  async function handleRegister() {
     const phone = document.getElementById('regPhone').value.trim();
     const pass = document.getElementById('regPass').value.trim();
     const confirm = document.getElementById('regPassConfirm').value.trim();
     if (!phone || !pass) return showToast('Please enter phone number and password', 'warning');
     if (pass !== confirm) return showToast('Passwords do not match', 'error');
-    if (users.some(u => u.phone === phone)) return showToast('This phone number is already registered', 'error');
 
-    const newUser = { phone, pass, balance: 0.00, bonus: 20.00 };
-    users.push(newUser);
-    localStorage.setItem('lb_users', JSON.stringify(users));
-    currentUser = newUser;
-    localStorage.setItem('lb_current_user', JSON.stringify(currentUser));
-    LelaWallet.saveBalance(0.00);
-    closeModal('registerModal');
-    updateAuthUI();
-    showToast('Registration successful! You received 20 ETB bonus', 'success');
+    const btn = document.getElementById('regSubmitBtn');
+    btn.disabled = true;
+    btn.innerText = 'Creating Account...';
+
+    try {
+      const { data: existing } = await sb.from('profiles').select('id').eq('phone', phone).maybeSingle();
+      if (existing) {
+        btn.disabled = false;
+        btn.innerText = 'Create Account';
+        return showToast('This phone number is already registered', 'error');
+      }
+
+      const { data: inserted, error } = await sb.from('profiles').insert([
+        { phone: phone, password: pass, balance: 0, bonus: 20 }
+      ]).select().single();
+
+      if (error) throw error;
+
+      currentUser = {
+        id: inserted.id,
+        phone: inserted.phone,
+        pass: inserted.password,
+        balance: parseFloat(inserted.balance) || 0,
+        bonus: parseFloat(inserted.bonus) || 20
+      };
+      localStorage.setItem('lb_current_user', JSON.stringify(currentUser));
+      LelaWallet.saveBalance(currentUser.balance);
+      closeModal('registerModal');
+      updateAuthUI();
+      showToast('Registration successful! You received 20 ETB bonus', 'success');
+    } catch (err) {
+      showToast('Registration failed. Check internet connection.', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Create Account';
+    }
   }
 
-  function handleLogin() {
+  async function handleLogin() {
     const phone = document.getElementById('loginPhone').value.trim();
     const pass = document.getElementById('loginPass').value.trim();
-    const user = users.find(u => u.phone === phone && u.pass === pass);
-    if (!user) return showToast('Invalid phone number or password', 'error');
-    currentUser = user;
-    localStorage.setItem('lb_current_user', JSON.stringify(currentUser));
-    LelaWallet.saveBalance(user.balance || 0);
-    closeModal('loginModal');
-    updateAuthUI();
-    showToast('Welcome back!', 'success');
+    if (!phone || !pass) return showToast('Please enter phone number and password', 'warning');
+
+    const btn = document.getElementById('loginSubmitBtn');
+    btn.disabled = true;
+    btn.innerText = 'Signing In...';
+
+    try {
+      const { data: user, error } = await sb
+        .from('profiles')
+        .select('*')
+        .eq('phone', phone)
+        .eq('password', pass)
+        .maybeSingle();
+
+      if (error || !user) {
+        btn.disabled = false;
+        btn.innerText = 'Sign In';
+        return showToast('Invalid phone number or password', 'error');
+      }
+
+      currentUser = {
+        id: user.id,
+        phone: user.phone,
+        pass: user.password,
+        balance: parseFloat(user.balance) || 0,
+        bonus: parseFloat(user.bonus) || 0
+      };
+      localStorage.setItem('lb_current_user', JSON.stringify(currentUser));
+      LelaWallet.saveBalance(currentUser.balance);
+      closeModal('loginModal');
+      updateAuthUI();
+      showToast('Welcome back!', 'success');
+    } catch (err) {
+      showToast('Login error. Please try again.', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Sign In';
+    }
   }
 
-  function handleChangePassword() {
+  async function handleChangePassword() {
     if (!currentUser) return;
     const oldP = document.getElementById('cpOldPass').value.trim();
     const newP = document.getElementById('cpNewPass').value.trim();
@@ -2777,13 +2847,18 @@
     if (newP.length < 6) return showToast('New password must be at least 6 characters', 'warning');
     if (newP !== confP) return showToast('New passwords do not match', 'error');
 
-    currentUser.pass = newP;
-    saveUser();
-    document.getElementById('cpOldPass').value = '';
-    document.getElementById('cpNewPass').value = '';
-    document.getElementById('cpConfirmPass').value = '';
-    closeModal('changePassModal');
-    showToast('Password updated successfully!', 'success');
+    try {
+      await sb.from('profiles').update({ password: newP }).eq('phone', currentUser.phone);
+      currentUser.pass = newP;
+      localStorage.setItem('lb_current_user', JSON.stringify(currentUser));
+      document.getElementById('cpOldPass').value = '';
+      document.getElementById('cpNewPass').value = '';
+      document.getElementById('cpConfirmPass').value = '';
+      closeModal('changePassModal');
+      showToast('Password updated successfully!', 'success');
+    } catch (e) {
+      showToast('Failed to update password', 'error');
+    }
   }
 
   function handleLogout() {
@@ -2793,15 +2868,6 @@
     updateAuthUI();
     switchView('homeView');
     showToast('Signed out', 'warning');
-  }
-
-  function saveUser() {
-    if (!currentUser) return;
-    localStorage.setItem('lb_current_user', JSON.stringify(currentUser));
-    const idx = users.findIndex(u => u.phone === currentUser.phone);
-    if (idx > -1) users[idx] = currentUser;
-    localStorage.setItem('lb_users', JSON.stringify(users));
-    updateAuthUI();
   }
 
   function updateAuthUI() {
@@ -2858,97 +2924,87 @@
     reader.readAsDataURL(file);
   }
 
-  // Normalize Telegram username or https://t.me/ link into valid chat_id
-  function normalizeTgChatId(rawTarget) {
-    if (!rawTarget) return '';
-    let clean = rawTarget.trim();
-    if (clean.includes('t.me/')) {
-      clean = '@' + clean.split('t.me/')[1].split('/')[0].split('?')[0];
-    } else if (!clean.startsWith('@') && !/^-?\d+$/.test(clean)) {
-      clean = '@' + clean;
-    }
-    return clean;
-  }
-
-  // Fast concurrent forwarding of deposit receipt screenshot to BOTH @lela_bet AND @MicroEarnBott
   async function forwardReceiptToTelegram(depObj) {
+    const targetChat = tgConfig.channel || '@MicroEarnBott';
     if (!tgConfig.botToken) return;
-    const primaryTarget = normalizeTgChatId(tgConfig.channel || '@lela_bet');
-    const secondaryTarget = normalizeTgChatId(tgConfig.secondTarget || '@MicroEarnBott');
-    const targets = [...new Set([primaryTarget, secondaryTarget].filter(Boolean))];
-
-    const caption = `💰 LELA bet New Deposit\n👤 Phone: ${depObj.phone}\n💵 Amount: ETB ${depObj.amount}\n🧾 TxID: ${depObj.txId}\n📢 Forwarded: ${targets.join(' & ')}\n⏳ Status: Pending Admin Approval`;
-
     try {
-      let imageBlob = null;
+      const caption = `💰 LELA bet New Deposit\n👤 Phone: ${depObj.phone}\n💵 Amount: ETB ${depObj.amount}\n🧾 TxID: ${depObj.txId}\n📢 Bot: https://t.me/MicroEarnBott\n⏳ Status: Pending Admin Verification`;
       if (depObj.screenshot) {
         const res = await fetch(depObj.screenshot);
-        imageBlob = await res.blob();
+        const blob = await res.blob();
+        const fd = new FormData();
+        fd.append('chat_id', targetChat);
+        fd.append('photo', blob, 'receipt.jpg');
+        fd.append('caption', caption);
+        await fetch(`https://api.telegram.org/bot${tgConfig.botToken}/sendPhoto`, { method: 'POST', body: fd });
+      } else {
+        await fetch(`https://api.telegram.org/bot${tgConfig.botToken}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: targetChat, text: caption })
+        });
       }
-
-      // Send simultaneously to all Telegram targets for maximum speed
-      await Promise.allSettled(targets.map(async (chatId) => {
-        if (imageBlob) {
-          const fd = new FormData();
-          fd.append('chat_id', chatId);
-          fd.append('photo', imageBlob, 'receipt.jpg');
-          fd.append('caption', caption);
-          return fetch(`https://api.telegram.org/bot${tgConfig.botToken}/sendPhoto`, {
-            method: 'POST',
-            body: fd
-          });
-        } else {
-          return fetch(`https://api.telegram.org/bot${tgConfig.botToken}/sendMessage`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ chat_id: chatId, text: caption })
-          });
-        }
-      }));
     } catch (err) {}
   }
 
-  function submitDepositRequest() {
+  async function submitDepositRequest() {
+    if (isSubmittingDeposit) return;
     if (!currentUser) return openModal('loginModal');
     const amount = parseFloat(document.getElementById('depAmountInput').value);
     const txId = document.getElementById('depTxIdInput').value.trim();
     if (!amount || amount < 50) return showToast('Minimum deposit is 50 ETB', 'warning');
     if (!txId && !currentScreenshotBase64) return showToast('Please enter Transaction ID or upload receipt screenshot', 'warning');
 
-    const newDep = {
-      id: Date.now(),
-      phone: currentUser.phone,
-      amount,
-      txId: txId || 'Screenshot Attached',
-      screenshot: currentScreenshotBase64,
-      channelRef: tgConfig.channel || '@lela_bet',
-      secondRef: tgConfig.secondTarget || '@MicroEarnBott',
-      status: 'Pending'
-    };
+    isSubmittingDeposit = true;
+    const btn = document.getElementById('submitDepositBtn');
+    btn.disabled = true;
+    btn.innerText = 'Submitting...';
 
-    // 1. Save immediately in Admin Panel (untouched & intact)
-    deposits.unshift(newDep);
-    localStorage.setItem('lb_deposits', JSON.stringify(deposits));
+    try {
+      const payload = {
+        user_id: currentUser.id || null,
+        phone: currentUser.phone,
+        Deposit: amount,
+        tx_id: txId || 'Screenshot Attached',
+        Screenshot: currentScreenshotBase64 || null,
+        type: 'Deposit',
+        status: 'Pending'
+      };
 
-    // 2. Forward rapidly in parallel to Telegram (@lela_bet & @MicroEarnBott)
-    forwardReceiptToTelegram(newDep);
+      const { error } = await sb.from('Wallet').insert([payload]);
+      if (error) throw error;
 
-    document.getElementById('depAmountInput').value = '';
-    document.getElementById('depTxIdInput').value = '';
-    document.getElementById('depScreenshotFile').value = '';
-    currentScreenshotBase64 = '';
-    document.getElementById('depScreenshotPreview').style.display = 'none';
-    resetDepositCountdown();
+      // Forward automatically to Telegram Bot (@MicroEarnBott) if token configured
+      forwardReceiptToTelegram({
+        phone: currentUser.phone,
+        amount: amount,
+        txId: txId || 'Screenshot Attached',
+        screenshot: currentScreenshotBase64
+      });
 
-    const greenAlert = document.getElementById('depositGreenAlert');
-    greenAlert.className = 'status-banner-box warning';
-    greenAlert.innerHTML = `<i class="fa-solid fa-hourglass-half" style="font-size:18px;"></i><br>Submitted! Please wait a moment while the admin verifies your deposit (Pending)`;
-    greenAlert.style.display = 'block';
-    renderUserWalletHistory();
-    showToast('Submitted! Receipt sent to Admin & Telegram (Pending)', 'warning');
+      document.getElementById('depAmountInput').value = '';
+      document.getElementById('depTxIdInput').value = '';
+      document.getElementById('depScreenshotFile').value = '';
+      currentScreenshotBase64 = '';
+      document.getElementById('depScreenshotPreview').style.display = 'none';
+      resetDepositCountdown();
+
+      const greenAlert = document.getElementById('depositGreenAlert');
+      greenAlert.className = 'status-banner-box warning';
+      greenAlert.innerHTML = `<i class="fa-solid fa-hourglass-half" style="font-size:18px;"></i><br>Submitted! Please wait a moment while the admin verifies your deposit (Pending)`;
+      greenAlert.style.display = 'block';
+      await renderUserWalletHistory();
+      showToast('Submitted! Please wait while admin verifies your deposit (Pending)', 'warning');
+    } catch (err) {
+      showToast('Failed to submit deposit. Please check connection.', 'error');
+    } finally {
+      isSubmittingDeposit = false;
+      btn.disabled = false;
+      btn.innerText = 'Submit Deposit';
+    }
   }
 
-  function submitWithdrawRequest() {
+  async function submitWithdrawRequest() {
     if (!currentUser) return openModal('loginModal');
     const amount = parseFloat(document.getElementById('wdAmountInput').value);
     const fullName = document.getElementById('wdFullNameInput').value.trim();
@@ -2960,25 +3016,39 @@
     const res = LelaWallet.deductBet(amount);
     if (!res.success) return showToast(res.message, 'error');
 
-    withdrawals.unshift({
-      id: Date.now(),
-      userPhone: currentUser.phone,
-      telebirrName: fullName,
-      telebirrPhone: phone,
-      amount,
-      status: 'Pending'
-    });
-    localStorage.setItem('lb_withdrawals', JSON.stringify(withdrawals));
-    document.getElementById('wdAmountInput').value = '';
-    document.getElementById('withdrawGreenAlert').style.display = 'block';
-    renderUserWalletHistory();
-    showToast('Withdrawal request submitted! (Pending)', 'warning');
+    const btn = document.getElementById('submitWithdrawBtn');
+    btn.disabled = true;
+    btn.innerText = 'Submitting...';
+
+    try {
+      const { error } = await sb.from('Wallet').insert([{
+        user_id: currentUser.id || null,
+        phone: currentUser.phone,
+        Withdraw: amount,
+        full_name: fullName,
+        tx_id: phone,
+        type: 'Withdraw',
+        status: 'Pending'
+      }]);
+      if (error) throw error;
+
+      document.getElementById('wdAmountInput').value = '';
+      document.getElementById('withdrawGreenAlert').style.display = 'block';
+      await renderUserWalletHistory();
+      showToast('Withdrawal request submitted! (Pending)', 'warning');
+    } catch (err) {
+      showToast('Error submitting withdrawal', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Request Withdrawal';
+    }
   }
 
-  function renderUserWalletHistory() {
+  async function renderUserWalletHistory() {
     if (!currentUser) return;
-    const myDeps = deposits.filter(d => d.phone === currentUser.phone);
+    await fetchWalletTransactionsFromSupabase();
 
+    const myDeps = deposits.filter(d => d.phone === currentUser.phone);
     const statusBox = document.getElementById('depositGreenAlert');
     if (myDeps.length > 0 && statusBox) {
       const latest = myDeps[0];
@@ -3055,22 +3125,27 @@
       : 'No transactions yet';
   }
 
-  function deleteDepositById(id) {
-    requestProtectedDelete('Deposit Request', () => {
-      deposits = deposits.filter(d => d.id !== id);
-      localStorage.setItem('lb_deposits', JSON.stringify(deposits));
-      renderUserWalletHistory();
-      renderAdminData();
-    });
+  // Delete directly without password prompt
+  async function deleteDepositById(id) {
+    try {
+      await sb.from('Wallet').delete().eq('id', id);
+      await renderUserWalletHistory();
+      await renderAdminData();
+      showToast('Deposit record deleted!', 'success');
+    } catch (e) {
+      showToast('Failed to delete record', 'error');
+    }
   }
 
-  function deleteWithdrawById(id) {
-    requestProtectedDelete('Withdrawal Request', () => {
-      withdrawals = withdrawals.filter(w => w.id !== id);
-      localStorage.setItem('lb_withdrawals', JSON.stringify(withdrawals));
-      renderUserWalletHistory();
-      renderAdminData();
-    });
+  async function deleteWithdrawById(id) {
+    try {
+      await sb.from('Wallet').delete().eq('id', id);
+      await renderUserWalletHistory();
+      await renderAdminData();
+      showToast('Withdrawal record deleted!', 'success');
+    } catch (e) {
+      showToast('Failed to delete record', 'error');
+    }
   }
 
   function renderMyBetsModal() {
@@ -3100,17 +3175,16 @@
     }
   }
 
-  function verifyAdmin() {
+  async function verifyAdmin() {
     const p = document.getElementById('adminPassInput').value.trim();
     if (p === '46161962') {
       document.getElementById('adminPassInput').value = '';
       closeModal('adminLoginModal');
-      document.getElementById('admTgChannel').value = tgConfig.channel || '@lela_bet';
-      document.getElementById('admTgSecondTarget').value = tgConfig.secondTarget || '@MicroEarnBott';
+      document.getElementById('admTgChannel').value = tgConfig.channel || '@MicroEarnBott';
       document.getElementById('admTgBotToken').value = tgConfig.botToken || '';
       document.getElementById('admSupportLink').value = tgConfig.supportLink || 'https://t.me/Lela_support';
-      renderAdminData();
       openModal('adminPanelModal');
+      await renderAdminData();
       showToast('Admin Panel Unlocked!', 'success');
     } else {
       showToast('Incorrect Admin Password!', 'error');
@@ -3125,14 +3199,14 @@
     setTimeout(() => { el.style.display = 'none'; }, 4000);
   }
 
-  function saveTelegramSettings() {
-    tgConfig.channel = document.getElementById('admTgChannel').value.trim() || '@lela_bet';
-    tgConfig.secondTarget = document.getElementById('admTgSecondTarget').value.trim() || '@MicroEarnBott';
+  async function saveTelegramSettings() {
+    tgConfig.channel = document.getElementById('admTgChannel').value.trim() || '@MicroEarnBott';
     tgConfig.botToken = document.getElementById('admTgBotToken').value.trim();
     tgConfig.supportLink = document.getElementById('admSupportLink').value.trim() || 'https://t.me/Lela_support';
     localStorage.setItem('lb_tg_config', JSON.stringify(tgConfig));
+    await saveCloudSetting('tgConfig', tgConfig);
     applySupportLinks();
-    showAdminConfirmation('admTgStatus', 'Telegram settings saved for @lela_bet & @MicroEarnBott!');
+    showAdminConfirmation('admTgStatus', 'Telegram settings saved!');
     showToast('Telegram settings saved!', 'success');
   }
 
@@ -3166,7 +3240,9 @@
     reader.readAsDataURL(file);
   }
 
-  function renderAdminData() {
+  async function renderAdminData() {
+    await fetchWalletTransactionsFromSupabase();
+
     document.getElementById('admDepositsList').innerHTML = deposits.length ? deposits.map(d => `
       <div class="admin-list-item" style="flex-direction:column; align-items:flex-start;">
         <div style="width:100%; display:flex; justify-content:space-between;">
@@ -3174,14 +3250,9 @@
           <span style="color:${d.status==='Accepted'?'var(--green)':d.status==='Rejected'?'var(--red)':'var(--gold)'}; font-weight:800;">${d.status}</span>
         </div>
         <span style="font-size:11px; color:var(--text-muted);">ID: ${d.txId}</span>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:2px;">
-          <a href="https://t.me/lela_bet" target="_blank" style="font-size:11px; color:#2aabee; text-decoration:none;">
-            <i class="fa-brands fa-telegram"></i> @lela_bet
-          </a>
-          <a href="https://t.me/MicroEarnBott" target="_blank" style="font-size:11px; color:#2aabee; text-decoration:none;">
-            <i class="fa-brands fa-telegram"></i> @MicroEarnBott
-          </a>
-        </div>
+        <a href="https://t.me/MicroEarnBott" target="_blank" style="font-size:11px; color:#2aabee; text-decoration:none; margin-top:2px;">
+          <i class="fa-brands fa-telegram"></i> Bot: https://t.me/MicroEarnBott
+        </a>
         ${d.screenshot ? `<img src="${d.screenshot}" style="width:100%; max-height:170px; object-fit:contain; border-radius:8px; margin:6px 0; border:1px solid var(--border);">` : '<span style="color:var(--text-muted); font-size:11px;">No screenshot attached</span>'}
         <div style="display:flex; gap:6px; width:100%; margin-top:4px;">
           ${d.status === 'Pending' ? `<button class="btn-approve" style="flex:1;" onclick="adminHandleDeposit(${d.id}, 'Accepted')">Accept</button>` : ''}
@@ -3261,7 +3332,7 @@
     reader.readAsDataURL(file);
   }
 
-  function saveEditedGame() {
+  async function saveEditedGame() {
     if (editingGameIndex < 0 || !games[editingGameIndex]) return;
     const newName = document.getElementById('editGameNameInput').value.trim();
     const newCat = document.getElementById('editGameCatInput').value;
@@ -3281,88 +3352,87 @@
     }
 
     localStorage.setItem('lb_games', JSON.stringify(games));
-    pushCloudToSupabase('games', games);
+    await saveCloudSetting('games', games);
     renderHomeGames();
     renderFullGamesLobby();
-    renderAdminData();
+    await renderAdminData();
     closeModal('editGameModal');
-    showToast(`"${newName}" updated successfully!`, 'success');
+    showToast(`"${newName}" updated for all users!`, 'success');
   }
 
-  function deleteEditedGame() {
+  async function deleteEditedGame() {
     if (editingGameIndex < 0 || !games[editingGameIndex]) return;
     const idx = editingGameIndex;
-    const g = games[idx];
+    games.splice(idx, 1);
+    localStorage.setItem('lb_games', JSON.stringify(games));
+    await saveCloudSetting('games', games);
+    renderHomeGames();
+    renderFullGamesLobby();
+    await renderAdminData();
     closeModal('editGameModal');
-    requestProtectedDelete(`Game: ${g.name}`, () => {
-      games.splice(idx, 1);
-      localStorage.setItem('lb_games', JSON.stringify(games));
-      pushCloudToSupabase('games', games);
-      renderHomeGames();
-      renderFullGamesLobby();
-      renderAdminData();
-    });
+    showToast('Game deleted!', 'success');
   }
 
-  function adminDeleteBanner(index) {
-    const b = banners[index];
-    if (!b) return;
-    requestProtectedDelete(`Banner: ${b.title || 'Banner #' + (index + 1)}`, () => {
-      banners.splice(index, 1);
-      localStorage.setItem('lb_banners', JSON.stringify(banners));
-      pushCloudToSupabase('banners', banners);
-      renderBanners();
-      renderAdminData();
-    });
+  async function adminDeleteBanner(index) {
+    banners.splice(index, 1);
+    localStorage.setItem('lb_banners', JSON.stringify(banners));
+    await saveCloudSetting('banners', banners);
+    renderBanners();
+    await renderAdminData();
+    showToast('Banner deleted!', 'success');
   }
 
-  function adminHandleDeposit(id, action) {
+  async function adminHandleDeposit(id, action) {
     const dep = deposits.find(d => d.id === id);
     if (!dep) return;
-    dep.status = action;
+
+    await sb.from('Wallet').update({ status: action }).eq('id', id);
+
     if (action === 'Accepted') {
-      const uIdx = users.findIndex(u => u.phone === dep.phone);
-      if (uIdx > -1) {
-        users[uIdx].balance += dep.amount;
-        localStorage.setItem('lb_users', JSON.stringify(users));
+      const { data: userProfile } = await sb.from('profiles').select('*').eq('phone', dep.phone).maybeSingle();
+      if (userProfile) {
+        const newBal = (parseFloat(userProfile.balance) || 0) + dep.amount;
+        await sb.from('profiles').update({ balance: newBal }).eq('phone', dep.phone);
         if (currentUser && currentUser.phone === dep.phone) {
-          LelaWallet.saveBalance(users[uIdx].balance);
+          LelaWallet.saveBalance(newBal);
         }
       }
       showToast('Deposit approved and added to user balance!', 'success');
     } else {
       showToast('Deposit rejected! User notified to resubmit valid screenshot.', 'error');
     }
-    localStorage.setItem('lb_deposits', JSON.stringify(deposits));
+
     updateAuthUI();
-    renderUserWalletHistory();
-    renderAdminData();
+    await renderUserWalletHistory();
+    await renderAdminData();
   }
 
-  function adminHandleWithdraw(id, action) {
+  async function adminHandleWithdraw(id, action) {
     const wd = withdrawals.find(w => w.id === id);
     if (!wd) return;
-    wd.status = action;
+
+    await sb.from('Wallet').update({ status: action }).eq('id', id);
+
     if (action === 'Rejected') {
-      const uIdx = users.findIndex(u => u.phone === wd.userPhone);
-      if (uIdx > -1) {
-        users[uIdx].balance += wd.amount;
-        localStorage.setItem('lb_users', JSON.stringify(users));
+      const { data: userProfile } = await sb.from('profiles').select('*').eq('phone', wd.userPhone).maybeSingle();
+      if (userProfile) {
+        const refundedBal = (parseFloat(userProfile.balance) || 0) + wd.amount;
+        await sb.from('profiles').update({ balance: refundedBal }).eq('phone', wd.userPhone);
         if (currentUser && currentUser.phone === wd.userPhone) {
-          LelaWallet.saveBalance(users[uIdx].balance);
+          LelaWallet.saveBalance(refundedBal);
         }
       }
       showToast('Withdrawal rejected and refunded to balance', 'warning');
     } else {
       showToast('Withdrawal approved!', 'success');
     }
-    localStorage.setItem('lb_withdrawals', JSON.stringify(withdrawals));
+
     updateAuthUI();
-    renderUserWalletHistory();
-    renderAdminData();
+    await renderUserWalletHistory();
+    await renderAdminData();
   }
 
-  function adminAddGame() {
+  async function adminAddGame() {
     const name = document.getElementById('admGameName').value.trim();
     const cat = document.getElementById('admGameCat').value;
     const prov = document.getElementById('admGameProv').value.trim() || 'Spribe';
@@ -3392,7 +3462,7 @@
     }
 
     localStorage.setItem('lb_games', JSON.stringify(games));
-    pushCloudToSupabase('games', games);
+    await saveCloudSetting('games', games);
     document.getElementById('admGameName').value = '';
     document.getElementById('admGameProv').value = '';
     document.getElementById('admGameUrl').value = '';
@@ -3401,12 +3471,12 @@
     document.getElementById('admGamePreview').style.display = 'none';
     renderHomeGames();
     renderFullGamesLobby();
-    renderAdminData();
-    showAdminConfirmation('admGameStatus', `"${name}" added!`);
-    showToast(`"${name}" added!`, 'success');
+    await renderAdminData();
+    showAdminConfirmation('admGameStatus', `"${name}" published to all users!`);
+    showToast(`"${name}" published to all users!`, 'success');
   }
 
-  function adminAddBanner() {
+  async function adminAddBanner() {
     const title = document.getElementById('admBanTitle').value.trim();
     const sub = document.getElementById('admBanSub').value.trim();
     if (!title && !adminSelectedImages.banner) return showToast('Please enter title or select photo', 'warning');
@@ -3419,31 +3489,31 @@
     });
     activeBannerIdx = 0;
     localStorage.setItem('lb_banners', JSON.stringify(banners));
-    pushCloudToSupabase('banners', banners);
+    await saveCloudSetting('banners', banners);
     document.getElementById('admBanTitle').value = '';
     document.getElementById('admBanSub').value = '';
     document.getElementById('admBanFile').value = '';
     adminSelectedImages.banner = '';
     document.getElementById('admBanPreview').style.display = 'none';
     renderBanners();
-    renderAdminData();
-    showAdminConfirmation('admBannerStatus', 'Banner posted successfully!');
-    showToast('Banner posted!', 'success');
+    await renderAdminData();
+    showAdminConfirmation('admBannerStatus', 'Banner posted to all users!');
+    showToast('Banner posted to all users!', 'success');
   }
 
-  function adminSendNotif() {
+  async function adminSendNotif() {
     const txt = document.getElementById('admNotifText').value.trim();
     if (!txt && !adminSelectedImages.notif) return showToast('Please enter message or select photo', 'warning');
 
     notifications.unshift({ text: txt, img: adminSelectedImages.notif });
     localStorage.setItem('lb_notifs', JSON.stringify(notifications));
-    pushCloudToSupabase('notifs', notifications);
+    await saveCloudSetting('notifications', notifications);
     document.getElementById('admNotifText').value = '';
     document.getElementById('admNotifFile').value = '';
     adminSelectedImages.notif = '';
     document.getElementById('admNotifPreview').style.display = 'none';
     updateAuthUI();
-    showAdminConfirmation('admNotifStatus', 'Notification sent!');
+    showAdminConfirmation('admNotifStatus', 'Notification sent to all users!');
     showToast('Notification sent!', 'success');
   }
 
@@ -4229,14 +4299,17 @@
   }
 
   // =========================================================================
-  // 3. INITIALIZE MAIN WEBSITE & SYNC SUPABASE
+  // 3. INITIALIZE MAIN WEBSITE & LOAD SUPABASE DATA
   // =========================================================================
   renderBanners();
   renderHomeGames();
   renderMatches();
   updateAuthUI();
   applySupportLinks();
-  syncCloudFromSupabase();
+  loadCloudSharedContent();
+  if (currentUser) {
+    refreshCurrentUserFromSupabase();
+  }
 
   setInterval(() => {
     if (banners.length > 1) {
