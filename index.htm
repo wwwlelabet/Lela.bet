@@ -147,6 +147,27 @@
   .wallet-main { font-size: 12px; font-weight: 800; color: var(--gold); }
   .wallet-sub { font-size: 10px; color: var(--green); }
 
+  .bal-refresh-btn {
+    background: rgba(0, 210, 122, 0.18);
+    border: 1px solid rgba(0, 210, 122, 0.45);
+    color: var(--green);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .bal-refresh-btn:active { transform: scale(0.92); }
+  .fa-spin-fast { animation: spinRefresh 0.6s linear infinite; }
+  @keyframes spinRefresh {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
   .view-section { display: none; }
   .view-section.active { display: block; }
 
@@ -185,6 +206,7 @@
     height: 155px;
     background: linear-gradient(135deg, #1b2856, #4b249e);
     box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    cursor: pointer;
   }
   .banner-slide {
     position: absolute;
@@ -198,6 +220,7 @@
     transition: opacity 0.45s ease;
     background-size: cover;
     background-position: center;
+    cursor: pointer;
   }
   .banner-slide.active { opacity: 1; pointer-events: auto; }
   .banner-overlay {
@@ -205,14 +228,28 @@
     inset: 0;
     background: linear-gradient(90deg, rgba(14,16,28,0.88) 30%, rgba(14,16,28,0.25) 100%);
   }
-  .banner-content { position: relative; z-index: 2; max-width: 85%; }
+  .banner-content { position: relative; z-index: 2; max-width: 88%; }
   .banner-content h3 { font-size: 18px; font-weight: 800; color: var(--gold); margin-bottom: 5px; }
   .banner-content p { font-size: 12px; color: #e2e6ff; margin-bottom: 10px; }
-  .banner-tags { display: flex; gap: 6px; }
+  .banner-tags { display: flex; gap: 6px; flex-wrap: wrap; }
   .b-tag { background: var(--green); color: #08120e; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 5px; }
   .banner-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
   .b-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--bg-pill); transition: 0.3s; cursor: pointer; }
   .b-dot.active { width: 18px; border-radius: 4px; background: var(--purple); }
+
+  /* Race / Prize Table Modal Styling */
+  .prize-table-box {
+    background: #101322;
+    border: 1px solid rgba(245, 185, 53, 0.35);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #f1f5f9;
+    white-space: pre-wrap;
+    max-height: 62vh;
+    overflow-y: auto;
+  }
 
   .game-pills-strip {
     display: flex;
@@ -547,6 +584,7 @@
   .pay-acc-info { display: flex; flex-direction: column; gap: 3px; }
   .pay-acc-label { font-size: 11px; color: var(--text-muted); font-weight: 700; }
   .pay-acc-num { font-size: 15px; font-weight: 800; color: var(--gold); letter-spacing: 0.5px; }
+  .pay-acc-owner { font-size: 11px; color: #cbd5e1; }
   .btn-copy-num {
     background: var(--purple);
     color: #fff;
@@ -559,6 +597,7 @@
     display: flex;
     align-items: center;
     gap: 5px;
+    flex-shrink: 0;
   }
 
   .countdown-alert-box {
@@ -793,7 +832,7 @@
     padding: 0 12px;
   }
   .input-wrap i { color: var(--text-muted); margin-right: 10px; }
-  .input-wrap input, .input-wrap select {
+  .input-wrap input, .input-wrap select, .input-wrap textarea {
     background: transparent;
     border: none;
     color: #fff;
@@ -801,6 +840,7 @@
     width: 100%;
     font-size: 14px;
     outline: none;
+    resize: vertical;
   }
   .input-wrap select option { background: #16192c; color: #fff; }
   .btn-submit {
@@ -1098,6 +1138,56 @@
   .av-tabs { display: flex; background-color: #141516; border-radius: 20px; padding: 2px; width: 200px; margin: 0 auto; }
   .av-tab { flex: 1; text-align: center; padding: 4px 0; font-size: 12px; border-radius: 18px; cursor: pointer; color: #888; }
   .av-tab.active { background-color: #2c2d30; color: #fff; font-weight: 600; }
+
+  /* Aviator Auto Controls Bar */
+  .av-auto-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background-color: #141516;
+    padding: 7px 10px;
+    border-radius: 12px;
+    border: 1px solid #2a2c32;
+    font-size: 12px;
+    color: #ccc;
+  }
+  .av-auto-bar.open { display: flex; }
+  .av-auto-toggle-group { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; }
+  .av-switch {
+    width: 34px;
+    height: 18px;
+    background-color: #2c2d30;
+    border-radius: 12px;
+    position: relative;
+    transition: background-color 0.2s;
+  }
+  .av-switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: #fff;
+    transition: transform 0.2s;
+  }
+  .av-switch.on { background-color: #28a745; }
+  .av-switch.on::after { transform: translateX(16px); }
+  .av-auto-mult-input {
+    width: 58px;
+    background: #1b1c1d;
+    border: 1px solid #383b42;
+    color: #fff;
+    border-radius: 8px;
+    padding: 3px 6px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 12px;
+    outline: none;
+  }
+
   .av-controls-row { display: flex; gap: 10px; align-items: stretch; }
   .av-amount-controls { flex: 1; display: flex; flex-direction: column; gap: 6px; }
   .av-stepper { display: flex; justify-content: space-between; align-items: center; background-color: #141516; border-radius: 20px; padding: 4px 10px; border: 1px solid #2c3138; }
@@ -1189,6 +1279,9 @@
         <span class="wallet-sub" id="headerBonus">ETB 0.00</span>
       </div>
     </div>
+    <button class="bal-refresh-btn" onclick="manualRefreshBalance(this)" title="Refresh Balance">
+      <i class="fa-solid fa-rotate"></i>
+    </button>
   </div>
 </header>
 
@@ -1288,7 +1381,7 @@
   <div class="games-grid" id="lobbyFeaturedGames"></div>
 </div>
 
-<!-- External Iframe Game Modal (JetX, Fast Keno, Chicken Road & other external games) -->
+<!-- External Iframe Game Modal -->
 <div id="iframeGameModal" class="iframe-game-view">
   <div class="iframe-top-bar">
     <button class="iframe-back-btn" onclick="closeIframeGame()"><i class="fa-solid fa-arrow-left"></i> Back</button>
@@ -1401,11 +1494,23 @@
       </div>
     </div>
 
-    <!-- Bet Panel 1 -->
+    <!-- Bet Panel 1 (With Working Auto Bet & Auto Cashout) -->
     <div class="av-bet-panel">
       <div class="av-tabs">
-        <div class="av-tab active">Bet</div>
-        <div class="av-tab">Auto</div>
+        <div class="av-tab active" id="avModeTabBet1" onclick="avSetPanelMode(1, 'BET')">Bet</div>
+        <div class="av-tab" id="avModeTabAuto1" onclick="avSetPanelMode(1, 'AUTO')">Auto</div>
+      </div>
+      <div class="av-auto-bar" id="avAutoBar1">
+        <div class="av-auto-toggle-group" onclick="avToggleAutoBet(1)">
+          <div class="av-switch" id="avAutoBetSwitch1"></div>
+          <span>Auto Bet</span>
+        </div>
+        <div class="av-auto-toggle-group">
+          <div class="av-switch" id="avAutoCashSwitch1" onclick="avToggleAutoCash(1)"></div>
+          <span onclick="avToggleAutoCash(1)">Auto Cash</span>
+          <input type="number" class="av-auto-mult-input" id="avAutoCashVal1" value="2.00" step="0.1" min="1.05" onchange="avUpdateAutoCashVal(1)">
+          <span>x</span>
+        </div>
       </div>
       <div class="av-controls-row">
         <div class="av-amount-controls">
@@ -1428,11 +1533,23 @@
       </div>
     </div>
 
-    <!-- Bet Panel 2 -->
+    <!-- Bet Panel 2 (With Working Auto Bet & Auto Cashout) -->
     <div class="av-bet-panel">
       <div class="av-tabs">
-        <div class="av-tab active">Bet</div>
-        <div class="av-tab">Auto</div>
+        <div class="av-tab active" id="avModeTabBet2" onclick="avSetPanelMode(2, 'BET')">Bet</div>
+        <div class="av-tab" id="avModeTabAuto2" onclick="avSetPanelMode(2, 'AUTO')">Auto</div>
+      </div>
+      <div class="av-auto-bar" id="avAutoBar2">
+        <div class="av-auto-toggle-group" onclick="avToggleAutoBet(2)">
+          <div class="av-switch" id="avAutoBetSwitch2"></div>
+          <span>Auto Bet</span>
+        </div>
+        <div class="av-auto-toggle-group">
+          <div class="av-switch" id="avAutoCashSwitch2" onclick="avToggleAutoCash(2)"></div>
+          <span onclick="avToggleAutoCash(2)">Auto Cash</span>
+          <input type="number" class="av-auto-mult-input" id="avAutoCashVal2" value="2.00" step="0.1" min="1.05" onchange="avUpdateAutoCashVal(2)">
+          <span>x</span>
+        </div>
       </div>
       <div class="av-controls-row">
         <div class="av-amount-controls">
@@ -1490,16 +1607,19 @@
           <p id="profPhoneDisplay" style="font-size:12px; color:var(--text-muted);"><i class="fa-solid fa-phone"></i> 2519********</p>
         </div>
       </div>
-      <button class="btn-enable-notif" onclick="openNotifModal()"><i class="fa-regular fa-bell"></i> Notifications</button>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button class="btn-enable-notif" onclick="manualRefreshBalance(this)" style="color:var(--green); border-color:rgba(0,210,122,0.4);"><i class="fa-solid fa-rotate"></i> Refresh</button>
+        <button class="btn-enable-notif" onclick="openNotifModal()"><i class="fa-regular fa-bell"></i></button>
+      </div>
     </div>
 
     <div class="wallet-boxes-grid">
       <div class="w-box"><div class="w-box-title">Play</div><div class="w-box-val" id="profPlayBal">ETB 0.00</div></div>
       <div class="w-box"><div class="w-box-title">Payable</div><div class="w-box-val" id="profPayBal">ETB 0.00</div></div>
-      <div class="w-box bonus-box"><div class="w-box-title">• Bonus</div><div class="w-box-val" id="profBonBal">ETB 0.00</div></div>
+      <div class="w-box bonus-box"><div class="w-box-title">• Bonus (All Games)</div><div class="w-box-val" id="profBonBal">ETB 0.00</div></div>
     </div>
     <p style="font-size:11px; color:var(--text-muted); line-height:1.4;">
-      Bonus funds are for sports bets only, used after Play and Payable wallets are empty.
+      Your 20 ETB welcome bonus is open for all games (Aviator, Chicken Road, JetX, Fast Keno & Sports).
     </p>
   </div>
 
@@ -1514,14 +1634,14 @@
     <div class="prof-menu-item" onclick="switchView('walletView', 'deposit')">
       <div class="prof-menu-left">
         <div class="prof-menu-icon"><i class="fa-solid fa-arrow-up-from-bracket"></i></div>
-        <div class="prof-menu-text"><h4>Deposit</h4><p>Add funds to your wallet</p></div>
+        <div class="prof-menu-text"><h4>Deposit</h4><p>Add funds to your wallet (Min 100 ETB)</p></div>
       </div>
       <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
     </div>
     <div class="prof-menu-item" onclick="switchView('walletView', 'withdraw')">
       <div class="prof-menu-left">
         <div class="prof-menu-icon"><i class="fa-solid fa-arrow-down-to-bracket"></i></div>
-        <div class="prof-menu-text"><h4>Withdraw</h4><p>Cash out your balance</p></div>
+        <div class="prof-menu-text"><h4>Withdraw</h4><p>Cash out your balance (Min 50 ETB)</p></div>
       </div>
       <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
     </div>
@@ -1567,8 +1687,9 @@
 </div>
 
 <div id="walletView" class="view-section profile-view-wrap">
-  <div style="margin-bottom:12px;">
+  <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
     <button class="iframe-back-btn" onclick="switchView('profileView')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+    <button class="btn-enable-notif" onclick="manualRefreshBalance(this)" style="color:var(--green); border-color:rgba(0,210,122,0.4);"><i class="fa-solid fa-rotate"></i> Refresh Balance</button>
   </div>
 
   <div class="dw-tabs">
@@ -1579,21 +1700,8 @@
   <div id="depositSection" class="prof-top-card">
     <p style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Payment Methods (Copy Account Number):</p>
 
-    <div class="pay-account-box">
-      <div class="pay-acc-info">
-        <span class="pay-acc-label"><i class="fa-solid fa-mobile-screen-button" style="color:#00a8ff;"></i> Telebirr</span>
-        <span class="pay-acc-num">0967339098</span>
-      </div>
-      <button class="btn-copy-num" onclick="copyAccountNumber('0967339098', 'Telebirr')"><i class="fa-regular fa-copy"></i> Copy</button>
-    </div>
-
-    <div class="pay-account-box" style="margin-bottom:14px;">
-      <div class="pay-acc-info">
-        <span class="pay-acc-label"><i class="fa-solid fa-building-columns" style="color:#c084fc;"></i> CBE Birr</span>
-        <span class="pay-acc-num">0967339098</span>
-      </div>
-      <button class="btn-copy-num" onclick="copyAccountNumber('0967339098', 'CBE Birr')"><i class="fa-regular fa-copy"></i> Copy</button>
-    </div>
+    <!-- Dynamic Bank Accounts Rendered Here (Editable in Admin Panel) -->
+    <div id="dynamicPaymentAccountsList" style="margin-bottom:14px;"></div>
 
     <!-- 15-Minute Countdown Box -->
     <div id="depositCountdownBox" class="countdown-alert-box">
@@ -1604,17 +1712,17 @@
     </div>
 
     <div class="form-group">
-      <label>DEPOSIT AMOUNT (ETB)</label>
+      <label>DEPOSIT AMOUNT (ETB) — Min 100 ETB</label>
       <div class="input-wrap">
         <span style="color:var(--text-muted); font-weight:800; margin-right:8px;">ETB</span>
-        <input type="number" id="depAmountInput" placeholder="Enter amount (min 50)" oninput="startDepositCountdown()">
+        <input type="number" id="depAmountInput" placeholder="Enter amount (min 100)" min="100" oninput="startDepositCountdown()">
       </div>
       <div class="amount-presets">
-        <div class="amt-chip" onclick="setDepAmt(50)">50</div>
         <div class="amt-chip" onclick="setDepAmt(100)">100</div>
         <div class="amt-chip" onclick="setDepAmt(250)">250</div>
         <div class="amt-chip" onclick="setDepAmt(500)">500</div>
         <div class="amt-chip" onclick="setDepAmt(1000)">1,000</div>
+        <div class="amt-chip" onclick="setDepAmt(2500)">2,500</div>
         <div class="amt-chip" onclick="setDepAmt(5000)">5,000</div>
       </div>
     </div>
@@ -1645,20 +1753,20 @@
 
   <div id="withdrawSection" class="prof-top-card" style="display:none;">
     <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px;">
-      <span>Withdraw via <strong>Telebirr / CBE Birr</strong></span>
+      <span>Withdraw via <strong>Telebirr / CBE / Bank</strong></span>
       <span style="color:var(--green);">Available: <strong id="wdAvailBal">ETB 0.00</strong></span>
     </div>
     <div class="form-group">
-      <label>Amount (ETB)</label>
-      <div class="input-wrap"><input type="number" id="wdAmountInput" placeholder="Enter withdrawal amount (min 50)"></div>
+      <label>Amount (ETB) — Min 50 ETB</label>
+      <div class="input-wrap"><input type="number" id="wdAmountInput" placeholder="Enter withdrawal amount (min 50)" min="50"></div>
     </div>
     <div class="form-group">
       <label>Full name on your account</label>
       <div class="input-wrap"><input type="text" id="wdFullNameInput" placeholder="Enter full name"></div>
     </div>
     <div class="form-group">
-      <label>Phone number</label>
-      <div class="input-wrap"><input type="tel" id="wdPhoneInput" placeholder="09xxxxxxxx"></div>
+      <label>Phone / Account number</label>
+      <div class="input-wrap"><input type="tel" id="wdPhoneInput" placeholder="09xxxxxxxx / Account No."></div>
     </div>
     <button class="btn-submit" id="submitWithdrawBtn" onclick="submitWithdrawRequest()">Request Withdrawal</button>
 
@@ -1749,9 +1857,39 @@
   <div class="drawer-row" onclick="toggleDrawer(); switchView('homeView')"><div class="drawer-row-left"><i class="fa-solid fa-futbol"></i> Football</div></div>
   <div class="drawer-row" onclick="toggleDrawer(); switchView('gamesView')"><div class="drawer-row-left"><i class="fa-solid fa-gamepad" style="color:var(--purple-hover);"></i> All Games</div></div>
   <div class="drawer-row" onclick="toggleDrawer(); openModal('promoModal')"><div class="drawer-row-left"><i class="fa-solid fa-gift" style="color:var(--gold);"></i> Bonuses</div></div>
-  <div class="drawer-row" onclick="toggleDrawer(); openInfoModal('FAQ & How to Play', '1. Register an account 2. Deposit via Telebirr or CBE Birr 3. Pick your favorite games or matches and win!')"><div class="drawer-row-left"><i class="fa-regular fa-circle-question"></i> FAQ / How to play</div></div>
+  <div class="drawer-row" onclick="toggleDrawer(); openInfoModal('FAQ & How to Play', '1. Register an account 2. Get 20 ETB bonus or deposit via Telebirr / CBE / Bank (Min 100 ETB) 3. Pick your favorite games or matches and win!')"><div class="drawer-row-left"><i class="fa-regular fa-circle-question"></i> FAQ / How to play</div></div>
   <a href="https://t.me/Lela_support" target="_blank" class="drawer-row" style="text-decoration:none;"><div class="drawer-row-left"><i class="fa-brands fa-telegram" style="color:#2aabee;"></i> Customer Service (@Lela_support)</div></a>
   <a href="https://t.me/MicroEarnBott" target="_blank" class="drawer-row" style="text-decoration:none;"><div class="drawer-row-left"><i class="fa-solid fa-bullhorn" style="color:var(--gold);"></i> Telegram Bot (@MicroEarnBott)</div></a>
+</div>
+
+<!-- Banner Details / LELA BET RACE Prize Table Modal -->
+<div class="modal-backdrop" id="bannerDetailModal" style="z-index: 290;">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('bannerDetailModal')"><i class="fa-solid fa-xmark"></i></button>
+    <h3 id="bannerDetailTitle" style="color:var(--gold); margin-bottom:10px; font-size:17px;">LELA BET RACE</h3>
+    <img id="bannerDetailImg" style="display:none; width:100%; max-height:170px; object-fit:cover; border-radius:10px; margin-bottom:10px; border:1px solid var(--border);">
+    <div id="bannerDetailBody" class="prize-table-box"></div>
+  </div>
+</div>
+
+<!-- Admin Password Confirmation Modal (Only for Admin Panel Deletes) -->
+<div class="modal-backdrop" id="deleteConfirmModal" style="z-index: 330;">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('deleteConfirmModal')"><i class="fa-solid fa-xmark"></i></button>
+    <div class="auth-header">
+      <div class="auth-icon-box" style="background:rgba(255,71,87,0.2); color:var(--red);"><i class="fa-solid fa-trash-can"></i></div>
+      <h3 style="color:var(--red);">Admin Delete Confirmation</h3>
+      <p id="deleteTargetLabel" style="font-size:12px; color:var(--text-muted); margin-top:4px;">Enter admin password (46161962) to delete</p>
+    </div>
+    <div class="form-group">
+      <label>Admin Password</label>
+      <div class="input-wrap"><i class="fa-solid fa-lock"></i><input type="password" id="deletePassInput" placeholder="••••••••"></div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <button class="btn-submit" style="background:var(--bg-pill);" onclick="closeModal('deleteConfirmModal')">Cancel</button>
+      <button class="btn-submit" style="background:var(--red);" onclick="executeAdminProtectedDelete()">Delete</button>
+    </div>
+  </div>
 </div>
 
 <!-- Game Settings / Edit Modal -->
@@ -1838,7 +1976,7 @@
     <div class="auth-header">
       <div class="auth-icon-box"><i class="fa-solid fa-gamepad"></i></div>
       <h2 style="color:var(--purple-hover);">LELA bet</h2>
-      <p>Create your account and start playing</p>
+      <p>Create your account & get 20 ETB free bonus</p>
     </div>
     <div class="form-group">
       <label>Phone Number</label>
@@ -1947,7 +2085,7 @@
   <div class="modal-card">
     <button class="modal-close" onclick="closeModal('promoModal')"><i class="fa-solid fa-xmark"></i></button>
     <h3 style="color:var(--gold); margin-bottom:10px;">Bonuses & Promotions</h3>
-    <div class="admin-section"><h4>🎁 20 Birr Free Bet</h4><p style="font-size:12px;">Welcome bonus for newly registered users.</p></div>
+    <div class="admin-section"><h4>🎁 20 Birr Welcome Bonus</h4><p style="font-size:12px;">Automatically credited upon registration — usable on ALL games (Aviator, Chicken Road, JetX, Fast Keno & Sports)!</p></div>
     <div class="admin-section"><h4>🚀 Up to 100% Extra Winning Bonus</h4><p style="font-size:12px;">Extra payout boost when selecting 3 or more matches.</p></div>
   </div>
 </div>
@@ -1977,8 +2115,39 @@
     <button class="modal-close" onclick="closeModal('adminPanelModal')"><i class="fa-solid fa-xmark"></i></button>
     <h3 style="color:var(--gold); margin-bottom:14px;"><i class="fa-solid fa-sliders"></i> LELA bet Admin Panel</h3>
 
+    <!-- Bank / Payment Account Manager (Visible to All Users) -->
     <div class="admin-section">
-      <h4>0. Telegram Bot & Support Settings</h4>
+      <h4>0A. Payment Bank Accounts (Visible to All Users)</h4>
+      <div class="form-group">
+        <label style="font-size:11px;">Select Bank / Wallet</label>
+        <div class="input-wrap">
+          <select id="admBankSelect" onchange="toggleCustomBankInput()">
+            <option value="Telebirr">Telebirr</option>
+            <option value="CBE (Commercial Bank of Ethiopia)">CBE (የኢትዮጵያ ንግድ ባንክ)</option>
+            <option value="CBE Birr">CBE Birr</option>
+            <option value="Bank of Abyssinia">Bank of Abyssinia (አቢሲኒያ ባንክ)</option>
+            <option value="Awash Bank">Awash Bank (አዋሽ ባንክ)</option>
+            <option value="Dashen Bank">Dashen Bank (ዳሽን ባንክ)</option>
+            <option value="Other">Other Bank (ሌላ ባንክ)...</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group" id="admCustomBankWrap" style="display:none;">
+        <div class="input-wrap"><input type="text" id="admCustomBankName" placeholder="Enter Bank Name"></div>
+      </div>
+      <div class="form-group">
+        <div class="input-wrap"><input type="text" id="admBankAccNumber" placeholder="Account Number / Phone (e.g. 1000... or 09...)"></div>
+      </div>
+      <div class="form-group">
+        <div class="input-wrap"><input type="text" id="admBankAccOwner" placeholder="Account Holder Name (Optional)"></div>
+      </div>
+      <button class="btn-submit" onclick="adminAddPaymentAccount()"><i class="fa-solid fa-plus"></i> Save / Publish Account</button>
+      <div id="admBankStatus" class="status-banner-box success"></div>
+      <div id="admPaymentAccountsList" style="margin-top:8px;"></div>
+    </div>
+
+    <div class="admin-section">
+      <h4>0B. Telegram Bot & Support Settings</h4>
       <div class="form-group">
         <label style="font-size:11px;">Forward Bot / Chat ID (e.g. @MicroEarnBott or Chat ID)</label>
         <div class="input-wrap"><input type="text" id="admTgChannel" value="@MicroEarnBott"></div>
@@ -2034,11 +2203,17 @@
     </div>
 
     <div class="admin-section">
-      <h4>4. Add Banner & Photo (Visible to All Users)</h4>
-      <div class="form-group"><div class="input-wrap"><input type="text" id="admBanTitle" placeholder="Banner Title (optional)"></div></div>
-      <div class="form-group"><div class="input-wrap"><input type="text" id="admBanSub" placeholder="Subtitle (optional)"></div></div>
+      <h4>4. Add Banner, Prize Table & Photo (Visible to All Users)</h4>
+      <div class="form-group"><div class="input-wrap"><input type="text" id="admBanTitle" placeholder="Banner Title (e.g. LELA BET RACE 🏆 30,000,000 BR)"></div></div>
+      <div class="form-group"><div class="input-wrap"><input type="text" id="admBanSub" placeholder="Short Subtitle (e.g. Tap to view Combined Prize Table)"></div></div>
       <div class="form-group">
-        <label style="font-size:12px;">Choose Banner Photo</label>
+        <label style="font-size:11px;">Full Popup Text / Prize Table (Shown when user taps the banner)</label>
+        <div class="input-wrap">
+          <textarea id="admBanDetails" rows="5" placeholder="Paste full prize table or announcement text here..."></textarea>
+        </div>
+      </div>
+      <div class="form-group">
+        <label style="font-size:12px;">Choose Banner Photo (Optional)</label>
         <div class="native-file-box">
           <input type="file" id="admBanFile" accept="image/*" onchange="handleAdminFileSelect(this, 'banner')">
         </div>
@@ -2073,8 +2248,28 @@
   const SUPABASE_KEY = 'sb_publishable_iDf1wkezjnXTvU4rthEkLg_pZAoFySD';
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+  function getPhoneVariants(rawPhone) {
+    const clean = String(rawPhone || '').replace(/\s+/g, '').trim();
+    if (!clean) return [];
+    const variants = new Set([clean]);
+    if (clean.startsWith('09') && clean.length === 10) {
+      variants.add('251' + clean.slice(1));
+      variants.add('+251' + clean.slice(1));
+    } else if (clean.startsWith('07') && clean.length === 10) {
+      variants.add('251' + clean.slice(1));
+      variants.add('+251' + clean.slice(1));
+    } else if (clean.startsWith('+251')) {
+      variants.add('0' + clean.slice(4));
+      variants.add(clean.slice(1));
+    } else if (clean.startsWith('251') && clean.length === 12) {
+      variants.add('0' + clean.slice(3));
+      variants.add('+' + clean);
+    }
+    return Array.from(variants);
+  }
+
   // =========================================================================
-  // 1. UNIFIED WALLET SYSTEM (Syncs Main Website, Games & Supabase)
+  // 1. UNIFIED WALLET SYSTEM (Syncs Main Balance + 20 ETB Bonus Across All Games)
   // =========================================================================
   const LelaWallet = (function () {
     const USER_KEY = 'lb_current_user';
@@ -2094,14 +2289,18 @@
     function getBalance() {
       try {
         if (typeof currentUser !== 'undefined' && currentUser) {
-          inMemoryBalance = Math.max(0, parseFloat(currentUser.balance) || 0);
+          const mainBal = Math.max(0, parseFloat(currentUser.balance) || 0);
+          const bonusBal = Math.max(0, parseFloat(currentUser.bonus) || 0);
+          inMemoryBalance = parseFloat((mainBal + bonusBal).toFixed(2));
           syncSharedStorage(inMemoryBalance, currentUser.phone || 'LELA User');
           return inMemoryBalance;
         }
         const rawUser = localStorage.getItem(USER_KEY);
         if (rawUser) {
           const user = JSON.parse(rawUser);
-          inMemoryBalance = Math.max(0, parseFloat(user.balance) || 0);
+          const mainBal = Math.max(0, parseFloat(user.balance) || 0);
+          const bonusBal = Math.max(0, parseFloat(user.bonus) || 0);
+          inMemoryBalance = parseFloat((mainBal + bonusBal).toFixed(2));
           syncSharedStorage(inMemoryBalance, user.phone || 'LELA User');
           return inMemoryBalance;
         }
@@ -2109,50 +2308,67 @@
       return inMemoryBalance;
     }
 
-    async function syncBalanceToSupabase(phone, cleanBalance) {
+    async function syncBalanceToSupabase(phone, cleanMainBal, cleanBonusBal) {
       if (!phone) return;
       try {
-        await sb.from('profiles').update({ balance: cleanBalance }).eq('phone', phone);
+        const variants = getPhoneVariants(phone);
+        await sb.from('profiles').update({
+          balance: cleanMainBal,
+          bonus: cleanBonusBal
+        }).in('phone', variants);
       } catch (e) {}
     }
 
-    function saveBalance(newBalance) {
-      const cleanBalance = Math.max(0, parseFloat(Number(newBalance).toFixed(2)));
-      inMemoryBalance = cleanBalance;
+    function saveBalance(newTotalBalance) {
+      const cleanTotal = Math.max(0, parseFloat(Number(newTotalBalance).toFixed(2)));
+      inMemoryBalance = cleanTotal;
       let activePhone = 'LELA User';
 
       try {
         const rawUser = localStorage.getItem(USER_KEY);
         if (rawUser) {
           const user = JSON.parse(rawUser);
-          user.balance = cleanBalance;
+          let currentBonus = Math.max(0, parseFloat(user.bonus) || 0);
+          let newMain = 0;
+          let newBonus = currentBonus;
+
+          if (cleanTotal < currentBonus) {
+            newBonus = cleanTotal;
+            newMain = 0;
+          } else {
+            newMain = parseFloat((cleanTotal - currentBonus).toFixed(2));
+          }
+
+          user.balance = newMain;
+          user.bonus = newBonus;
           activePhone = user.phone || activePhone;
           localStorage.setItem(USER_KEY, JSON.stringify(user));
 
-          if (typeof currentUser !== 'undefined' && currentUser && currentUser.phone === user.phone) {
-            currentUser.balance = cleanBalance;
+          if (typeof currentUser !== 'undefined' && currentUser && String(currentUser.phone).trim() === String(user.phone).trim()) {
+            currentUser.balance = newMain;
+            currentUser.bonus = newBonus;
           }
-          syncBalanceToSupabase(user.phone, cleanBalance);
+          syncBalanceToSupabase(user.phone, newMain, newBonus);
         }
       } catch (e) {}
 
-      syncSharedStorage(cleanBalance, activePhone);
+      syncSharedStorage(cleanTotal, activePhone);
 
       const iframe = document.getElementById('gameIframeEl');
       if (iframe && iframe.contentWindow) {
-        iframe.contentWindow.postMessage({ type: 'SYNC_BALANCE', balance: cleanBalance }, '*');
-        iframe.contentWindow.postMessage({ type: 'SET_BALANCE', balance: cleanBalance }, '*');
+        iframe.contentWindow.postMessage({ type: 'SYNC_BALANCE', balance: cleanTotal }, '*');
+        iframe.contentWindow.postMessage({ type: 'SET_BALANCE', balance: cleanTotal }, '*');
       }
 
       const avBalEl = document.getElementById('avBalanceDisplay');
-      if (avBalEl) avBalEl.innerText = cleanBalance.toFixed(2) + ' ETB';
+      if (avBalEl) avBalEl.innerText = cleanTotal.toFixed(2) + ' ETB';
 
       const iframeBalEl = document.getElementById('iframeGameBal');
-      if (iframeBalEl) iframeBalEl.innerText = 'ETB ' + cleanBalance.toFixed(2);
+      if (iframeBalEl) iframeBalEl.innerText = 'ETB ' + cleanTotal.toFixed(2);
 
-      notifyListeners(cleanBalance);
+      notifyListeners(cleanTotal);
       if (typeof updateAuthUI === 'function') updateAuthUI();
-      return cleanBalance;
+      return cleanTotal;
     }
 
     function deductBet(amount) {
@@ -2230,10 +2446,49 @@
     return { getBalance, saveBalance, deductBet, addWinnings, onBalanceChange };
   })();
 
+  const LELA_RACE_PRIZE_TEXT = `LELA BET RACE
+🏆 COMBINED PRIZE TABLE
+🥇 1st Place – 500,000 BR
+🥈 2nd Place – 250,000 BR
+🥉 3rd Place – 150,000 BR
+🏅 4th Place – 100,000 BR
+⭐ 5th–10th Place – 30,000 BR each (6 people = 180,000 BR)
+⭐ 11th–20th Place – 15,000 BR each (10 people = 150,000 BR)
+⭐ 21st–50th Place – 6,000 BR each (30 people = 180,000 BR)
+⭐ 51st–100th Place – 3,200 BR each (50 people = 160,000 BR)
+⭐ 101st–200th Place – 2,700 BR each (100 people = 270,000 BR)
+⭐ 201st–350th Place – 2,500 BR each (150 people = 375,000 BR)
+⭐ 351st–500th Place – 2,000 BR each (150 people = 300,000 BR)
+⭐ 501st–750th Place – 1,500 BR each (250 people = 375,000 BR)
+⭐ 751st–1000th Place – 1,000 BR each (250 people = 250,000 BR)`;
+
   const defaultBanners = [
-    { id: 1, title: 'Instant Deposit & Withdrawal!', sub: 'Fast Cash In & Cash Out via Telebirr & CBE Birr', img: '' },
-    { id: 2, title: 'Casino Cash Back 15%', sub: 'Get cashback on all Crash & Slot games', img: '' },
-    { id: 3, title: 'Multi-Bet Boost up to 500%', sub: 'Combine matches and boost your winnings!', img: '' }
+    {
+      id: 10,
+      title: 'LELA BET RACE 🏆 30,000,000 BR',
+      sub: 'Tap here to view Combined Prize Table (1st - 1000th Place)',
+      details: LELA_RACE_PRIZE_TEXT,
+      img: ''
+    },
+    {
+      id: 1,
+      title: 'Instant Deposit & Withdrawal!',
+      sub: 'Fast Cash In & Cash Out via Telebirr, CBE & Abyssinia',
+      details: 'Deposit & Withdraw instantly 24/7 via Telebirr, Commercial Bank of Ethiopia (CBE), and Bank of Abyssinia!',
+      img: ''
+    },
+    {
+      id: 2,
+      title: 'Casino Cash Back 15%',
+      sub: 'Get cashback on all Crash & Slot games',
+      details: 'Play Aviator, Chicken Road, JetX, and Fast Keno daily and earn up to 15% cashback!',
+      img: ''
+    }
+  ];
+
+  const defaultPaymentAccounts = [
+    { id: 1, bank: 'Telebirr', accountNumber: '0967339098', ownerName: 'LELA bet' },
+    { id: 2, bank: 'CBE Birr / CBE', accountNumber: '0967339098', ownerName: 'LELA bet' }
   ];
 
   const defaultGames = [
@@ -2256,6 +2511,12 @@
   ];
 
   let banners = JSON.parse(localStorage.getItem('lb_banners')) || defaultBanners;
+  if (!banners.some(b => (b.title || '').includes('LELA BET RACE'))) {
+    banners.unshift(defaultBanners[0]);
+    localStorage.setItem('lb_banners', JSON.stringify(banners));
+  }
+
+  let paymentAccounts = JSON.parse(localStorage.getItem('lb_payment_accounts')) || defaultPaymentAccounts;
   let games = JSON.parse(localStorage.getItem('lb_games')) || defaultGames;
   let currentUser = JSON.parse(localStorage.getItem('lb_current_user')) || null;
   let notifications = JSON.parse(localStorage.getItem('lb_notifs')) || [{ text: 'Welcome to LELA bet!', img: '' }];
@@ -2280,17 +2541,166 @@
   let currentScreenshotBase64 = '';
   let adminSelectedImages = { game: '', banner: '', notif: '' };
   let isSubmittingDeposit = false;
+  let pendingAdminDeleteAction = null;
 
-  // Game Settings Edit State
   let editingGameIndex = -1;
   let editingGamePhotoBase64 = '';
 
-  // 15-Minute Countdown Timer State
   let depositCountdownInterval = null;
   let depositCountdownSeconds = 15 * 60;
 
   // =========================================================================
-  // SUPABASE CLOUD SYNC FUNCTIONS (Games, Banners, Notifications, Wallet)
+  // PAYMENT ACCOUNTS RENDERING & ADMIN MANAGEMENT
+  // =========================================================================
+  function getBankIconHtml(bankName) {
+    const b = (bankName || '').toLowerCase();
+    if (b.includes('telebirr')) return '<i class="fa-solid fa-mobile-screen-button" style="color:#00a8ff;"></i>';
+    if (b.includes('abyssinia')) return '<i class="fa-solid fa-landmark" style="color:#f59e0b;"></i>';
+    if (b.includes('cbe')) return '<i class="fa-solid fa-building-columns" style="color:#c084fc;"></i>';
+    return '<i class="fa-solid fa-building-columns" style="color:var(--green);"></i>';
+  }
+
+  function renderUserPaymentAccounts() {
+    const container = document.getElementById('dynamicPaymentAccountsList');
+    if (!container) return;
+    if (!paymentAccounts || paymentAccounts.length === 0) {
+      container.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">No payment accounts configured yet.</div>`;
+      return;
+    }
+    container.innerHTML = paymentAccounts.map(acc => `
+      <div class="pay-account-box">
+        <div class="pay-acc-info">
+          <span class="pay-acc-label">${getBankIconHtml(acc.bank)} ${acc.bank}</span>
+          <span class="pay-acc-num">${acc.accountNumber}</span>
+          ${acc.ownerName ? `<span class="pay-acc-owner">Name: ${acc.ownerName}</span>` : ''}
+        </div>
+        <button class="btn-copy-num" onclick="copyAccountNumber('${acc.accountNumber}', '${acc.bank.replace(/'/g, "\\'")}')"><i class="fa-regular fa-copy"></i> Copy</button>
+      </div>
+    `).join('');
+  }
+
+  function toggleCustomBankInput() {
+    const sel = document.getElementById('admBankSelect').value;
+    document.getElementById('admCustomBankWrap').style.display = sel === 'Other' ? 'block' : 'none';
+  }
+
+  async function adminAddPaymentAccount() {
+    const sel = document.getElementById('admBankSelect').value;
+    const customName = document.getElementById('admCustomBankName').value.trim();
+    const bankName = sel === 'Other' ? customName : sel;
+    const accNum = document.getElementById('admBankAccNumber').value.trim();
+    const ownerName = document.getElementById('admBankAccOwner').value.trim();
+
+    if (!bankName) return showToast('Please enter bank name', 'warning');
+    if (!accNum) return showToast('Please enter account number', 'warning');
+
+    const existingIdx = paymentAccounts.findIndex(a => a.bank.toLowerCase() === bankName.toLowerCase());
+    if (existingIdx > -1) {
+      paymentAccounts[existingIdx].accountNumber = accNum;
+      paymentAccounts[existingIdx].ownerName = ownerName;
+    } else {
+      paymentAccounts.push({
+        id: Date.now(),
+        bank: bankName,
+        accountNumber: accNum,
+        ownerName: ownerName
+      });
+    }
+
+    localStorage.setItem('lb_payment_accounts', JSON.stringify(paymentAccounts));
+    await saveCloudSetting('paymentAccounts', paymentAccounts);
+
+    document.getElementById('admBankAccNumber').value = '';
+    document.getElementById('admBankAccOwner').value = '';
+    document.getElementById('admCustomBankName').value = '';
+
+    renderUserPaymentAccounts();
+    await renderAdminData();
+    showAdminConfirmation('admBankStatus', `${bankName} account updated for all users!`);
+    showToast(`${bankName} account published to all users!`, 'success');
+  }
+
+  function adminDeletePaymentAccount(index) {
+    const acc = paymentAccounts[index];
+    if (!acc) return;
+    requestAdminProtectedDelete(`Account: ${acc.bank}`, async () => {
+      paymentAccounts.splice(index, 1);
+      localStorage.setItem('lb_payment_accounts', JSON.stringify(paymentAccounts));
+      await saveCloudSetting('paymentAccounts', paymentAccounts);
+      renderUserPaymentAccounts();
+      await renderAdminData();
+    });
+  }
+
+  // Manual Balance & Status Refresh Button
+  async function manualRefreshBalance(btnEl) {
+    if (!currentUser) return openModal('loginModal');
+    const icon = btnEl ? btnEl.querySelector('i') : null;
+    if (icon) icon.classList.add('fa-spin-fast');
+    try {
+      await refreshCurrentUserFromSupabase();
+      if (document.getElementById('walletView').classList.contains('active')) {
+        await renderUserWalletHistory();
+      }
+      const totalBal = LelaWallet.getBalance();
+      showToast(`Balance updated: ETB ${totalBal.toFixed(2)}`, 'success');
+    } catch (e) {
+      showToast('Could not refresh balance right now.', 'error');
+    } finally {
+      if (icon) setTimeout(() => icon.classList.remove('fa-spin-fast'), 450);
+    }
+  }
+
+  function compressImageFile(file, maxWidth = 750, quality = 0.65) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(e.target.result);
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // Admin Protected Delete (Password: 46161962 - ONLY used inside Admin Panel)
+  function requestAdminProtectedDelete(label, callback) {
+    pendingAdminDeleteAction = callback;
+    document.getElementById('deleteTargetLabel').innerText = `Enter admin password (46161962) to delete "${label}"`;
+    document.getElementById('deletePassInput').value = '';
+    openModal('deleteConfirmModal');
+  }
+
+  async function executeAdminProtectedDelete() {
+    const pass = document.getElementById('deletePassInput').value.trim();
+    if (pass !== '46161962') {
+      return showToast('Incorrect password! Delete failed.', 'error');
+    }
+    closeModal('deleteConfirmModal');
+    if (typeof pendingAdminDeleteAction === 'function') {
+      const fn = pendingAdminDeleteAction;
+      pendingAdminDeleteAction = null;
+      await fn();
+      showToast('Successfully deleted!', 'success');
+    }
+  }
+
+  // =========================================================================
+  // SUPABASE CLOUD SYNC FUNCTIONS
   // =========================================================================
   async function loadCloudSharedContent() {
     try {
@@ -2303,6 +2713,9 @@
           } else if (row.key === 'banners' && Array.isArray(row.value) && row.value.length > 0) {
             banners = row.value;
             localStorage.setItem('lb_banners', JSON.stringify(banners));
+          } else if (row.key === 'paymentAccounts' && Array.isArray(row.value) && row.value.length > 0) {
+            paymentAccounts = row.value;
+            localStorage.setItem('lb_payment_accounts', JSON.stringify(paymentAccounts));
           } else if (row.key === 'notifications' && Array.isArray(row.value)) {
             notifications = row.value;
             localStorage.setItem('lb_notifs', JSON.stringify(notifications));
@@ -2312,14 +2725,15 @@
           }
         });
         renderBanners();
+        renderUserPaymentAccounts();
         renderHomeGames();
         renderFullGamesLobby();
         updateAuthUI();
         applySupportLinks();
       } else {
-        // Seed initial default games/banners into Supabase if empty
         await saveCloudSetting('games', games);
         await saveCloudSetting('banners', banners);
+        await saveCloudSetting('paymentAccounts', paymentAccounts);
       }
     } catch (e) {}
   }
@@ -2337,11 +2751,17 @@
   async function refreshCurrentUserFromSupabase() {
     if (!currentUser || !currentUser.phone) return;
     try {
-      const { data } = await sb.from('profiles').select('*').eq('phone', currentUser.phone).maybeSingle();
+      const variants = getPhoneVariants(currentUser.phone);
+      let { data } = await sb.from('profiles').select('*').in('phone', variants).limit(1).maybeSingle();
+      if (!data && currentUser.id) {
+        const res = await sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle();
+        data = res.data;
+      }
       if (data) {
         currentUser.id = data.id;
+        currentUser.phone = String(data.phone).trim();
         currentUser.balance = parseFloat(data.balance) || 0;
-        currentUser.bonus = parseFloat(data.bonus) || 0;
+        currentUser.bonus = data.bonus !== null && data.bonus !== undefined ? parseFloat(data.bonus) : 0;
         localStorage.setItem('lb_current_user', JSON.stringify(currentUser));
         updateAuthUI();
       }
@@ -2356,7 +2776,8 @@
           .filter(row => row.type === 'Deposit' || (row.Deposit !== null && row.Deposit !== undefined))
           .map(row => ({
             id: row.id,
-            phone: row.phone || 'Unknown',
+            user_id: row.user_id || null,
+            phone: String(row.phone || '').trim(),
             amount: parseFloat(row.Deposit) || 0,
             txId: row.tx_id || 'Screenshot Attached',
             screenshot: row.Screenshot || '',
@@ -2368,7 +2789,8 @@
           .filter(row => row.type === 'Withdraw' || (row.Withdraw !== null && row.Withdraw !== undefined))
           .map(row => ({
             id: row.id,
-            userPhone: row.phone || 'Unknown',
+            user_id: row.user_id || null,
+            userPhone: String(row.phone || '').trim(),
             telebirrName: row.full_name || 'User',
             telebirrPhone: row.tx_id || row.phone || '',
             amount: parseFloat(row.Withdraw) || 0,
@@ -2430,7 +2852,7 @@
     startDepositCountdown();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(num).then(() => {
-        showToast(`${label} number (${num}) copied! Complete payment within 15 minutes.`, 'success');
+        showToast(`${label} (${num}) copied! Complete payment within 15 minutes.`, 'success');
       }).catch(() => fallbackCopy(num, label));
     } else {
       fallbackCopy(num, label);
@@ -2444,7 +2866,7 @@
     temp.select();
     document.execCommand('copy');
     document.body.removeChild(temp);
-    showToast(`${label} number (${num}) copied! Complete payment within 15 minutes.`, 'success');
+    showToast(`${label} (${num}) copied! Complete payment within 15 minutes.`, 'success');
   }
 
   async function switchView(viewId, subTab) {
@@ -2462,6 +2884,7 @@
         switchView('homeView');
         return openModal('loginModal');
       }
+      renderUserPaymentAccounts();
       toggleDWTab(subTab || 'deposit');
       await refreshCurrentUserFromSupabase();
       await renderUserWalletHistory();
@@ -2483,6 +2906,34 @@
     }
   }
 
+  // =========================================================================
+  // BANNER RENDERING & CLICK POPUP (LELA BET RACE PRIZE TABLE)
+  // =========================================================================
+  function openBannerDetail(index) {
+    const b = banners[index];
+    if (!b) return;
+    const titleEl = document.getElementById('bannerDetailTitle');
+    const imgEl = document.getElementById('bannerDetailImg');
+    const bodyEl = document.getElementById('bannerDetailBody');
+
+    titleEl.innerText = b.title || 'LELA BET RACE';
+    if (b.img) {
+      imgEl.src = b.img;
+      imgEl.style.display = 'block';
+    } else {
+      imgEl.style.display = 'none';
+    }
+
+    const detailContent = (b.details && b.details.trim())
+      ? b.details
+      : (b.title && b.title.toUpperCase().includes('RACE'))
+        ? LELA_RACE_PRIZE_TEXT
+        : `${b.title || ''}\n\n${b.sub || 'Join LELA bet promotions and win big prizes!'}`;
+
+    bodyEl.textContent = detailContent;
+    openModal('bannerDetailModal');
+  }
+
   function renderBanners() {
     const slider = document.getElementById('bannerSlider');
     const dots = document.getElementById('bannerDots');
@@ -2494,19 +2945,20 @@
       const slide = document.createElement('div');
       slide.className = 'banner-slide' + (i === activeBannerIdx ? ' active' : '');
       if (b.img) slide.style.backgroundImage = `url('${b.img}')`;
+      slide.onclick = () => openBannerDetail(i);
       const hasText = b.title || b.sub;
       slide.innerHTML = `
         ${hasText ? '<div class="banner-overlay"></div>' : ''}
         <div class="banner-content">
           ${b.title ? `<h3>${b.title}</h3>` : ''}
           ${b.sub ? `<p>${b.sub}</p>` : ''}
-          ${!b.img ? `<div class="banner-tags"><span class="b-tag">Fast Cash In!</span><span class="b-tag" style="background:var(--gold);">Fast Cash Out!</span></div>` : ''}
+          ${!b.img ? `<div class="banner-tags"><span class="b-tag">View Prize Table 🏆</span><span class="b-tag" style="background:var(--gold);">Tap Here</span></div>` : ''}
         </div>
       `;
       slider.appendChild(slide);
       const dot = document.createElement('div');
       dot.className = 'b-dot' + (i === activeBannerIdx ? ' active' : '');
-      dot.onclick = () => { activeBannerIdx = i; renderBanners(); };
+      dot.onclick = (e) => { e.stopPropagation(); activeBannerIdx = i; renderBanners(); };
       dots.appendChild(dot);
     });
   }
@@ -2590,6 +3042,8 @@
     switchView('gamesView');
   }
 
+  let iframeSyncTimer = null;
+
   function openGameInIframe(title, url) {
     let finalUrl = url;
     if (!/^https?:\/\//i.test(finalUrl)) finalUrl = 'https://' + finalUrl;
@@ -2600,29 +3054,44 @@
       const urlObj = new URL(finalUrl);
       urlObj.searchParams.set('balance', bal.toFixed(2));
       urlObj.searchParams.set('user', username);
+      urlObj.searchParams.set('showHistory', '1');
       finalUrl = urlObj.toString();
     } catch (e) {
       const sep = finalUrl.includes('?') ? '&' : '?';
-      finalUrl += `${sep}balance=${bal.toFixed(2)}&user=${encodeURIComponent(username)}`;
+      finalUrl += `${sep}balance=${bal.toFixed(2)}&user=${encodeURIComponent(username)}&showHistory=1`;
     }
 
     document.getElementById('iframeGameTitle').innerText = title;
     document.getElementById('iframeGameBal').innerText = 'ETB ' + bal.toFixed(2);
     const iframe = document.getElementById('gameIframeEl');
 
-    iframe.onload = () => {
+    const pushBalanceToGame = () => {
       const latestBal = LelaWallet.getBalance();
-      if (iframe.contentWindow) {
-        iframe.contentWindow.postMessage({ type: 'SYNC_BALANCE', balance: latestBal, user: username }, '*');
-        iframe.contentWindow.postMessage({ type: 'SET_BALANCE', balance: latestBal, user: username }, '*');
+      document.getElementById('iframeGameBal').innerText = 'ETB ' + latestBal.toFixed(2);
+      if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage({ type: 'SYNC_BALANCE', balance: latestBal, user: username, showHistory: true }, '*');
+        iframe.contentWindow.postMessage({ type: 'SET_BALANCE', balance: latestBal, user: username, showHistory: true }, '*');
       }
     };
+
+    iframe.onload = () => {
+      pushBalanceToGame();
+      setTimeout(pushBalanceToGame, 400);
+      setTimeout(pushBalanceToGame, 1200);
+    };
+
+    if (iframeSyncTimer) clearInterval(iframeSyncTimer);
+    iframeSyncTimer = setInterval(pushBalanceToGame, 1500);
 
     iframe.src = finalUrl;
     document.getElementById('iframeGameModal').classList.add('open');
   }
 
   function closeIframeGame() {
+    if (iframeSyncTimer) {
+      clearInterval(iframeSyncTimer);
+      iframeSyncTimer = null;
+    }
     const iframe = document.getElementById('gameIframeEl');
     iframe.src = 'about:blank';
     document.getElementById('iframeGameModal').classList.remove('open');
@@ -2761,7 +3230,8 @@
     btn.innerText = 'Creating Account...';
 
     try {
-      const { data: existing } = await sb.from('profiles').select('id').eq('phone', phone).maybeSingle();
+      const variants = getPhoneVariants(phone);
+      const { data: existing } = await sb.from('profiles').select('id').in('phone', variants).limit(1).maybeSingle();
       if (existing) {
         btn.disabled = false;
         btn.innerText = 'Create Account';
@@ -2776,16 +3246,16 @@
 
       currentUser = {
         id: inserted.id,
-        phone: inserted.phone,
+        phone: String(inserted.phone).trim(),
         pass: inserted.password,
         balance: parseFloat(inserted.balance) || 0,
-        bonus: parseFloat(inserted.bonus) || 20
+        bonus: inserted.bonus !== null && inserted.bonus !== undefined ? parseFloat(inserted.bonus) : 20
       };
       localStorage.setItem('lb_current_user', JSON.stringify(currentUser));
-      LelaWallet.saveBalance(currentUser.balance);
+      LelaWallet.saveBalance(currentUser.balance + currentUser.bonus);
       closeModal('registerModal');
       updateAuthUI();
-      showToast('Registration successful! You received 20 ETB bonus', 'success');
+      showToast('Registration successful! 20 ETB bonus is ready for ALL games!', 'success');
     } catch (err) {
       showToast('Registration failed. Check internet connection.', 'error');
     } finally {
@@ -2804,11 +3274,13 @@
     btn.innerText = 'Signing In...';
 
     try {
+      const variants = getPhoneVariants(phone);
       const { data: user, error } = await sb
         .from('profiles')
         .select('*')
-        .eq('phone', phone)
+        .in('phone', variants)
         .eq('password', pass)
+        .limit(1)
         .maybeSingle();
 
       if (error || !user) {
@@ -2819,13 +3291,13 @@
 
       currentUser = {
         id: user.id,
-        phone: user.phone,
+        phone: String(user.phone).trim(),
         pass: user.password,
         balance: parseFloat(user.balance) || 0,
-        bonus: parseFloat(user.bonus) || 0
+        bonus: user.bonus !== null && user.bonus !== undefined ? parseFloat(user.bonus) : 0
       };
       localStorage.setItem('lb_current_user', JSON.stringify(currentUser));
-      LelaWallet.saveBalance(currentUser.balance);
+      LelaWallet.saveBalance(currentUser.balance + currentUser.bonus);
       closeModal('loginModal');
       updateAuthUI();
       showToast('Welcome back!', 'success');
@@ -2848,7 +3320,8 @@
     if (newP !== confP) return showToast('New passwords do not match', 'error');
 
     try {
-      await sb.from('profiles').update({ password: newP }).eq('phone', currentUser.phone);
+      const variants = getPhoneVariants(currentUser.phone);
+      await sb.from('profiles').update({ password: newP }).in('phone', variants);
       currentUser.pass = newP;
       localStorage.setItem('lb_current_user', JSON.stringify(currentUser));
       document.getElementById('cpOldPass').value = '';
@@ -2874,23 +3347,29 @@
     const guest = document.getElementById('guestHeader');
     const userH = document.getElementById('userHeader');
     if (currentUser) {
-      const latestBal = LelaWallet.getBalance();
-      currentUser.balance = latestBal;
+      const totalPlayable = LelaWallet.getBalance();
+      const mainOnly = Math.max(0, parseFloat(currentUser.balance) || 0);
+      const bonusOnly = Math.max(0, parseFloat(currentUser.bonus) || 0);
+
       guest.style.display = 'none';
       userH.style.display = 'flex';
-      const balStr = 'ETB ' + latestBal.toFixed(2);
-      const bonStr = 'ETB ' + (currentUser.bonus || 0).toFixed(2);
-      document.getElementById('headerBalance').innerText = balStr;
-      document.getElementById('headerBonus').innerText = bonStr;
+
+      const totalStr = 'ETB ' + totalPlayable.toFixed(2);
+      const mainStr = 'ETB ' + mainOnly.toFixed(2);
+      const bonStr = 'ETB ' + bonusOnly.toFixed(2);
+
+      document.getElementById('headerBalance').innerText = totalStr;
+      document.getElementById('headerBonus').innerText = 'Bonus: ' + bonStr;
       document.getElementById('profPhoneDisplay').innerHTML = `<i class="fa-solid fa-phone"></i> ${currentUser.phone}`;
-      document.getElementById('profPlayBal').innerText = balStr;
-      document.getElementById('profPayBal').innerText = balStr;
+      document.getElementById('profPlayBal').innerText = totalStr;
+      document.getElementById('profPayBal').innerText = mainStr;
       document.getElementById('profBonBal').innerText = bonStr;
-      document.getElementById('wdAvailBal').innerText = balStr;
+      document.getElementById('wdAvailBal').innerText = mainStr;
+
       const iframeBalEl = document.getElementById('iframeGameBal');
-      if (iframeBalEl) iframeBalEl.innerText = balStr;
+      if (iframeBalEl) iframeBalEl.innerText = totalStr;
       const avBalEl = document.getElementById('avBalanceDisplay');
-      if (avBalEl) avBalEl.innerText = latestBal.toFixed(2) + ' ETB';
+      if (avBalEl) avBalEl.innerText = totalPlayable.toFixed(2) + ' ETB';
       if (notifications.length) document.getElementById('notifDot').style.display = 'block';
     } else {
       guest.style.display = 'flex';
@@ -2910,18 +3389,14 @@
     startDepositCountdown();
   }
 
-  function previewScreenshot(input) {
+  async function previewScreenshot(input) {
     const file = input.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      currentScreenshotBase64 = e.target.result;
-      const img = document.getElementById('depScreenshotPreview');
-      img.src = currentScreenshotBase64;
-      img.style.display = 'block';
-      showToast('Receipt screenshot selected!', 'success');
-    };
-    reader.readAsDataURL(file);
+    currentScreenshotBase64 = await compressImageFile(file, 750, 0.65);
+    const img = document.getElementById('depScreenshotPreview');
+    img.src = currentScreenshotBase64;
+    img.style.display = 'block';
+    showToast('Receipt screenshot ready!', 'success');
   }
 
   async function forwardReceiptToTelegram(depObj) {
@@ -2952,34 +3427,36 @@
     if (!currentUser) return openModal('loginModal');
     const amount = parseFloat(document.getElementById('depAmountInput').value);
     const txId = document.getElementById('depTxIdInput').value.trim();
-    if (!amount || amount < 50) return showToast('Minimum deposit is 50 ETB', 'warning');
+    if (!amount || amount < 100) return showToast('Minimum deposit is 100 ETB', 'warning');
     if (!txId && !currentScreenshotBase64) return showToast('Please enter Transaction ID or upload receipt screenshot', 'warning');
 
     isSubmittingDeposit = true;
     const btn = document.getElementById('submitDepositBtn');
     btn.disabled = true;
-    btn.innerText = 'Submitting...';
+    btn.innerText = 'Sending...';
+
+    const savedScreenshot = currentScreenshotBase64;
+    const cleanPhone = String(currentUser.phone).trim();
 
     try {
       const payload = {
         user_id: currentUser.id || null,
-        phone: currentUser.phone,
+        phone: cleanPhone,
         Deposit: amount,
         tx_id: txId || 'Screenshot Attached',
-        Screenshot: currentScreenshotBase64 || null,
+        Screenshot: savedScreenshot || null,
         type: 'Deposit',
         status: 'Pending'
       };
 
-      const { error } = await sb.from('Wallet').insert([payload]);
+      const { data: insertedRow, error } = await sb.from('Wallet').insert([payload]).select().single();
       if (error) throw error;
 
-      // Forward automatically to Telegram Bot (@MicroEarnBott) if token configured
       forwardReceiptToTelegram({
-        phone: currentUser.phone,
+        phone: cleanPhone,
         amount: amount,
         txId: txId || 'Screenshot Attached',
-        screenshot: currentScreenshotBase64
+        screenshot: savedScreenshot
       });
 
       document.getElementById('depAmountInput').value = '';
@@ -2993,7 +3470,21 @@
       greenAlert.className = 'status-banner-box warning';
       greenAlert.innerHTML = `<i class="fa-solid fa-hourglass-half" style="font-size:18px;"></i><br>Submitted! Please wait a moment while the admin verifies your deposit (Pending)`;
       greenAlert.style.display = 'block';
-      await renderUserWalletHistory();
+
+      if (insertedRow) {
+        deposits.unshift({
+          id: insertedRow.id,
+          user_id: currentUser.id || null,
+          phone: cleanPhone,
+          amount: amount,
+          txId: txId || 'Screenshot Attached',
+          screenshot: savedScreenshot || '',
+          status: 'Pending',
+          created_at: insertedRow.created_at
+        });
+        renderDepositHistoryDOM();
+      }
+
       showToast('Submitted! Please wait while admin verifies your deposit (Pending)', 'warning');
     } catch (err) {
       showToast('Failed to submit deposit. Please check connection.', 'error');
@@ -3011,10 +3502,19 @@
     const phone = document.getElementById('wdPhoneInput').value.trim();
 
     if (!amount || amount < 50) return showToast('Minimum withdrawal is 50 ETB', 'warning');
-    if (!fullName || !phone) return showToast('Please enter full name and phone number', 'warning');
+    if (!fullName || !phone) return showToast('Please enter full name and account/phone number', 'warning');
 
-    const res = LelaWallet.deductBet(amount);
-    if (!res.success) return showToast(res.message, 'error');
+    const mainBal = Math.max(0, parseFloat(currentUser.balance) || 0);
+    if (mainBal < amount) {
+      return showToast('Insufficient withdrawable balance! Bonus funds are for playing games.', 'error');
+    }
+
+    const newMain = parseFloat((mainBal - amount).toFixed(2));
+    currentUser.balance = newMain;
+    localStorage.setItem('lb_current_user', JSON.stringify(currentUser));
+    const variants = getPhoneVariants(currentUser.phone);
+    await sb.from('profiles').update({ balance: newMain }).in('phone', variants);
+    updateAuthUI();
 
     const btn = document.getElementById('submitWithdrawBtn');
     btn.disabled = true;
@@ -3023,7 +3523,7 @@
     try {
       const { error } = await sb.from('Wallet').insert([{
         user_id: currentUser.id || null,
-        phone: currentUser.phone,
+        phone: String(currentUser.phone).trim(),
         Withdraw: amount,
         full_name: fullName,
         tx_id: phone,
@@ -3044,11 +3544,10 @@
     }
   }
 
-  async function renderUserWalletHistory() {
+  function renderDepositHistoryDOM() {
     if (!currentUser) return;
-    await fetchWalletTransactionsFromSupabase();
-
-    const myDeps = deposits.filter(d => d.phone === currentUser.phone);
+    const myVariants = getPhoneVariants(currentUser.phone);
+    const myDeps = deposits.filter(d => myVariants.includes(d.phone));
     const statusBox = document.getElementById('depositGreenAlert');
     if (myDeps.length > 0 && statusBox) {
       const latest = myDeps[0];
@@ -3084,13 +3583,22 @@
                   ${statusLabel}
                 </span>
               </div>
-              <button class="btn-del" onclick="deleteDepositById(${d.id})"><i class="fa-solid fa-trash"></i> Delete</button>
+              <button class="btn-del" onclick="userDeleteDepositById(${d.id})"><i class="fa-solid fa-trash"></i> Delete</button>
             </div>
           `;
         }).join('')
       : 'No deposits yet';
+  }
 
-    const myWds = withdrawals.filter(w => w.userPhone === currentUser.phone);
+  async function renderUserWalletHistory() {
+    if (!currentUser) return;
+    await fetchWalletTransactionsFromSupabase();
+    renderDepositHistoryDOM();
+
+    const myVariants = getPhoneVariants(currentUser.phone);
+    const myDeps = deposits.filter(d => myVariants.includes(d.phone));
+    const myWds = withdrawals.filter(w => myVariants.includes(w.userPhone));
+
     document.getElementById('userWithdrawHistoryList').innerHTML = myWds.length
       ? myWds.map(w => {
           let statusLabel = '⏳ Pending (Waiting for admin verification)';
@@ -3110,7 +3618,7 @@
                   ${statusLabel}
                 </span>
               </div>
-              <button class="btn-del" onclick="deleteWithdrawById(${w.id})"><i class="fa-solid fa-trash"></i> Delete</button>
+              <button class="btn-del" onclick="userDeleteWithdrawById(${w.id})"><i class="fa-solid fa-trash"></i> Delete</button>
             </div>
           `;
         }).join('')
@@ -3125,27 +3633,41 @@
       : 'No transactions yet';
   }
 
-  // Delete directly without password prompt
-  async function deleteDepositById(id) {
+  async function userDeleteDepositById(id) {
     try {
       await sb.from('Wallet').delete().eq('id', id);
-      await renderUserWalletHistory();
-      await renderAdminData();
+      deposits = deposits.filter(d => d.id !== id);
+      renderDepositHistoryDOM();
       showToast('Deposit record deleted!', 'success');
     } catch (e) {
       showToast('Failed to delete record', 'error');
     }
   }
 
-  async function deleteWithdrawById(id) {
+  async function userDeleteWithdrawById(id) {
     try {
       await sb.from('Wallet').delete().eq('id', id);
       await renderUserWalletHistory();
-      await renderAdminData();
       showToast('Withdrawal record deleted!', 'success');
     } catch (e) {
       showToast('Failed to delete record', 'error');
     }
+  }
+
+  function adminDeleteDepositById(id) {
+    requestAdminProtectedDelete('Deposit Request', async () => {
+      await sb.from('Wallet').delete().eq('id', id);
+      await renderAdminData();
+      await renderUserWalletHistory();
+    });
+  }
+
+  function adminDeleteWithdrawById(id) {
+    requestAdminProtectedDelete('Withdrawal Request', async () => {
+      await sb.from('Wallet').delete().eq('id', id);
+      await renderAdminData();
+      await renderUserWalletHistory();
+    });
   }
 
   function renderMyBetsModal() {
@@ -3216,32 +3738,39 @@
     });
   }
 
-  function handleAdminFileSelect(input, type) {
+  async function handleAdminFileSelect(input, type) {
     const file = input.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      adminSelectedImages[type] = e.target.result;
-      if (type === 'game') {
-        const p = document.getElementById('admGamePreview');
-        p.src = e.target.result;
-        p.style.display = 'block';
-      } else if (type === 'banner') {
-        const p = document.getElementById('admBanPreview');
-        p.src = e.target.result;
-        p.style.display = 'block';
-      } else if (type === 'notif') {
-        const p = document.getElementById('admNotifPreview');
-        p.src = e.target.result;
-        p.style.display = 'block';
-      }
-      showToast('Photo selected successfully!', 'success');
-    };
-    reader.readAsDataURL(file);
+    const compressed = await compressImageFile(file, 750, 0.7);
+    adminSelectedImages[type] = compressed;
+    if (type === 'game') {
+      const p = document.getElementById('admGamePreview');
+      p.src = compressed;
+      p.style.display = 'block';
+    } else if (type === 'banner') {
+      const p = document.getElementById('admBanPreview');
+      p.src = compressed;
+      p.style.display = 'block';
+    } else if (type === 'notif') {
+      const p = document.getElementById('admNotifPreview');
+      p.src = compressed;
+      p.style.display = 'block';
+    }
+    showToast('Photo selected successfully!', 'success');
   }
 
   async function renderAdminData() {
     await fetchWalletTransactionsFromSupabase();
+
+    document.getElementById('admPaymentAccountsList').innerHTML = paymentAccounts.length ? paymentAccounts.map((acc, idx) => `
+      <div class="admin-list-item">
+        <div>
+          <strong>${acc.bank}</strong>: <span style="color:var(--gold); font-weight:800;">${acc.accountNumber}</span>
+          ${acc.ownerName ? `<br><span style="font-size:11px; color:var(--text-muted);">${acc.ownerName}</span>` : ''}
+        </div>
+        <button class="btn-del" onclick="adminDeletePaymentAccount(${idx})"><i class="fa-solid fa-trash"></i> Delete</button>
+      </div>
+    `).join('') : 'No bank accounts added yet';
 
     document.getElementById('admDepositsList').innerHTML = deposits.length ? deposits.map(d => `
       <div class="admin-list-item" style="flex-direction:column; align-items:flex-start;">
@@ -3257,7 +3786,7 @@
         <div style="display:flex; gap:6px; width:100%; margin-top:4px;">
           ${d.status === 'Pending' ? `<button class="btn-approve" style="flex:1;" onclick="adminHandleDeposit(${d.id}, 'Accepted')">Accept</button>` : ''}
           ${d.status === 'Pending' ? `<button class="btn-del" style="flex:1; background:var(--gold); color:#08120e;" onclick="adminHandleDeposit(${d.id}, 'Rejected')">Reject</button>` : ''}
-          <button class="btn-del" style="flex:1;" onclick="deleteDepositById(${d.id})"><i class="fa-solid fa-trash"></i> Delete</button>
+          <button class="btn-del" style="flex:1;" onclick="adminDeleteDepositById(${d.id})"><i class="fa-solid fa-trash"></i> Delete</button>
         </div>
       </div>
     `).join('') : 'No deposit requests';
@@ -3272,7 +3801,7 @@
         <div style="display:flex; gap:6px; width:100%; margin-top:6px;">
           ${w.status === 'Pending' ? `<button class="btn-approve" style="flex:1;" onclick="adminHandleWithdraw(${w.id}, 'Accepted')">Accept</button>` : ''}
           ${w.status === 'Pending' ? `<button class="btn-del" style="flex:1; background:var(--gold); color:#08120e;" onclick="adminHandleWithdraw(${w.id}, 'Rejected')">Reject</button>` : ''}
-          <button class="btn-del" style="flex:1;" onclick="deleteWithdrawById(${w.id})"><i class="fa-solid fa-trash"></i> Delete</button>
+          <button class="btn-del" style="flex:1;" onclick="adminDeleteWithdrawById(${w.id})"><i class="fa-solid fa-trash"></i> Delete</button>
         </div>
       </div>
     `).join('') : 'No withdrawal requests';
@@ -3318,18 +3847,14 @@
     openModal('editGameModal');
   }
 
-  function handleEditGamePhotoSelect(input) {
+  async function handleEditGamePhotoSelect(input) {
     const file = input.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      editingGamePhotoBase64 = e.target.result;
-      const preview = document.getElementById('editGamePhotoPreview');
-      preview.src = editingGamePhotoBase64;
-      preview.style.display = 'block';
-      showToast('New game photo selected!', 'success');
-    };
-    reader.readAsDataURL(file);
+    editingGamePhotoBase64 = await compressImageFile(file, 750, 0.7);
+    const preview = document.getElementById('editGamePhotoPreview');
+    preview.src = editingGamePhotoBase64;
+    preview.style.display = 'block';
+    showToast('New game photo selected!', 'success');
   }
 
   async function saveEditedGame() {
@@ -3360,45 +3885,118 @@
     showToast(`"${newName}" updated for all users!`, 'success');
   }
 
-  async function deleteEditedGame() {
+  function deleteEditedGame() {
     if (editingGameIndex < 0 || !games[editingGameIndex]) return;
     const idx = editingGameIndex;
-    games.splice(idx, 1);
-    localStorage.setItem('lb_games', JSON.stringify(games));
-    await saveCloudSetting('games', games);
-    renderHomeGames();
-    renderFullGamesLobby();
-    await renderAdminData();
+    const g = games[idx];
     closeModal('editGameModal');
-    showToast('Game deleted!', 'success');
+    requestAdminProtectedDelete(`Game: ${g.name}`, async () => {
+      games.splice(idx, 1);
+      localStorage.setItem('lb_games', JSON.stringify(games));
+      await saveCloudSetting('games', games);
+      renderHomeGames();
+      renderFullGamesLobby();
+      await renderAdminData();
+    });
   }
 
-  async function adminDeleteBanner(index) {
-    banners.splice(index, 1);
-    localStorage.setItem('lb_banners', JSON.stringify(banners));
-    await saveCloudSetting('banners', banners);
-    renderBanners();
-    await renderAdminData();
-    showToast('Banner deleted!', 'success');
+  function adminDeleteBanner(index) {
+    const b = banners[index];
+    if (!b) return;
+    requestAdminProtectedDelete(`Banner: ${b.title || 'Banner #' + (index + 1)}`, async () => {
+      banners.splice(index, 1);
+      localStorage.setItem('lb_banners', JSON.stringify(banners));
+      await saveCloudSetting('banners', banners);
+      renderBanners();
+      await renderAdminData();
+    });
   }
 
   async function adminHandleDeposit(id, action) {
     const dep = deposits.find(d => d.id === id);
     if (!dep) return;
 
-    await sb.from('Wallet').update({ status: action }).eq('id', id);
+    if (dep.status === 'Accepted') {
+      return showToast('This deposit was already approved!', 'warning');
+    }
 
     if (action === 'Accepted') {
-      const { data: userProfile } = await sb.from('profiles').select('*').eq('phone', dep.phone).maybeSingle();
-      if (userProfile) {
-        const newBal = (parseFloat(userProfile.balance) || 0) + dep.amount;
-        await sb.from('profiles').update({ balance: newBal }).eq('phone', dep.phone);
-        if (currentUser && currentUser.phone === dep.phone) {
-          LelaWallet.saveBalance(newBal);
-        }
+      const targetPhone = String(dep.phone || '').trim();
+      const variants = getPhoneVariants(targetPhone);
+      const addAmount = parseFloat(dep.amount) || 0;
+
+      let { data: userProfile } = await sb
+        .from('profiles')
+        .select('*')
+        .in('phone', variants)
+        .limit(1)
+        .maybeSingle();
+
+      if (!userProfile && dep.user_id) {
+        const resById = await sb.from('profiles').select('*').eq('id', dep.user_id).maybeSingle();
+        userProfile = resById.data;
       }
-      showToast('Deposit approved and added to user balance!', 'success');
+
+      let updatedProf = null;
+
+      if (userProfile) {
+        const currentMainBal = parseFloat(userProfile.balance) || 0;
+        const newMainBal = parseFloat((currentMainBal + addAmount).toFixed(2));
+
+        const { data, error: balUpdateErr } = await sb
+          .from('profiles')
+          .update({ balance: newMainBal })
+          .eq('id', userProfile.id)
+          .select()
+          .single();
+
+        if (balUpdateErr || !data) {
+          return showToast('Database error updating balance!', 'error');
+        }
+        updatedProf = data;
+      } else {
+        const fallbackPass = (currentUser && getPhoneVariants(currentUser.phone).includes(targetPhone) && currentUser.pass)
+          ? currentUser.pass
+          : '123456';
+        const fallbackBonus = (currentUser && getPhoneVariants(currentUser.phone).includes(targetPhone))
+          ? (parseFloat(currentUser.bonus) || 20)
+          : 20;
+
+        const { data: createdProf, error: createErr } = await sb
+          .from('profiles')
+          .insert([{
+            phone: targetPhone,
+            password: fallbackPass,
+            balance: addAmount,
+            bonus: fallbackBonus
+          }])
+          .select()
+          .single();
+
+        if (createErr || !createdProf) {
+          return showToast('Database error creating user profile!', 'error');
+        }
+        updatedProf = createdProf;
+      }
+
+      await sb.from('Wallet').update({
+        status: 'Accepted',
+        user_id: updatedProf.id
+      }).eq('id', id);
+      dep.status = 'Accepted';
+
+      if (currentUser && getPhoneVariants(currentUser.phone).some(v => variants.includes(v))) {
+        currentUser.id = updatedProf.id;
+        currentUser.balance = parseFloat(updatedProf.balance) || 0;
+        currentUser.bonus = updatedProf.bonus !== null && updatedProf.bonus !== undefined ? parseFloat(updatedProf.bonus) : 20;
+        localStorage.setItem('lb_current_user', JSON.stringify(currentUser));
+        LelaWallet.saveBalance(currentUser.balance + currentUser.bonus);
+      }
+
+      showToast(`Approved! ETB ${addAmount.toFixed(2)} added to ${targetPhone}`, 'success');
     } else {
+      await sb.from('Wallet').update({ status: 'Rejected' }).eq('id', id);
+      dep.status = 'Rejected';
       showToast('Deposit rejected! User notified to resubmit valid screenshot.', 'error');
     }
 
@@ -3414,12 +4012,15 @@
     await sb.from('Wallet').update({ status: action }).eq('id', id);
 
     if (action === 'Rejected') {
-      const { data: userProfile } = await sb.from('profiles').select('*').eq('phone', wd.userPhone).maybeSingle();
+      const variants = getPhoneVariants(wd.userPhone);
+      const { data: userProfile } = await sb.from('profiles').select('*').in('phone', variants).limit(1).maybeSingle();
       if (userProfile) {
-        const refundedBal = (parseFloat(userProfile.balance) || 0) + wd.amount;
-        await sb.from('profiles').update({ balance: refundedBal }).eq('phone', wd.userPhone);
-        if (currentUser && currentUser.phone === wd.userPhone) {
-          LelaWallet.saveBalance(refundedBal);
+        const refundedBal = (parseFloat(userProfile.balance) || 0) + (parseFloat(wd.amount) || 0);
+        await sb.from('profiles').update({ balance: refundedBal }).eq('id', userProfile.id);
+        if (currentUser && getPhoneVariants(currentUser.phone).some(v => variants.includes(v))) {
+          currentUser.balance = refundedBal;
+          localStorage.setItem('lb_current_user', JSON.stringify(currentUser));
+          updateAuthUI();
         }
       }
       showToast('Withdrawal rejected and refunded to balance', 'warning');
@@ -3479,12 +4080,14 @@
   async function adminAddBanner() {
     const title = document.getElementById('admBanTitle').value.trim();
     const sub = document.getElementById('admBanSub').value.trim();
-    if (!title && !adminSelectedImages.banner) return showToast('Please enter title or select photo', 'warning');
+    const details = document.getElementById('admBanDetails').value.trim();
+    if (!title && !details && !adminSelectedImages.banner) return showToast('Please enter title, text or select photo', 'warning');
 
     banners.unshift({
       id: Date.now(),
-      title,
+      title: title || 'LELA bet Announcement',
       sub,
+      details,
       img: adminSelectedImages.banner
     });
     activeBannerIdx = 0;
@@ -3492,6 +4095,7 @@
     await saveCloudSetting('banners', banners);
     document.getElementById('admBanTitle').value = '';
     document.getElementById('admBanSub').value = '';
+    document.getElementById('admBanDetails').value = '';
     document.getElementById('admBanFile').value = '';
     adminSelectedImages.banner = '';
     document.getElementById('admBanPreview').style.display = 'none';
@@ -3535,7 +4139,7 @@
   }
 
   // =========================================================================
-  // 2. INTEGRATED AVIATOR ENGINE (Directly Connected to LelaWallet)
+  // 2. INTEGRATED AVIATOR ENGINE (With Working Auto Bet & Auto Cashout)
   // =========================================================================
   let avInitialized = false;
   let avModalOpen = false;
@@ -3977,9 +4581,77 @@
   const AV_WAITING_DURATION = 4200;
 
   const avBets = {
-    1: { amount: 4.00, status: 'IDLE', boardId: null },
-    2: { amount: 4.00, status: 'IDLE', boardId: null }
+    1: { amount: 4.00, status: 'IDLE', boardId: null, autoBet: false, autoCash: false, autoCashTarget: 2.00 },
+    2: { amount: 4.00, status: 'IDLE', boardId: null, autoBet: false, autoCash: false, autoCashTarget: 2.00 }
   };
+
+  function avSetPanelMode(slot, mode) {
+    avUnlockAndStartMusic();
+    document.getElementById(`avModeTabBet${slot}`).classList.toggle('active', mode === 'BET');
+    document.getElementById(`avModeTabAuto${slot}`).classList.toggle('active', mode === 'AUTO');
+    document.getElementById(`avAutoBar${slot}`).classList.toggle('open', mode === 'AUTO');
+  }
+
+  function avToggleAutoBet(slot) {
+    avUnlockAndStartMusic();
+    avBets[slot].autoBet = !avBets[slot].autoBet;
+    document.getElementById(`avAutoBetSwitch${slot}`).classList.toggle('on', avBets[slot].autoBet);
+    if (avBets[slot].autoBet && avGameState === 'WAITING' && avBets[slot].status === 'IDLE') {
+      avPlaceSlotBet(slot, true);
+    }
+  }
+
+  function avToggleAutoCash(slot) {
+    avUnlockAndStartMusic();
+    avBets[slot].autoCash = !avBets[slot].autoCash;
+    document.getElementById(`avAutoCashSwitch${slot}`).classList.toggle('on', avBets[slot].autoCash);
+    avUpdateAutoCashVal(slot);
+  }
+
+  function avUpdateAutoCashVal(slot) {
+    let val = parseFloat(document.getElementById(`avAutoCashVal${slot}`).value);
+    if (isNaN(val) || val < 1.05) val = 1.05;
+    document.getElementById(`avAutoCashVal${slot}`).value = val.toFixed(2);
+    avBets[slot].autoCashTarget = val;
+  }
+
+  function avPlaceSlotBet(slot, isAutoTriggered = false) {
+    const bet = avBets[slot];
+    bet.amount = parseFloat(document.getElementById(`avBetInput${slot}`).value);
+    if (!currentUser) {
+      if (isAutoTriggered) {
+        bet.autoBet = false;
+        document.getElementById(`avAutoBetSwitch${slot}`).classList.remove('on');
+      }
+      return showToast('Please log in to your account first!', 'warning');
+    }
+    const res = LelaWallet.deductBet(bet.amount);
+    if (!res.success) {
+      if (isAutoTriggered) {
+        bet.autoBet = false;
+        document.getElementById(`avAutoBetSwitch${slot}`).classList.remove('on');
+      }
+      return showToast(res.message, 'error');
+    }
+    avUpdateBalanceUI();
+    bet.status = 'QUEUED';
+    bet.boardId = avAddMyBetToBoard(slot, bet.amount);
+    avUpdateButtonUI(slot);
+  }
+
+  function avExecuteCashout(slot, cashoutMultiplier) {
+    const bet = avBets[slot];
+    if (bet.status !== 'ACTIVE' || avGameState !== 'FLYING') return;
+    const winAmount = bet.amount * cashoutMultiplier;
+    LelaWallet.addWinnings(winAmount);
+    avUpdateBalanceUI();
+    avPlayCashoutChime();
+    if (bet.boardId) avMarkMyBetWon(bet.boardId, cashoutMultiplier);
+    bet.boardId = null;
+    bet.status = 'IDLE';
+    avUpdateButtonUI(slot);
+    showToast(`Cashed out @ ${cashoutMultiplier.toFixed(2)}x! +${winAmount.toFixed(2)} ETB`, 'success');
+  }
 
   function avResizeCanvas() {
     const canvas = document.getElementById('avGameCanvas');
@@ -4027,20 +4699,9 @@
   function avHandleBetClick(slot) {
     avUnlockAndStartMusic();
     const bet = avBets[slot];
-    bet.amount = parseFloat(document.getElementById(`avBetInput${slot}`).value);
 
     if (bet.status === 'IDLE') {
-      if (!currentUser) {
-        return showToast('Please log in to your account first!', 'warning');
-      }
-      const res = LelaWallet.deductBet(bet.amount);
-      if (!res.success) {
-        return showToast(res.message, 'error');
-      }
-      avUpdateBalanceUI();
-      bet.status = 'QUEUED';
-      bet.boardId = avAddMyBetToBoard(slot, bet.amount);
-      avUpdateButtonUI(slot);
+      avPlaceSlotBet(slot, false);
     } else if (bet.status === 'QUEUED') {
       LelaWallet.addWinnings(bet.amount);
       avUpdateBalanceUI();
@@ -4049,15 +4710,7 @@
       bet.status = 'IDLE';
       avUpdateButtonUI(slot);
     } else if (bet.status === 'ACTIVE' && avGameState === 'FLYING') {
-      const winAmount = bet.amount * avMultiplier;
-      LelaWallet.addWinnings(winAmount);
-      avUpdateBalanceUI();
-      avPlayCashoutChime();
-      if (bet.boardId) avMarkMyBetWon(bet.boardId, avMultiplier);
-      bet.boardId = null;
-      bet.status = 'IDLE';
-      avUpdateButtonUI(slot);
-      showToast(`Cashed out! +${winAmount.toFixed(2)} ETB`, 'success');
+      avExecuteCashout(slot, avMultiplier);
     }
   }
 
@@ -4164,6 +4817,12 @@
     document.getElementById('avStatusText').style.display = 'none';
 
     avGenerateRoundUsers();
+
+    [1, 2].forEach(slot => {
+      if (avBets[slot].autoBet && avBets[slot].status === 'IDLE') {
+        avPlaceSlotBet(slot, true);
+      }
+    });
   }
 
   function avEnterFlyingState(now) {
@@ -4251,7 +4910,14 @@
         avUpdateSimulatedUsersCashouts(avMultiplier);
 
         [1, 2].forEach(slot => {
-          if (avBets[slot].status === 'ACTIVE') avUpdateButtonUI(slot);
+          const bet = avBets[slot];
+          if (bet.status === 'ACTIVE') {
+            if (bet.autoCash && avMultiplier >= bet.autoCashTarget) {
+              avExecuteCashout(slot, bet.autoCashTarget);
+            } else {
+              avUpdateButtonUI(slot);
+            }
+          }
         });
       }
     } else if (avGameState === 'CRASHED') {
@@ -4299,9 +4965,10 @@
   }
 
   // =========================================================================
-  // 3. INITIALIZE MAIN WEBSITE & LOAD SUPABASE DATA
+  // 3. INITIALIZE MAIN WEBSITE & AUTO-SYNC SUPABASE BALANCE/STATUS
   // =========================================================================
   renderBanners();
+  renderUserPaymentAccounts();
   renderHomeGames();
   renderMatches();
   updateAuthUI();
@@ -4310,6 +4977,15 @@
   if (currentUser) {
     refreshCurrentUserFromSupabase();
   }
+
+  setInterval(async () => {
+    if (currentUser) {
+      await refreshCurrentUserFromSupabase();
+      if (document.getElementById('walletView').classList.contains('active')) {
+        await renderUserWalletHistory();
+      }
+    }
+  }, 4000);
 
   setInterval(() => {
     if (banners.length > 1) {
