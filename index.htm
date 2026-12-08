@@ -1136,6 +1136,12 @@
   .av-multiplier-display { position: relative; z-index: 10; text-align: center; display: none; }
   .av-multiplier-text { font-size: 62px; font-weight: 800; color: #ffffff; letter-spacing: -1px; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95); }
   .av-status-text { font-size: 17px; color: #e6053a; font-weight: 800; margin-top: 2px; letter-spacing: 0.5px; display: none; }
+  .av-live-sync-tag {
+    position: absolute; top: 10px; left: 10px; background: rgba(0, 210, 122, 0.14);
+    border: 1px solid rgba(0, 210, 122, 0.4); color: #00d27a; font-size: 10px; font-weight: 800;
+    padding: 3px 9px; border-radius: 12px; z-index: 10; display: flex; align-items: center; gap: 5px;
+  }
+  .av-live-dot { width: 6px; height: 6px; border-radius: 50%; background: #00d27a; }
   .av-players-badge {
     position: absolute; bottom: 10px; right: 10px; background: rgba(6, 22, 32, 0.85);
     padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold;
@@ -1327,7 +1333,7 @@
   <div class="games-grid" id="homeGamesGrid"></div>
 </div>
 
-<!-- Dedicated Winners View (Accessible from Bottom Nav "Winners") -->
+<!-- Dedicated Winners View -->
 <div id="winnersView" class="view-section profile-view-wrap">
   <div class="prof-top-card" style="margin-bottom:10px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
@@ -1394,7 +1400,7 @@
   <iframe id="gameIframeEl" class="game-iframe-el" allow="autoplay; fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
 </div>
 
-<!-- Built-in Integrated Aviator Game Modal -->
+<!-- Built-in Integrated Aviator Game Modal (Continuous Global Synchronized Engine) -->
 <div id="aviatorFullModal" class="aviator-full-modal">
   <div class="av-splash-overlay" id="avSplashOverlay" onclick="avDismissSplash()">
     <div class="av-splash-powered">POWERED BY</div>
@@ -1439,6 +1445,11 @@
     <div class="av-game-screen" id="avGameScreen">
       <div class="av-rays"></div>
       <canvas id="avGameCanvas"></canvas>
+
+      <div class="av-live-sync-tag">
+        <span class="av-live-dot"></span>
+        <span id="avLiveRoundBadge">LIVE #1</span>
+      </div>
 
       <div class="av-plane-wrapper" id="avPlaneWrapper">
         <svg class="av-plane-svg" viewBox="0 0 360 185" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1497,7 +1508,7 @@
       </div>
     </div>
 
-    <!-- Bet Panel 1 (With Working Auto Bet & Auto Cashout) -->
+    <!-- Bet Panel 1 -->
     <div class="av-bet-panel">
       <div class="av-tabs">
         <div class="av-tab active" id="avModeTabBet1" onclick="avSetPanelMode(1, 'BET')">Bet</div>
@@ -1536,7 +1547,7 @@
       </div>
     </div>
 
-    <!-- Bet Panel 2 (With Working Auto Bet & Auto Cashout) -->
+    <!-- Bet Panel 2 -->
     <div class="av-bet-panel">
       <div class="av-tabs">
         <div class="av-tab active" id="avModeTabBet2" onclick="avSetPanelMode(2, 'BET')">Bet</div>
@@ -1814,7 +1825,7 @@
   <i class="fa-solid fa-paper-plane"></i>
 </a>
 
-<!-- Bottom Navigation Bar (With Winners Trophy Button Between Promo Code & Wallet/Account) -->
+<!-- Bottom Navigation Bar -->
 <nav class="bottom-nav">
   <div class="nav-item active" onclick="navClick('home', this)">
     <i class="fa-solid fa-house"></i>
@@ -1943,7 +1954,7 @@
   </div>
 </div>
 
-<!-- Private Hidden Admin Delete Confirmation Modal (Password is never shown on screen) -->
+<!-- Private Hidden Admin Delete Confirmation Modal -->
 <div class="modal-backdrop" id="deleteConfirmModal" style="z-index: 330;">
   <div class="modal-card">
     <button class="modal-close" onclick="closeModal('deleteConfirmModal')"><i class="fa-solid fa-xmark"></i></button>
@@ -2362,7 +2373,6 @@
   const SUPABASE_KEY = 'sb_publishable_iDf1wkezjnXTvU4rthEkLg_pZAoFySD';
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  // Private hidden delete password (never displayed in UI text)
   const OWNER_DELETE_SECRET = '18181481';
 
   function getPhoneVariants(rawPhone) {
@@ -2386,7 +2396,7 @@
   }
 
   // =========================================================================
-  // 1. UNIFIED WALLET SYSTEM (Syncs Main Balance + 20 ETB Bonus Across All Games)
+  // 1. UNIFIED WALLET SYSTEM
   // =========================================================================
   const LelaWallet = (function () {
     const USER_KEY = 'lb_current_user';
@@ -2698,8 +2708,6 @@
     return '0 BR';
   }
 
-  // Generates realistic decreasing deposit amounts starting at 156,798 ETB down to ~598 ETB
-  // with natural endings like 598, 900, 19,000, 1,900, and occasional whole round numbers
   function computeRealisticWinnerDeposit(idx) {
     if (idx === 1) return 156798;
     if (idx === 2) return 148598;
@@ -2712,20 +2720,12 @@
     if (idx === 9) return 79598;
     if (idx === 10) return 72900;
 
-    // Smoothly scale from ~68,000 ETB down to ~598 ETB for ranks 11..1000
     const raw = 156798 / Math.pow(idx, 0.805);
     const base = Math.max(598, Math.round(raw));
 
-    // Mix realistic endings (598, 900, whole hundreds/thousands)
-    if (idx % 9 === 0) {
-      return Math.max(1000, Math.round(base / 1000) * 1000);
-    }
-    if (idx % 5 === 0) {
-      return Math.max(900, Math.floor(base / 1000) * 1000 + 900);
-    }
-    if (idx % 3 === 0) {
-      return Math.max(598, Math.floor(base / 1000) * 1000 + 598);
-    }
+    if (idx % 9 === 0) return Math.max(1000, Math.round(base / 1000) * 1000);
+    if (idx % 5 === 0) return Math.max(900, Math.floor(base / 1000) * 1000 + 900);
+    if (idx % 3 === 0) return Math.max(598, Math.floor(base / 1000) * 1000 + 598);
     return base;
   }
 
@@ -2733,7 +2733,6 @@
     const entries = [];
     const realMap = new Map();
 
-    // Include real approved deposits from Supabase (ignoring old 50,000,000 test entry)
     deposits.forEach(d => {
       const amt = parseFloat(d.amount) || 0;
       if (d.status === 'Accepted' && d.phone && amt > 0 && amt < 10000000) {
@@ -2762,7 +2761,6 @@
       entries.push({ fullName: `${fName} ${lName}`, depositPts: pts, isReal: false });
     }
 
-    // Sort highest deposit to lowest so any real user depositing > 156,798 ETB takes #1 immediately!
     entries.sort((a, b) => b.depositPts - a.depositPts);
 
     return entries.slice(0, 1000).map((item, idx) => {
@@ -2841,67 +2839,147 @@
   }
 
   // =========================================================================
-  // USER-PROVIDED MULTIPLIER SEQUENCE FOR AVIATOR (Start) & JETX (Middle)
+  // GLOBAL DETERMINISTIC SYNCHRONIZED MULTIPLIER TIMELINE ENGINE (FAST & SAFE)
   // =========================================================================
   const USER_MULTIPLIER_LIST = [
     1.00,1.00,48.55,1.90,6.41,11.45,28.11,3.65,4.24,1.91,10.67,5.54,6.01,28.11,3.80,38.54,5.62,43.78,30.25,3.67,6.67,4.19,2.61,6.17,25.66,1.81,16.26,44.70,1.96,6.78,5.17,3.97,5.46,6.96,5.32,8.95,1.31,4.72,37.07,2.20,50.31,1.39,4.58,24.42,5.88,14.77,2.84,5.69,16.19,5.13,4.62,44.76,8.04,2.37,3.70,5.80,46.60,6.73,4.63,5.24,14.98,30.79,9.63,25.23,6.70,6.10,1.95,29.87,2.28,2.34,45.33,16.83,27.12,1.16,4.85,39.09,4.61,1.14,48.04,2.95,1.51,1.89,4.69,17.82,4.13,6.60,5.40,36.98,19.31,6.28,7.07,1.56,6.94,5.90,1.32,4.17,3.33,1.69,30.24,35.17,29.54,6.10,6.63,6.63,6.14,1.81,3.41,28.43,3.26,2.93,8.53,4.90,5.80,17.32,2.12,4.48,5.59,3.89,2.15,5.05,47.74,5.29,9.58,32.07,30.65,3.20,1.55,1.36,33.53,8.01,45.05,22.19,1.84,3.09,40.21,40.92,1.42,28.05,1.95,5.22,1.96,2.76,6.50,4.66,6.88,6.88,4.93,4.29,16.38,36.66,2.28,40.89,4.33,1.45,5.32,3.53,5.28,6.57,32.07,2.67,36.38,5.61,12.16,5.02,4.64,6.63,34.01,38.62,22.40,29.41,4.96,2.25,48.36,6.16,2.21,6.24,17.08,5.59,4.12,2.51,1.38,2.50,6.24,4.76,1.41,5.34,10.37,1.42,4.19,10.08,46.01,1.78,4.62,1.02,2.67,2.98,5.23,44.46,6.15,19.16,30.33,18.07,40.93,5.89,4.90,4.43,44.01,11.77,12.92,47.84,12.28,6.16,4.14,47.79,3.02,20.80,4.93,3.26,50.35,1.42,1.31,1.92,48.63,2.26,5.79,35.95,3.40,44.01,29.84,4.04,4.71,45.49,1.29,1.26,5.72,1.20,1.15,6.99,48.74,37.67,1.98,21.79,6.04,7.94,27.54,50.97,38.48,2.44,47.56,4.37,1.03,6.17,37.07,1.10,1.77,5.12,1.66,1.82,4.82,2.62,2.24,31.24,23.09,4.10,4.30,4.88,2.54,1.45,7.82,4.35,5.45,3.37,3.19,4.01,6.34,2.47,5.12,1.99,2.32,1.41,6.25,6.26,5.80,23.54,6.96,4.78,6.79,8.34,5.62,6.48,6.49,6.14,3.08,4.38,6.47,4.86,2.87,6.77,1.90,6.05,2.34,2.11,14.57,2.59,1.01,2.55,27.87,2.80,22.59,1.29,4.73,1.56,6.63,2.77,5.44,3.49,4.76,4.35,3.84,7.45,2.30,3.88,50.32,5.72,2.84,17.86,18.15,27.40,6.51,3.02,6.93,2.63,16.41,47.22,3.82,6.56,10.76,2.95,5.85,29.27,5.06,6.42,3.47,2.26,6.29,5.96,25.39,38.98,28.48,6.28,6.73,3.49,1.19,4.19,28.14,22.64,4.55,8.82,40.68,2.89,42.25,1.69,21.30,14.70,5.57,27.04,2.81,5.70,49.42,38.35,5.50,4.61,5.82,34.90,2.54,6.26,6.86,5.81,5.21,4.30,1.72,5.39,6.95,37.79,2.32,4.28,1.04,2.23,2.87,5.31,4.07,3.78,2.65,6.78,5.84,6.29,5.51,2.56,5.46,21.77,11.00,4.20
   ];
 
-  function cryptoRandomUnit() {
-    if (window.crypto && window.crypto.getRandomValues) {
-      const arr = new Uint32Array(2);
-      window.crypto.getRandomValues(arr);
-      return ((arr[0] >>> 5) * 67108864 + (arr[1] >>> 6)) / 9007199254740992;
-    }
-    return Math.random();
+  // Fast deterministic PRNG so every device gets the exact same sequence per cycle
+  function createSeededRandom(seed) {
+    let a = seed >>> 0;
+    return function () {
+      let t = (a += 0x6D2B79F5);
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
   }
 
-  function shuffleArrayChaotic(arr) {
-    const copy = arr.slice();
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(cryptoRandomUnit() * (i + 1));
-      const tmp = copy[i];
-      copy[i] = copy[j];
-      copy[j] = tmp;
+  function getDeterministicCycleArray(cycleNum, isJetX) {
+    const N = USER_MULTIPLIER_LIST.length;
+    const baseList = isJetX
+      ? USER_MULTIPLIER_LIST.slice(Math.floor(N / 2)).concat(USER_MULTIPLIER_LIST.slice(0, Math.floor(N / 2)))
+      : USER_MULTIPLIER_LIST.slice();
+
+    if (cycleNum === 0) return baseList;
+    const rng = createSeededRandom((cycleNum + 1) * (isJetX ? 9973 : 7919));
+    for (let i = baseList.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = baseList[i];
+      baseList[i] = baseList[j];
+      baseList[j] = tmp;
     }
-    return copy;
+    return baseList;
   }
 
-  let aviatorQueue = USER_MULTIPLIER_LIST.slice();
-  let aviatorCursor = 0;
+  // Constant-period O(1) cycle duration: every cycle of N rounds has the exact same total duration
+  // because every cycle is a permutation of the exact same N multipliers!
+  const AV_WAIT_MS = 4500;
+  const AV_CRASH_MS = 2500;
+  const AV_GROWTH_RATE = 0.055;
+  const CYCLE_BATCH_SIZE = USER_MULTIPLIER_LIST.length;
 
-  function getNextAviatorCrashPoint() {
-    if (aviatorCursor >= aviatorQueue.length) {
-      aviatorQueue = shuffleArrayChaotic(USER_MULTIPLIER_LIST);
-      aviatorCursor = 0;
-    }
-    const val = aviatorQueue[aviatorCursor++];
-    return Math.max(1.00, Number(val) || 1.00);
+  function calcRoundFlyMs(crashMult) {
+    return crashMult <= 1.00 ? 180 : Math.round((Math.log(crashMult) / AV_GROWTH_RATE) * 1000);
   }
 
-  const midStartIdx = Math.floor(USER_MULTIPLIER_LIST.length / 2);
-  let jetxQueue = USER_MULTIPLIER_LIST.slice(midStartIdx).concat(USER_MULTIPLIER_LIST.slice(0, midStartIdx));
-  let jetxCursor = 0;
+  const EXACT_CYCLE_DURATION_MS = USER_MULTIPLIER_LIST.reduce((sum, m) => {
+    const val = Math.max(1.00, Number(m) || 1.00);
+    return sum + AV_WAIT_MS + calcRoundFlyMs(val) + AV_CRASH_MS;
+  }, 0);
 
-  function getNextJetxCrashPoint() {
-    if (jetxCursor >= jetxQueue.length) {
-      jetxQueue = shuffleArrayChaotic(USER_MULTIPLIER_LIST);
-      jetxCursor = 0;
+  let GLOBAL_EPOCH_MS = 1765152000000;
+
+  function getGlobalMultiplierForRound(roundIndex, isJetX = false) {
+    const safeRound = Math.max(0, roundIndex);
+    const cycle = Math.floor(safeRound / CYCLE_BATCH_SIZE);
+    const offset = safeRound % CYCLE_BATCH_SIZE;
+    const arr = getDeterministicCycleArray(cycle, isJetX);
+    return Math.max(1.00, Number(arr[offset]) || 1.00);
+  }
+
+  // Instant O(1) lookup of the exact active round & multiplier at any timestamp (nowMs)
+  function getGlobalGameSnapshot(nowMs = Date.now(), isJetX = false) {
+    const elapsedTotal = Math.max(0, nowMs - GLOBAL_EPOCH_MS);
+    const cycleIndex = Math.floor(elapsedTotal / EXACT_CYCLE_DURATION_MS);
+    const elapsedInCycle = elapsedTotal % EXACT_CYCLE_DURATION_MS;
+    const cycleArr = getDeterministicCycleArray(cycleIndex, isJetX);
+
+    let cursorTime = 0;
+    for (let i = 0; i < CYCLE_BATCH_SIZE; i++) {
+      const crashMult = Math.max(1.00, Number(cycleArr[i]) || 1.00);
+      const flyMs = calcRoundFlyMs(crashMult);
+      const totalMs = AV_WAIT_MS + flyMs + AV_CRASH_MS;
+
+      if (cursorTime + totalMs > elapsedInCycle) {
+        const roundIndex = cycleIndex * CYCLE_BATCH_SIZE + i;
+        const roundElapsedMs = elapsedInCycle - cursorTime;
+        let phase = 'WAITING';
+        let phaseElapsedMs = roundElapsedMs;
+        let currentMult = 1.00;
+
+        if (roundElapsedMs < AV_WAIT_MS) {
+          phase = 'WAITING';
+          phaseElapsedMs = roundElapsedMs;
+          currentMult = 1.00;
+        } else if (roundElapsedMs < AV_WAIT_MS + flyMs) {
+          phase = 'FLYING';
+          phaseElapsedMs = roundElapsedMs - AV_WAIT_MS;
+          const flySec = phaseElapsedMs / 1000;
+          currentMult = Math.min(crashMult, Math.pow(Math.E, AV_GROWTH_RATE * flySec));
+        } else {
+          phase = 'CRASHED';
+          phaseElapsedMs = roundElapsedMs - AV_WAIT_MS - flyMs;
+          currentMult = crashMult;
+        }
+
+        const recentHistory = [];
+        for (let h = 1; h <= 25; h++) {
+          if (roundIndex - h >= 0) {
+            recentHistory.push(getGlobalMultiplierForRound(roundIndex - h, isJetX));
+          }
+        }
+
+        return {
+          roundIndex,
+          phase,
+          phaseElapsedMs,
+          waitMs: AV_WAIT_MS,
+          flyMs,
+          crashMs: AV_CRASH_MS,
+          crashMult,
+          currentMult,
+          recentHistory
+        };
+      }
+      cursorTime += totalMs;
     }
-    const val = jetxQueue[jetxCursor++];
-    return Math.max(1.00, Number(val) || 1.00);
+
+    return {
+      roundIndex: 0,
+      phase: 'WAITING',
+      phaseElapsedMs: 0,
+      waitMs: AV_WAIT_MS,
+      flyMs: 3000,
+      crashMs: AV_CRASH_MS,
+      crashMult: 1.90,
+      currentMult: 1.00,
+      recentHistory: USER_MULTIPLIER_LIST.slice(0, 15)
+    };
   }
 
   function getJetxUpcomingBatch(count = 60) {
+    const snap = getGlobalGameSnapshot(Date.now(), true);
     const batch = [];
     for (let i = 0; i < count; i++) {
-      batch.push(getNextJetxCrashPoint());
+      batch.push(getGlobalMultiplierForRound(snap.roundIndex + i, true));
     }
     return batch;
   }
 
   // =========================================================================
-  // PROMO CODE SYSTEM (Admin Publish + User Claim With Validation)
+  // PROMO CODE SYSTEM
   // =========================================================================
   function openPromoCodeModal() {
     if (!currentUser) {
@@ -3035,7 +3113,7 @@
   }
 
   // =========================================================================
-  // SHAMO (ሻሞ) SYSTEM: DIRECT RELEASE BY PHONE + INTERACTIVE PARTICIPATION
+  // SHAMO (ሻሞ) SYSTEM
   // =========================================================================
   async function adminSendDirectShamo() {
     const rawPhone = document.getElementById('admShamoTargetPhone').value.trim();
@@ -3378,6 +3456,8 @@
           } else if (row.key === 'tgConfig' && row.value) {
             tgConfig = row.value;
             localStorage.setItem('lb_tg_config', JSON.stringify(tgConfig));
+          } else if (row.key === 'global_epoch_ms' && typeof row.value === 'number') {
+            GLOBAL_EPOCH_MS = row.value;
           }
         });
         renderBanners();
@@ -3390,6 +3470,7 @@
         await saveCloudSetting('games', games);
         await saveCloudSetting('banners', banners);
         await saveCloudSetting('paymentAccounts', paymentAccounts);
+        await saveCloudSetting('global_epoch_ms', GLOBAL_EPOCH_MS);
       }
     } catch (e) {}
   }
@@ -3426,7 +3507,11 @@
 
   async function fetchWalletTransactionsFromSupabase() {
     try {
-      const { data, error } = await sb.from('Wallet').select('*').order('created_at', { ascending: false });
+      const { data, error } = await sb
+        .from('Wallet')
+        .select('id, user_id, phone, Deposit, Withdraw, full_name, tx_id, Screenshot, type, status, created_at')
+        .order('created_at', { ascending: false })
+        .limit(80);
       if (!error && data) {
         deposits = data
           .filter(row => row.type === 'Deposit' || (row.Deposit !== null && row.Deposit !== undefined))
@@ -3770,7 +3855,7 @@
     const bal = LelaWallet.getBalance();
     const username = currentUser ? currentUser.phone : 'Guest';
 
-    const nextJetxMult = getNextJetxCrashPoint();
+    const jetxSnap = getGlobalGameSnapshot(Date.now(), true);
     const upcomingJetxList = getJetxUpcomingBatch(60);
 
     try {
@@ -3778,12 +3863,14 @@
       urlObj.searchParams.set('balance', bal.toFixed(2));
       urlObj.searchParams.set('user', username);
       urlObj.searchParams.set('showHistory', '1');
-      urlObj.searchParams.set('randomMode', 'sequence_middle_shuffle');
-      urlObj.searchParams.set('seed', String(nextJetxMult));
+      urlObj.searchParams.set('globalSync', '1');
+      urlObj.searchParams.set('epoch', String(GLOBAL_EPOCH_MS));
+      urlObj.searchParams.set('round', String(jetxSnap.roundIndex));
+      urlObj.searchParams.set('seed', String(jetxSnap.crashMult));
       finalUrl = urlObj.toString();
     } catch (e) {
       const sep = finalUrl.includes('?') ? '&' : '?';
-      finalUrl += `${sep}balance=${bal.toFixed(2)}&user=${encodeURIComponent(username)}&showHistory=1&randomMode=sequence_middle_shuffle&seed=${nextJetxMult}`;
+      finalUrl += `${sep}balance=${bal.toFixed(2)}&user=${encodeURIComponent(username)}&showHistory=1&globalSync=1&epoch=${GLOBAL_EPOCH_MS}&round=${jetxSnap.roundIndex}&seed=${jetxSnap.crashMult}`;
     }
 
     document.getElementById('iframeGameTitle').innerText = title;
@@ -3792,6 +3879,7 @@
 
     const pushBalanceToGame = () => {
       const latestBal = LelaWallet.getBalance();
+      const liveJetx = getGlobalGameSnapshot(Date.now(), true);
       document.getElementById('iframeGameBal').innerText = 'ETB ' + latestBal.toFixed(2);
       if (iframe && iframe.contentWindow) {
         iframe.contentWindow.postMessage({
@@ -3799,8 +3887,14 @@
           balance: latestBal,
           user: username,
           showHistory: true,
-          randomMode: 'sequence_middle_shuffle',
-          suggestedCrash: getNextJetxCrashPoint(),
+          globalSync: true,
+          epoch: GLOBAL_EPOCH_MS,
+          roundIndex: liveJetx.roundIndex,
+          phase: liveJetx.phase,
+          phaseElapsedMs: liveJetx.phaseElapsedMs,
+          currentMult: liveJetx.currentMult,
+          suggestedCrash: liveJetx.crashMult,
+          recentHistory: liveJetx.recentHistory,
           crashSequence: upcomingJetxList
         }, '*');
         iframe.contentWindow.postMessage({
@@ -3814,12 +3908,12 @@
 
     iframe.onload = () => {
       pushBalanceToGame();
-      setTimeout(pushBalanceToGame, 400);
-      setTimeout(pushBalanceToGame, 1200);
+      setTimeout(pushBalanceToGame, 350);
+      setTimeout(pushBalanceToGame, 1000);
     };
 
     if (iframeSyncTimer) clearInterval(iframeSyncTimer);
-    iframeSyncTimer = setInterval(pushBalanceToGame, 1500);
+    iframeSyncTimer = setInterval(pushBalanceToGame, 1200);
 
     iframe.src = finalUrl;
     document.getElementById('iframeGameModal').classList.add('open');
@@ -4875,11 +4969,13 @@
   }
 
   // =========================================================================
-  // 2. INTEGRATED AVIATOR ENGINE (Starts at Beginning of User List, Then Shuffles)
+  // 2. CONTINUOUS GLOBAL SYNCHRONIZED AVIATOR ENGINE
   // =========================================================================
   let avInitialized = false;
   let avModalOpen = false;
   let avAnimFrameId = null;
+  let avLastRenderedRound = -1;
+  let avLastRenderedPhase = '';
 
   const AvAudioCtx = window.AudioContext || window.webkitAudioContext;
   let avAudioCtx = null;
@@ -4896,7 +4992,7 @@
       setTimeout(() => {
         splash.classList.remove('show');
         splash.style.opacity = '1';
-      }, 300);
+      }, 250);
     }
   }
 
@@ -5099,11 +5195,7 @@
     osc.stop(now + 0.3);
   }
 
-  let avRoundHistoryList = [
-    3.52, 1.12, 1.48, 1.38, 10.91, 26.90, 1.01,
-    2.15, 5.40, 1.24, 14.32, 1.85, 3.10, 1.03,
-    7.82, 2.45, 1.67, 11.20, 1.08, 4.19, 2.02
-  ];
+  let avRoundHistoryList = [];
 
   function avGetHistoryColorClass(val) {
     if (val < 2) return 'av-hist-blue';
@@ -5124,12 +5216,6 @@
         `<div class="av-history-grid-item ${avGetHistoryColorClass(val)}">${val.toFixed(2)}x</div>`
       ).join('');
     }
-  }
-
-  function avAddHistory(val) {
-    avRoundHistoryList.unshift(val);
-    if (avRoundHistoryList.length > 60) avRoundHistoryList.pop();
-    avRenderHistoryUI();
   }
 
   function avToggleHistoryModal() {
@@ -5164,21 +5250,28 @@
     avRenderBetsBoard();
   }
 
-  function avGenerateRoundUsers() {
-    avLiveRoundBets = [];
-    const betAmounts = [5, 10, 20, 25, 50, 100, 150, 200, 500, 1000];
-    const shuffled = [...avRegisteredUsersPool].sort(() => cryptoRandomUnit() - 0.5).slice(0, 9);
+  function avGenerateRoundUsers(roundIndex) {
+    const myActiveBets = avLiveRoundBets.filter(b => b.isMe && (b.status === 'ACTIVE' || b.status === 'QUEUED'));
+    avLiveRoundBets = [...myActiveBets];
 
-    shuffled.forEach((user, idx) => {
-      const amount = betAmounts[Math.floor(cryptoRandomUnit() * betAmounts.length)];
-      const r = cryptoRandomUnit();
+    const rng = createSeededRandom((roundIndex + 101) * 4253);
+    const betAmounts = [5, 10, 20, 25, 50, 100, 150, 200, 500, 1000];
+    const poolCopy = [...avRegisteredUsersPool];
+    for (let i = poolCopy.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [poolCopy[i], poolCopy[j]] = [poolCopy[j], poolCopy[i]];
+    }
+
+    poolCopy.slice(0, 9).forEach((user, idx) => {
+      const amount = betAmounts[Math.floor(rng() * betAmounts.length)];
+      const r = rng();
       let targetCashout;
-      if (r < 0.45) targetCashout = +(1.15 + cryptoRandomUnit() * 0.95).toFixed(2);
-      else if (r < 0.80) targetCashout = +(2.00 + cryptoRandomUnit() * 2.50).toFixed(2);
-      else targetCashout = +(4.50 + cryptoRandomUnit() * 8.00).toFixed(2);
+      if (r < 0.45) targetCashout = +(1.15 + rng() * 0.95).toFixed(2);
+      else if (r < 0.80) targetCashout = +(2.00 + rng() * 2.50).toFixed(2);
+      else targetCashout = +(4.50 + rng() * 8.00).toFixed(2);
 
       avLiveRoundBets.push({
-        id: 'bot_' + idx,
+        id: 'bot_' + roundIndex + '_' + idx,
         name: user.name,
         avatar: user.avatar,
         amount: amount,
@@ -5313,8 +5406,6 @@
   let avGameState = 'WAITING';
   let avMultiplier = 1.00;
   let avCrashPoint = 1.00;
-  let avPhaseStartTime = 0;
-  const AV_WAITING_DURATION = 4200;
 
   const avBets = {
     1: { amount: 4.00, status: 'IDLE', boardId: null, autoBet: false, autoCash: false, autoCashTarget: 2.00 },
@@ -5460,15 +5551,11 @@
       btn.innerHTML = `Bet <span>${bet.amount.toFixed(2)} ETB</span>`;
     } else if (bet.status === 'QUEUED') {
       btn.classList.add('av-btn-cancel');
-      btn.innerHTML = `Cancel <span>Waiting...</span>`;
+      btn.innerHTML = `Cancel <span>Next Round</span>`;
     } else if (bet.status === 'ACTIVE') {
       btn.classList.add('av-btn-cashout');
       btn.innerHTML = `Cash Out <span>${(bet.amount * avMultiplier).toFixed(2)} ETB</span>`;
     }
-  }
-
-  function avGenerateCrashPoint() {
-    return getNextAviatorCrashPoint();
   }
 
   function avDrawPlaneAndCurve(elapsedSec) {
@@ -5523,145 +5610,138 @@
     ctx.stroke();
     ctx.restore();
 
+    planeWrapper.style.transition = 'none';
     planeWrapper.style.opacity = '1';
     planeWrapper.style.left = `${endX - 18}px`;
     planeWrapper.style.top = `${endY - 30}px`;
     planeWrapper.style.transform = `rotate(${-11 * progressRatio}deg)`;
   }
 
-  function avEnterWaitingState(now) {
-    const canvas = document.getElementById('avGameCanvas');
-    const ctx = canvas.getContext('2d');
-    const planeWrapper = document.getElementById('avPlaneWrapper');
-    const h = canvas.height || 255;
+  function avSyncToGlobalClock() {
+    if (!avModalOpen) return;
 
-    avGameState = 'WAITING';
-    avPhaseStartTime = now;
-    ctx.clearRect(0, 0, canvas.width, h);
-
-    planeWrapper.style.transition = 'none';
-    planeWrapper.style.opacity = '1';
-    planeWrapper.style.left = '14px';
-    planeWrapper.style.top = `${h - 56}px`;
-    planeWrapper.style.transform = 'rotate(-5deg)';
-
-    document.getElementById('avWaitingBanner').style.display = 'flex';
-    document.getElementById('avRoundProgressFill').style.width = '100%';
-    document.getElementById('avMultiplierDisplay').style.display = 'none';
-    document.getElementById('avStatusText').style.display = 'none';
-
-    avGenerateRoundUsers();
-
-    [1, 2].forEach(slot => {
-      if (avBets[slot].autoBet && avBets[slot].status === 'IDLE') {
-        avPlaceSlotBet(slot, true);
-      }
-    });
-  }
-
-  function avEnterFlyingState(now) {
-    avGameState = 'FLYING';
-    avPhaseStartTime = now;
-    avMultiplier = 1.00;
-    avCrashPoint = avGenerateCrashPoint();
-
-    if (avSoundEnabled && !avIsPlayingMusic && avModalOpen) avStartClassical();
-    avPlayTakeoffSound();
-
-    document.getElementById('avWaitingBanner').style.display = 'none';
-    document.getElementById('avMultiplierDisplay').style.display = 'block';
-    const multText = document.getElementById('avMultiplierText');
-    multText.style.color = '#ffffff';
-    multText.style.fontSize = '62px';
-    multText.innerText = '1.00x';
-    document.getElementById('avStatusText').style.display = 'none';
-    document.getElementById('avPlayerCount').innerText = Math.floor(650 + cryptoRandomUnit() * 250);
-
-    [1, 2].forEach(slot => {
-      if (avBets[slot].status === 'QUEUED') {
-        avBets[slot].status = 'ACTIVE';
-        avUpdateButtonUI(slot);
-      }
-    });
-  }
-
-  function avEnterCrashedState(now) {
+    const snap = getGlobalGameSnapshot(Date.now(), false);
     const canvas = document.getElementById('avGameCanvas');
     const ctx = canvas.getContext('2d');
     const planeWrapper = document.getElementById('avPlaneWrapper');
     const w = canvas.width || 380;
+    const h = canvas.height || 255;
 
-    avGameState = 'CRASHED';
-    avPhaseStartTime = now;
-    avPlayFlewAwaySound();
+    const isNewRound = snap.roundIndex !== avLastRenderedRound;
+    const isNewPhase = snap.phase !== avLastRenderedPhase || isNewRound;
 
-    const multText = document.getElementById('avMultiplierText');
-    const statusText = document.getElementById('avStatusText');
-    multText.innerText = avMultiplier.toFixed(2) + 'x';
-    multText.style.color = '#e6053a';
-    statusText.style.display = 'block';
-    statusText.innerText = 'FLEW AWAY!';
+    if (isNewRound) {
+      avLastRenderedRound = snap.roundIndex;
+      avRoundHistoryList = snap.recentHistory;
+      avRenderHistoryUI();
+      avGenerateRoundUsers(snap.roundIndex);
+      const badgeEl = document.getElementById('avLiveRoundBadge');
+      if (badgeEl) badgeEl.innerText = `LIVE #${snap.roundIndex + 1}`;
+      const rngPlayers = createSeededRandom((snap.roundIndex + 7) * 1301);
+      document.getElementById('avPlayerCount').innerText = Math.floor(650 + rngPlayers() * 260);
+    }
 
-    planeWrapper.style.transition = 'left 0.45s ease-in, top 0.45s ease-in, opacity 0.45s ease-in';
-    planeWrapper.style.left = `${w + 60}px`;
-    planeWrapper.style.top = '-60px';
-    planeWrapper.style.opacity = '0';
+    avGameState = snap.phase;
+    avCrashPoint = snap.crashMult;
+    avMultiplier = snap.currentMult;
 
-    ctx.clearRect(0, 0, w, canvas.height);
-    avAddHistory(avMultiplier);
-    avFinalizeRemainingBetsAsLost();
+    if (snap.phase === 'WAITING') {
+      if (isNewPhase) {
+        avLastRenderedPhase = 'WAITING';
+        ctx.clearRect(0, 0, w, h);
+        planeWrapper.style.transition = 'none';
+        planeWrapper.style.opacity = '1';
+        planeWrapper.style.left = '14px';
+        planeWrapper.style.top = `${h - 56}px`;
+        planeWrapper.style.transform = 'rotate(-5deg)';
 
-    [1, 2].forEach(slot => {
-      if (avBets[slot].status === 'ACTIVE') {
-        avBets[slot].status = 'IDLE';
-        avBets[slot].boardId = null;
-        avUpdateButtonUI(slot);
-      }
-    });
-  }
-
-  function avGameEngineLoop(now) {
-    if (!avModalOpen) return;
-
-    if (avGameState === 'WAITING') {
-      const elapsed = now - avPhaseStartTime;
-      const remainingRatio = Math.max(0, 1 - (elapsed / AV_WAITING_DURATION));
-      document.getElementById('avRoundProgressFill').style.width = `${remainingRatio * 100}%`;
-
-      if (elapsed >= AV_WAITING_DURATION) {
-        avEnterFlyingState(now);
-      }
-    } else if (avGameState === 'FLYING') {
-      const elapsedSec = (now - avPhaseStartTime) / 1000;
-      avMultiplier = Math.pow(Math.E, 0.038 * elapsedSec);
-
-      if (avMultiplier >= avCrashPoint) {
-        avMultiplier = avCrashPoint;
-        avEnterCrashedState(now);
-      } else {
-        document.getElementById('avMultiplierText').innerText = avMultiplier.toFixed(2) + 'x';
-        avDrawPlaneAndCurve(elapsedSec);
-        avUpdateSimulatedUsersCashouts(avMultiplier);
+        document.getElementById('avWaitingBanner').style.display = 'flex';
+        document.getElementById('avMultiplierDisplay').style.display = 'none';
+        document.getElementById('avStatusText').style.display = 'none';
 
         [1, 2].forEach(slot => {
-          const bet = avBets[slot];
-          if (bet.status === 'ACTIVE') {
-            if (bet.autoCash && avMultiplier >= bet.autoCashTarget) {
-              avExecuteCashout(slot, bet.autoCashTarget);
-            } else {
-              avUpdateButtonUI(slot);
-            }
+          if (avBets[slot].autoBet && avBets[slot].status === 'IDLE') {
+            avPlaceSlotBet(slot, true);
           }
         });
       }
-    } else if (avGameState === 'CRASHED') {
-      const elapsed = now - avPhaseStartTime;
-      if (elapsed >= 2600) {
-        avEnterWaitingState(now);
+      const remainingRatio = Math.max(0, 1 - (snap.phaseElapsedMs / snap.waitMs));
+      document.getElementById('avRoundProgressFill').style.width = `${remainingRatio * 100}%`;
+    } else if (snap.phase === 'FLYING') {
+      if (isNewPhase) {
+        avLastRenderedPhase = 'FLYING';
+        if (avSoundEnabled && !avIsPlayingMusic && avModalOpen) avStartClassical();
+        avPlayTakeoffSound();
+
+        document.getElementById('avWaitingBanner').style.display = 'none';
+        document.getElementById('avMultiplierDisplay').style.display = 'block';
+        const multText = document.getElementById('avMultiplierText');
+        multText.style.color = '#ffffff';
+        multText.style.fontSize = '62px';
+        document.getElementById('avStatusText').style.display = 'none';
+
+        if (snap.phaseElapsedMs < 600) {
+          [1, 2].forEach(slot => {
+            if (avBets[slot].status === 'QUEUED') {
+              avBets[slot].status = 'ACTIVE';
+              avUpdateButtonUI(slot);
+            }
+          });
+        }
+      }
+
+      const elapsedSec = snap.phaseElapsedMs / 1000;
+      document.getElementById('avMultiplierText').innerText = avMultiplier.toFixed(2) + 'x';
+      avDrawPlaneAndCurve(elapsedSec);
+      avUpdateSimulatedUsersCashouts(avMultiplier);
+
+      [1, 2].forEach(slot => {
+        const bet = avBets[slot];
+        if (bet.status === 'ACTIVE') {
+          if (bet.autoCash && avMultiplier >= bet.autoCashTarget) {
+            avExecuteCashout(slot, bet.autoCashTarget);
+          } else {
+            avUpdateButtonUI(slot);
+          }
+        }
+      });
+    } else if (snap.phase === 'CRASHED') {
+      if (isNewPhase) {
+        avLastRenderedPhase = 'CRASHED';
+        avPlayFlewAwaySound();
+
+        document.getElementById('avWaitingBanner').style.display = 'none';
+        document.getElementById('avMultiplierDisplay').style.display = 'block';
+        const multText = document.getElementById('avMultiplierText');
+        const statusText = document.getElementById('avStatusText');
+        multText.innerText = snap.crashMult.toFixed(2) + 'x';
+        multText.style.color = '#e6053a';
+        statusText.style.display = 'block';
+        statusText.innerText = 'FLEW AWAY!';
+
+        planeWrapper.style.transition = 'left 0.45s ease-in, top 0.45s ease-in, opacity 0.45s ease-in';
+        planeWrapper.style.left = `${w + 60}px`;
+        planeWrapper.style.top = '-60px';
+        planeWrapper.style.opacity = '0';
+
+        ctx.clearRect(0, 0, w, h);
+
+        const updatedHist = [snap.crashMult, ...snap.recentHistory].slice(0, 25);
+        avRoundHistoryList = updatedHist;
+        avRenderHistoryUI();
+        avFinalizeRemainingBetsAsLost();
+
+        [1, 2].forEach(slot => {
+          if (avBets[slot].status === 'ACTIVE') {
+            avBets[slot].status = 'IDLE';
+            avBets[slot].boardId = null;
+            avUpdateButtonUI(slot);
+          }
+        });
       }
     }
 
-    avAnimFrameId = requestAnimationFrame(avGameEngineLoop);
+    avAnimFrameId = requestAnimationFrame(avSyncToGlobalClock);
   }
 
   function openBuiltInAviator() {
@@ -5672,19 +5752,16 @@
 
     const splash = document.getElementById('avSplashOverlay');
     splash.classList.add('show');
-    setTimeout(avDismissSplash, 1200);
+    setTimeout(avDismissSplash, 450);
 
     avUpdateBalanceUI();
     avResizeCanvas();
 
-    if (!avInitialized) {
-      avInitialized = true;
-      avRenderHistoryUI();
-    }
+    avLastRenderedRound = -1;
+    avLastRenderedPhase = '';
 
-    avEnterWaitingState(performance.now());
     if (avAnimFrameId) cancelAnimationFrame(avAnimFrameId);
-    avAnimFrameId = requestAnimationFrame(avGameEngineLoop);
+    avAnimFrameId = requestAnimationFrame(avSyncToGlobalClock);
   }
 
   function closeBuiltInAviator() {
