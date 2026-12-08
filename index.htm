@@ -237,7 +237,7 @@
   .b-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--bg-pill); transition: 0.3s; cursor: pointer; }
   .b-dot.active { width: 18px; border-radius: 4px; background: var(--purple); }
 
-  /* Race / Prize Table & 1,000 Named Winners Leaderboard Styling */
+  /* Race / Prize Table & Winners View Styling */
   .race-dash-header {
     background: linear-gradient(135deg, #1e1b3a, #2b1d52);
     border: 1px solid rgba(245, 185, 53, 0.4);
@@ -268,28 +268,6 @@
     border-radius: 8px;
     margin-top: 6px;
   }
-  .race-tabs-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .race-sub-tab {
-    background: var(--bg-input);
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    padding: 8px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    text-align: center;
-  }
-  .race-sub-tab.active {
-    background: var(--gold);
-    color: #08120e;
-    border-color: var(--gold);
-  }
   .prize-table-box {
     background: #101322;
     border: 1px solid rgba(245, 185, 53, 0.35);
@@ -299,29 +277,35 @@
     line-height: 1.65;
     color: #f1f5f9;
     white-space: pre-wrap;
-    max-height: 46vh;
+    max-height: 52vh;
     overflow-y: auto;
   }
   .leaderboard-list-box {
-    background: #101322;
+    background: #141729;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
+    border-radius: 14px;
     padding: 8px;
-    max-height: 48vh;
+    max-height: 70vh;
     overflow-y: auto;
   }
   .lb-row {
     display: grid;
-    grid-template-columns: 52px 1fr 82px;
+    grid-template-columns: 54px 1fr 94px;
     align-items: center;
-    padding: 8px 6px;
+    padding: 9px 7px;
     border-bottom: 1px solid rgba(255,255,255,0.06);
-    font-size: 11.5px;
+    font-size: 12px;
     gap: 6px;
   }
   .lb-row.top3 {
-    background: rgba(245, 185, 53, 0.12);
-    border-radius: 7px;
+    background: rgba(245, 185, 53, 0.13);
+    border-radius: 8px;
+    margin-bottom: 4px;
+  }
+  .lb-row.is-real-winner {
+    border: 1px solid rgba(0, 210, 122, 0.45);
+    background: rgba(0, 210, 122, 0.1);
+    border-radius: 8px;
     margin-bottom: 4px;
   }
   .lb-rank { font-weight: 900; color: var(--gold); }
@@ -743,7 +727,7 @@
     background: #131626;
     border-top: 1px solid var(--border);
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     align-items: center;
     z-index: 99;
   }
@@ -752,25 +736,25 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 3px;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 600;
     cursor: pointer;
   }
   .nav-item.active { color: var(--purple-hover); }
-  .nav-item i { font-size: 18px; }
+  .nav-item i { font-size: 17px; }
   .nav-center-btn {
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
     background: linear-gradient(135deg, #f59e0b, #6c3ce9);
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
-    margin: -14px auto 0;
+    font-size: 18px;
+    margin: -12px auto 0;
     box-shadow: 0 4px 14px var(--purple-glow);
   }
 
@@ -1320,6 +1304,7 @@
     <div class="top-cat-item" onclick="openFirstGameByKeyword('chicken')"><i class="fa-solid fa-feather-pointed"></i> Chicken Road</div>
     <div class="top-cat-item" onclick="openFirstGameByKeyword('jet')"><i class="fa-solid fa-rocket"></i> JetX</div>
     <div class="top-cat-item" onclick="openFirstGameByKeyword('keno')"><i class="fa-solid fa-ticket"></i> Fast Keno</div>
+    <div class="top-cat-item" onclick="switchView('winnersView')"><i class="fa-solid fa-trophy" style="color:var(--gold);"></i> Winners</div>
     <div class="top-cat-item" onclick="openPromoCodeModal()"><i class="fa-solid fa-gift" style="color:var(--gold);"></i> Promo Code</div>
     <div class="top-cat-item" onclick="openNotifModal()"><i class="fa-solid fa-bolt" style="color:var(--green);"></i> Shamo</div>
   </div>
@@ -1340,6 +1325,28 @@
   </div>
 
   <div class="games-grid" id="homeGamesGrid"></div>
+</div>
+
+<!-- Dedicated Winners View (Accessible from Bottom Nav "Winners") -->
+<div id="winnersView" class="view-section profile-view-wrap">
+  <div class="prof-top-card" style="margin-bottom:10px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <h2 style="font-size:19px; font-weight:900; color:var(--gold); display:flex; align-items:center; gap:8px;">
+        <i class="fa-solid fa-trophy"></i> Winners (Top 1,000)
+      </h2>
+      <button class="btn-enable-notif" onclick="refreshWinnersRanking(this)" style="color:var(--green); border-color:rgba(0,210,122,0.4);">
+        <i class="fa-solid fa-rotate"></i> Update
+      </button>
+    </div>
+    <p style="font-size:12px; color:#cbd5e1; line-height:1.45;">
+      ዲፖዚት በማድረግ ደረጃዎን ከፍ ያድርጉ! ከፍተኛ ዲፖዚት ያደረጉ ተጠቃሚዎች ወዲያውኑ ወደ ላይኛው ደረጃ ይወጣሉ።
+    </p>
+    <div id="winnersViewTimerPill" class="race-countdown-pill" style="text-align:center; margin-top:8px;">
+      <i class="fa-regular fa-clock"></i> Active Race
+    </div>
+  </div>
+
+  <div id="winnersPageLeaderboardBox" class="leaderboard-list-box"></div>
 </div>
 
 <div id="gamesView" class="view-section">
@@ -1620,10 +1627,10 @@
   </div>
 
   <div class="prof-menu-list">
-    <div class="prof-menu-item" onclick="openRaceDashboardModal()">
+    <div class="prof-menu-item" onclick="switchView('winnersView')">
       <div class="prof-menu-left">
         <div class="prof-menu-icon" style="color:var(--gold);"><i class="fa-solid fa-trophy"></i></div>
-        <div class="prof-menu-text"><h4>LELA BET RACE Leaderboard</h4><p>Top 1,000 named winners & deposit rankings</p></div>
+        <div class="prof-menu-text"><h4>Winners Leaderboard</h4><p>Top 1,000 named winners & deposit rankings</p></div>
       </div>
       <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
     </div>
@@ -1807,6 +1814,7 @@
   <i class="fa-solid fa-paper-plane"></i>
 </a>
 
+<!-- Bottom Navigation Bar (With Winners Trophy Button Between Promo Code & Wallet/Account) -->
 <nav class="bottom-nav">
   <div class="nav-item active" onclick="navClick('home', this)">
     <i class="fa-solid fa-house"></i>
@@ -1818,6 +1826,11 @@
   </div>
   <div class="nav-item" onclick="openPromoCodeModal()">
     <div class="nav-center-btn"><i class="fa-solid fa-gift"></i></div>
+    <span style="margin-top:2px;">Promo</span>
+  </div>
+  <div class="nav-item" onclick="navClick('winners', this)">
+    <i class="fa-solid fa-trophy" style="color:var(--gold);"></i>
+    <span>Winners</span>
   </div>
   <div class="nav-item" onclick="navClick('wallet', this)">
     <i class="fa-solid fa-wallet"></i>
@@ -1843,11 +1856,11 @@
   <div class="drawer-row" onclick="toggleDrawer(); openFirstGameByKeyword('jet')"><div class="drawer-row-left"><i class="fa-solid fa-rocket" style="color:#38bdf8;"></i> JetX</div></div>
   <div class="drawer-row" onclick="toggleDrawer(); openFirstGameByKeyword('keno')"><div class="drawer-row-left"><i class="fa-solid fa-ticket" style="color:#e879f9;"></i> Fast Keno</div></div>
 
-  <div class="drawer-sec-title"><span>RACE, PROMO & SHAMO</span></div>
-  <div class="drawer-row" onclick="toggleDrawer(); openRaceDashboardModal()"><div class="drawer-row-left"><i class="fa-solid fa-trophy" style="color:var(--gold);"></i> LELA BET RACE (1,000 Winners)</div></div>
+  <div class="drawer-sec-title"><span>WINNERS, PROMO & SHAMO</span></div>
+  <div class="drawer-row" onclick="toggleDrawer(); switchView('winnersView')"><div class="drawer-row-left"><i class="fa-solid fa-trophy" style="color:var(--gold);"></i> Winners (Top 1,000)</div></div>
   <div class="drawer-row" onclick="toggleDrawer(); openPromoCodeModal()"><div class="drawer-row-left"><i class="fa-solid fa-gift" style="color:var(--gold);"></i> Claim Promo Code</div></div>
   <div class="drawer-row" onclick="toggleDrawer(); openNotifModal()"><div class="drawer-row-left"><i class="fa-solid fa-bolt" style="color:var(--green);"></i> Shamo & Notifications</div></div>
-  <div class="drawer-row" onclick="toggleDrawer(); openInfoModal('FAQ & How to Play', '1. Register an account 2. Deposit via Telebirr / CBE / Bank (Min 100 ETB) to climb the Top 1,000 LELA BET RACE Leaderboard 3. Claim Promo Codes & join live Shamo drops!')"><div class="drawer-row-left"><i class="fa-regular fa-circle-question"></i> FAQ / How to play</div></div>
+  <div class="drawer-row" onclick="toggleDrawer(); openInfoModal('FAQ & How to Play', '1. Register an account 2. Deposit via Telebirr / CBE / Bank (Min 100 ETB) to climb the Top 1,000 Winners Leaderboard 3. Claim Promo Codes & join live Shamo drops!')"><div class="drawer-row-left"><i class="fa-regular fa-circle-question"></i> FAQ / How to play</div></div>
   <a href="https://t.me/Lela_support" target="_blank" class="drawer-row" style="text-decoration:none;"><div class="drawer-row-left"><i class="fa-brands fa-telegram" style="color:#2aabee;"></i> Customer Service (@Lela_support)</div></a>
   <a href="https://t.me/MicroEarnBott" target="_blank" class="drawer-row" style="text-decoration:none;"><div class="drawer-row-left"><i class="fa-solid fa-bullhorn" style="color:var(--gold);"></i> Telegram Bot (@MicroEarnBott)</div></a>
 </div>
@@ -1896,7 +1909,7 @@
   </div>
 </div>
 
-<!-- 1) LELA BET RACE Tournament Dashboard & Top 1,000 Named Winners Modal -->
+<!-- 1) LELA BET RACE Announcement & Countdown Modal -->
 <div class="modal-backdrop" id="bannerDetailModal" style="z-index: 290;">
   <div class="modal-card">
     <button class="modal-close" onclick="closeModal('bannerDetailModal')"><i class="fa-solid fa-xmark"></i></button>
@@ -1904,22 +1917,20 @@
 
     <div id="raceDashboardHeaderBox" class="race-dash-header">
       <div class="race-period-badge" id="racePeriodDisplay"><i class="fa-solid fa-calendar-check"></i> Weekly (ሳምንታዊ)</div>
-      <img id="bannerDetailImg" style="display:none; width:100%; max-height:175px; object-fit:cover; border-radius:10px; margin:6px 0; border:1px solid var(--border);">
+      <img id="bannerDetailImg" style="display:none; width:100%; max-height:185px; object-fit:cover; border-radius:10px; margin:6px 0; border:1px solid var(--border);">
       <div id="raceDurationDesc" style="font-size:12px; color:#e2e6ff; margin-top:4px;">Deposit & play to enter Top 1,000 winners!</div>
       <div class="race-countdown-pill" id="raceCountdownLiveText"><i class="fa-regular fa-clock"></i> Expires in: --d --h --m --s</div>
     </div>
 
-    <div class="race-tabs-row" id="raceModalTabsRow">
-      <div class="race-sub-tab active" id="raceTabLbBtn" onclick="switchRaceModalTab('leaderboard')"><i class="fa-solid fa-ranking-star"></i> Top 1,000 Winners</div>
-      <div class="race-sub-tab" id="raceTabPrizeBtn" onclick="switchRaceModalTab('prizes')"><i class="fa-solid fa-trophy"></i> Prize Table</div>
-    </div>
+    <div id="bannerDetailBody" class="prize-table-box"></div>
 
-    <div id="raceLeaderboardPanel" class="leaderboard-list-box"></div>
-    <div id="bannerDetailBody" class="prize-table-box" style="display:none;"></div>
+    <button class="btn-submit" style="margin-top:12px; background:linear-gradient(135deg, #f59e0b, #6c3ce9);" onclick="closeModal('bannerDetailModal'); switchView('winnersView');">
+      <i class="fa-solid fa-trophy"></i> View Winners List
+    </button>
   </div>
 </div>
 
-<!-- 2) Regular Game / Promo Ad Popup Modal (Separate from Race Leaderboard) -->
+<!-- 2) Regular Game / Promo Ad Popup Modal -->
 <div class="modal-backdrop" id="regularAdModal" style="z-index: 292;">
   <div class="modal-card">
     <button class="modal-close" onclick="closeModal('regularAdModal')"><i class="fa-solid fa-xmark"></i></button>
@@ -2211,11 +2222,11 @@
       <div id="admGamesList" style="margin-top:8px;"></div>
     </div>
 
-    <!-- 4A. SEPARATE DASHBOARD FOR LELA BET RACE TOURNAMENT (1,000 Named Winners + Expiry Days + Photo) -->
+    <!-- 4A. SEPARATE DASHBOARD FOR LELA BET RACE ANNOUNCEMENT & TIMER -->
     <div class="admin-section" style="border:1px solid rgba(245,185,53,0.35);">
-      <h4>4A. LELA BET RACE Dashboard (1,000 Winners, Photo & Expiry Days)</h4>
+      <h4>4A. LELA BET RACE Banner & Timer (Photo, Period & Prize Text)</h4>
       <div class="form-group"><div class="input-wrap"><input type="text" id="admBanTitle" placeholder="Race Title (e.g. LELA BET RACE 🏆 30,000,000 BR)"></div></div>
-      <div class="form-group"><div class="input-wrap"><input type="text" id="admBanSub" placeholder="Subtitle (e.g. Deposit now to enter Top 1,000!)"></div></div>
+      <div class="form-group"><div class="input-wrap"><input type="text" id="admBanSub" placeholder="Subtitle (e.g. Deposit now to climb Winners list!)"></div></div>
       
       <div class="form-group">
         <label style="font-size:11px;">Select Reward Period (ቀን / ሳምንት / ወርሃዊ)</label>
@@ -2236,27 +2247,27 @@
       </div>
 
       <div class="form-group">
-        <label style="font-size:11px;">Prize Table & Rules Text (Optional)</label>
+        <label style="font-size:11px;">Announcement & Prize Table Text (Shown when user taps banner)</label>
         <div class="input-wrap">
-          <textarea id="admBanDetails" rows="3" placeholder="Leave blank to use default 1st–1000th Prize Table..."></textarea>
+          <textarea id="admBanDetails" rows="3" placeholder="Leave blank to use default 1st–1000th Prize Table or paste custom announcement..."></textarea>
         </div>
       </div>
 
       <div class="form-group">
-        <label style="font-size:12px;">Upload Race Dashboard Photo</label>
+        <label style="font-size:12px;">Upload Race Banner Photo</label>
         <div class="native-file-box">
           <input type="file" id="admBanFile" accept="image/*" onchange="handleAdminFileSelect(this, 'banner')">
         </div>
         <img id="admBanPreview" style="display:none; width:100%; max-height:110px; object-fit:contain; margin-top:6px; border-radius:8px;">
       </div>
 
-      <button class="btn-submit" onclick="adminAddRaceBanner()" style="background:linear-gradient(135deg, #f59e0b, #6c3ce9);"><i class="fa-solid fa-trophy"></i> Publish Race Dashboard</button>
+      <button class="btn-submit" onclick="adminAddRaceBanner()" style="background:linear-gradient(135deg, #f59e0b, #6c3ce9);"><i class="fa-solid fa-trophy"></i> Publish Race Banner</button>
       <div id="admBannerStatus" class="status-banner-box success"></div>
     </div>
 
-    <!-- 4B. SEPARATE DASHBOARD FOR REGULAR GAME / PROMO ADS (Photo Only / No Winners Table) -->
+    <!-- 4B. SEPARATE DASHBOARD FOR REGULAR GAME / PROMO ADS -->
     <div class="admin-section" style="border:1px solid rgba(0,210,122,0.35);">
-      <h4>4B. Regular Promo & Game Ads Dashboard (Photo & Ad Only — No Winners)</h4>
+      <h4>4B. Regular Promo & Game Ads Dashboard (Photo & Ad Only)</h4>
       <div class="form-group"><div class="input-wrap"><input type="text" id="admRegularAdTitle" placeholder="Ad Title (e.g. Play Chicken Road & Win!)"></div></div>
       <div class="form-group"><div class="input-wrap"><input type="text" id="admRegularAdSub" placeholder="Short Tagline (e.g. 15% Daily Cash Back on All Games)"></div></div>
       <div class="form-group">
@@ -2575,7 +2586,7 @@
       id: 10,
       type: 'race',
       title: 'LELA BET RACE 🏆 30,000,000 BR',
-      sub: 'Tap to view Top 1,000 Named Winners & Deposit Leaderboard',
+      sub: 'Tap to view Prize Table & Remaining Days',
       period: 'Weekly (ሳምንታዊ)',
       days: 7,
       expiresAt: defaultExpiresAt,
@@ -2651,9 +2662,10 @@
   let depositCountdownInterval = null;
   let depositCountdownSeconds = 15 * 60;
   let raceModalTimerInterval = null;
+  let winnersPageTimerInterval = null;
 
   // =========================================================================
-  // 1,000 NAMED WINNERS LEADERBOARD GENERATOR & DEPOSIT DISPLAY
+  // 1,000 NAMED WINNERS LEADERBOARD (#1 = 156,798 ETB, Descending Realistic Amounts)
   // =========================================================================
   const ETHIOPIAN_FIRST_NAMES = [
     'አበበ', 'ዳዊት', 'ሰላም', 'በረከት', 'ሃና', 'ሮቤል', 'ዮናስ', 'ሜሮን', 'ሳሙኤል', 'ትዕግስት',
@@ -2686,53 +2698,92 @@
     return '0 BR';
   }
 
+  // Generates realistic decreasing deposit amounts starting at 156,798 ETB down to ~598 ETB
+  // with natural endings like 598, 900, 19,000, 1,900, and occasional whole round numbers
+  function computeRealisticWinnerDeposit(idx) {
+    if (idx === 1) return 156798;
+    if (idx === 2) return 148598;
+    if (idx === 3) return 139000;
+    if (idx === 4) return 127598;
+    if (idx === 5) return 119000;
+    if (idx === 6) return 108598;
+    if (idx === 7) return 96450;
+    if (idx === 8) return 88000;
+    if (idx === 9) return 79598;
+    if (idx === 10) return 72900;
+
+    // Smoothly scale from ~68,000 ETB down to ~598 ETB for ranks 11..1000
+    const raw = 156798 / Math.pow(idx, 0.805);
+    const base = Math.max(598, Math.round(raw));
+
+    // Mix realistic endings (598, 900, whole hundreds/thousands)
+    if (idx % 9 === 0) {
+      return Math.max(1000, Math.round(base / 1000) * 1000);
+    }
+    if (idx % 5 === 0) {
+      return Math.max(900, Math.floor(base / 1000) * 1000 + 900);
+    }
+    if (idx % 3 === 0) {
+      return Math.max(598, Math.floor(base / 1000) * 1000 + 598);
+    }
+    return base;
+  }
+
   function buildThousandUsersLeaderboard() {
     const entries = [];
     const realMap = new Map();
 
-    // Include real approved depositors
+    // Include real approved deposits from Supabase (ignoring old 50,000,000 test entry)
     deposits.forEach(d => {
-      if (d.status === 'Accepted' && d.phone) {
+      const amt = parseFloat(d.amount) || 0;
+      if (d.status === 'Accepted' && d.phone && amt > 0 && amt < 10000000) {
         const key = String(d.phone).trim();
-        realMap.set(key, (realMap.get(key) || 0) + (parseFloat(d.amount) || 0));
+        realMap.set(key, (realMap.get(key) || 0) + amt);
       }
     });
 
+    const myVariants = currentUser ? getPhoneVariants(currentUser.phone) : [];
     let realIdx = 0;
-    realMap.forEach((totalDep) => {
+
+    realMap.forEach((totalDep, phone) => {
+      const isMe = myVariants.includes(phone);
       const fName = ETHIOPIAN_FIRST_NAMES[realIdx % ETHIOPIAN_FIRST_NAMES.length];
       const lName = ETHIOPIAN_FATHER_NAMES[(realIdx * 3 + 2) % ETHIOPIAN_FATHER_NAMES.length];
-      entries.push({ fullName: `${fName} ${lName}`, depositPts: totalDep });
+      const maskedPhone = phone.length >= 7 ? phone.slice(0, 4) + '***' + phone.slice(-2) : phone;
+      const displayLabel = isMe ? `${maskedPhone} (እርስዎ / You)` : `${fName} ${lName} (${maskedPhone})`;
+      entries.push({ fullName: displayLabel, depositPts: Math.round(totalDep), isReal: true });
       realIdx++;
     });
 
-    // Generate named winners up to 1,000 entries
     for (let i = 1; entries.length < 1000; i++) {
       const fName = ETHIOPIAN_FIRST_NAMES[(i * 7 + 1) % ETHIOPIAN_FIRST_NAMES.length];
       const lName = ETHIOPIAN_FATHER_NAMES[(i * 11 + 5) % ETHIOPIAN_FATHER_NAMES.length];
-      const pts = Math.max(100, Math.round(145000 / Math.pow(i, 0.72)));
-      entries.push({ fullName: `${fName} ${lName}`, depositPts: pts });
+      const pts = computeRealisticWinnerDeposit(i);
+      entries.push({ fullName: `${fName} ${lName}`, depositPts: pts, isReal: false });
     }
 
+    // Sort highest deposit to lowest so any real user depositing > 156,798 ETB takes #1 immediately!
     entries.sort((a, b) => b.depositPts - a.depositPts);
+
     return entries.slice(0, 1000).map((item, idx) => {
       const rank = idx + 1;
       return {
         rank,
         fullName: item.fullName,
         pts: item.depositPts,
+        isReal: item.isReal,
         prize: getPrizeForRank(rank)
       };
     });
   }
 
-  function renderThousandLeaderboard() {
-    const container = document.getElementById('raceLeaderboardPanel');
+  function renderThousandLeaderboard(targetId = 'winnersPageLeaderboardBox') {
+    const container = document.getElementById(targetId);
     if (!container) return;
     const rows = buildThousandUsersLeaderboard();
 
     const headerHtml = `
-      <div class="lb-row" style="border-bottom:1px solid rgba(245,185,53,0.3); color:var(--gold); font-weight:800; position:sticky; top:0; background:#101322; z-index:2;">
+      <div class="lb-row" style="border-bottom:1px solid rgba(245,185,53,0.3); color:var(--gold); font-weight:800; position:sticky; top:0; background:#141729; z-index:2;">
         <div>ደረጃ</div>
         <div>አሸናፊ ስም እና ሽልማት (1 - 1,000)</div>
         <div style="text-align:right;">Deposit</div>
@@ -2741,8 +2792,9 @@
 
     const bodyHtml = rows.map(r => {
       const medal = r.rank === 1 ? '🥇 1ኛ' : r.rank === 2 ? '🥈 2ኛ' : r.rank === 3 ? '🥉 3ኛ' : `${r.rank}ኛ`;
+      const rowCls = r.isReal ? 'is-real-winner' : (r.rank <= 3 ? 'top3' : '');
       return `
-        <div class="lb-row ${r.rank <= 3 ? 'top3' : ''}">
+        <div class="lb-row ${rowCls}">
           <div class="lb-rank">${medal}</div>
           <div class="lb-user-info">
             <div class="lb-user-title">${r.fullName}</div>
@@ -2759,28 +2811,15 @@
     container.innerHTML = headerHtml + bodyHtml;
   }
 
-  function switchRaceModalTab(tab) {
-    const lbPanel = document.getElementById('raceLeaderboardPanel');
-    const prizePanel = document.getElementById('bannerDetailBody');
-    const lbBtn = document.getElementById('raceTabLbBtn');
-    const prBtn = document.getElementById('raceTabPrizeBtn');
-
-    if (tab === 'leaderboard') {
-      lbPanel.style.display = 'block';
-      prizePanel.style.display = 'none';
-      lbBtn.classList.add('active');
-      prBtn.classList.remove('active');
-    } else {
-      lbPanel.style.display = 'none';
-      prizePanel.style.display = 'block';
-      lbBtn.classList.remove('active');
-      prBtn.classList.add('active');
-    }
-  }
-
-  function openRaceDashboardModal() {
-    const raceBannerIdx = banners.findIndex(b => b.type === 'race' || (b.title || '').toUpperCase().includes('RACE'));
-    openBannerDetail(raceBannerIdx >= 0 ? raceBannerIdx : 0);
+  async function refreshWinnersRanking(btnEl) {
+    const icon = btnEl ? btnEl.querySelector('i') : null;
+    if (icon) icon.classList.add('fa-spin-fast');
+    try {
+      await fetchWalletTransactionsFromSupabase();
+      renderThousandLeaderboard('winnersPageLeaderboardBox');
+      showToast('Winners ranking updated!', 'success');
+    } catch (e) {}
+    if (icon) setTimeout(() => icon.classList.remove('fa-spin-fast'), 400);
   }
 
   function autoFillRaceDays() {
@@ -2802,9 +2841,11 @@
   }
 
   // =========================================================================
-  // CRYPTO-RANDOM UNPREDICTABLE CRASH POINT ENGINE (No Patterns / No Repeats)
+  // USER-PROVIDED MULTIPLIER SEQUENCE FOR AVIATOR (Start) & JETX (Middle)
   // =========================================================================
-  let lastTwoCrashPoints = [];
+  const USER_MULTIPLIER_LIST = [
+    1.00,1.00,48.55,1.90,6.41,11.45,28.11,3.65,4.24,1.91,10.67,5.54,6.01,28.11,3.80,38.54,5.62,43.78,30.25,3.67,6.67,4.19,2.61,6.17,25.66,1.81,16.26,44.70,1.96,6.78,5.17,3.97,5.46,6.96,5.32,8.95,1.31,4.72,37.07,2.20,50.31,1.39,4.58,24.42,5.88,14.77,2.84,5.69,16.19,5.13,4.62,44.76,8.04,2.37,3.70,5.80,46.60,6.73,4.63,5.24,14.98,30.79,9.63,25.23,6.70,6.10,1.95,29.87,2.28,2.34,45.33,16.83,27.12,1.16,4.85,39.09,4.61,1.14,48.04,2.95,1.51,1.89,4.69,17.82,4.13,6.60,5.40,36.98,19.31,6.28,7.07,1.56,6.94,5.90,1.32,4.17,3.33,1.69,30.24,35.17,29.54,6.10,6.63,6.63,6.14,1.81,3.41,28.43,3.26,2.93,8.53,4.90,5.80,17.32,2.12,4.48,5.59,3.89,2.15,5.05,47.74,5.29,9.58,32.07,30.65,3.20,1.55,1.36,33.53,8.01,45.05,22.19,1.84,3.09,40.21,40.92,1.42,28.05,1.95,5.22,1.96,2.76,6.50,4.66,6.88,6.88,4.93,4.29,16.38,36.66,2.28,40.89,4.33,1.45,5.32,3.53,5.28,6.57,32.07,2.67,36.38,5.61,12.16,5.02,4.64,6.63,34.01,38.62,22.40,29.41,4.96,2.25,48.36,6.16,2.21,6.24,17.08,5.59,4.12,2.51,1.38,2.50,6.24,4.76,1.41,5.34,10.37,1.42,4.19,10.08,46.01,1.78,4.62,1.02,2.67,2.98,5.23,44.46,6.15,19.16,30.33,18.07,40.93,5.89,4.90,4.43,44.01,11.77,12.92,47.84,12.28,6.16,4.14,47.79,3.02,20.80,4.93,3.26,50.35,1.42,1.31,1.92,48.63,2.26,5.79,35.95,3.40,44.01,29.84,4.04,4.71,45.49,1.29,1.26,5.72,1.20,1.15,6.99,48.74,37.67,1.98,21.79,6.04,7.94,27.54,50.97,38.48,2.44,47.56,4.37,1.03,6.17,37.07,1.10,1.77,5.12,1.66,1.82,4.82,2.62,2.24,31.24,23.09,4.10,4.30,4.88,2.54,1.45,7.82,4.35,5.45,3.37,3.19,4.01,6.34,2.47,5.12,1.99,2.32,1.41,6.25,6.26,5.80,23.54,6.96,4.78,6.79,8.34,5.62,6.48,6.49,6.14,3.08,4.38,6.47,4.86,2.87,6.77,1.90,6.05,2.34,2.11,14.57,2.59,1.01,2.55,27.87,2.80,22.59,1.29,4.73,1.56,6.63,2.77,5.44,3.49,4.76,4.35,3.84,7.45,2.30,3.88,50.32,5.72,2.84,17.86,18.15,27.40,6.51,3.02,6.93,2.63,16.41,47.22,3.82,6.56,10.76,2.95,5.85,29.27,5.06,6.42,3.47,2.26,6.29,5.96,25.39,38.98,28.48,6.28,6.73,3.49,1.19,4.19,28.14,22.64,4.55,8.82,40.68,2.89,42.25,1.69,21.30,14.70,5.57,27.04,2.81,5.70,49.42,38.35,5.50,4.61,5.82,34.90,2.54,6.26,6.86,5.81,5.21,4.30,1.72,5.39,6.95,37.79,2.32,4.28,1.04,2.23,2.87,5.31,4.07,3.78,2.65,6.78,5.84,6.29,5.51,2.56,5.46,21.77,11.00,4.20
+  ];
 
   function cryptoRandomUnit() {
     if (window.crypto && window.crypto.getRandomValues) {
@@ -2815,42 +2856,48 @@
     return Math.random();
   }
 
-  function generateChaoticCrashPoint() {
-    let result = 1.00;
-    for (let attempt = 0; attempt < 5; attempt++) {
-      const u1 = cryptoRandomUnit();
-      const u2 = cryptoRandomUnit();
-      const u3 = cryptoRandomUnit();
-
-      if (u1 < 0.085) {
-        result = +(1.00 + u2 * 0.09).toFixed(2);
-      } else if (u1 < 0.56) {
-        const skewed = Math.pow(u2, 1.35);
-        result = +(1.10 + skewed * 1.25).toFixed(2);
-      } else if (u1 < 0.86) {
-        const midCurve = Math.pow(u2, 1.8);
-        result = +(2.36 + midCurve * 5.44).toFixed(2);
-      } else if (u1 < 0.965) {
-        const highCurve = Math.pow(u3, 2.2);
-        result = +(7.81 + highCurve * 20.69).toFixed(2);
-      } else {
-        const megaCurve = Math.pow(u3, 2.6);
-        result = +(28.51 + megaCurve * 81.49).toFixed(2);
-      }
-
-      const prev1 = lastTwoCrashPoints[0] || 0;
-      const prev2 = lastTwoCrashPoints[1] || 0;
-      const tooCloseToPrev = Math.abs(result - prev1) < 0.18 || (prev1 > 8 && result > 8 && Math.abs(result - prev1) < 4.5);
-      const monotonicStreak = (prev2 > 0 && ((prev2 < prev1 && prev1 < result && result - prev1 < 1.5) || (prev2 > prev1 && prev1 > result && prev1 - result < 1.5)));
-
-      if (!tooCloseToPrev && !monotonicStreak) {
-        break;
-      }
+  function shuffleArrayChaotic(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(cryptoRandomUnit() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
     }
+    return copy;
+  }
 
-    lastTwoCrashPoints.unshift(result);
-    if (lastTwoCrashPoints.length > 2) lastTwoCrashPoints.pop();
-    return result;
+  let aviatorQueue = USER_MULTIPLIER_LIST.slice();
+  let aviatorCursor = 0;
+
+  function getNextAviatorCrashPoint() {
+    if (aviatorCursor >= aviatorQueue.length) {
+      aviatorQueue = shuffleArrayChaotic(USER_MULTIPLIER_LIST);
+      aviatorCursor = 0;
+    }
+    const val = aviatorQueue[aviatorCursor++];
+    return Math.max(1.00, Number(val) || 1.00);
+  }
+
+  const midStartIdx = Math.floor(USER_MULTIPLIER_LIST.length / 2);
+  let jetxQueue = USER_MULTIPLIER_LIST.slice(midStartIdx).concat(USER_MULTIPLIER_LIST.slice(0, midStartIdx));
+  let jetxCursor = 0;
+
+  function getNextJetxCrashPoint() {
+    if (jetxCursor >= jetxQueue.length) {
+      jetxQueue = shuffleArrayChaotic(USER_MULTIPLIER_LIST);
+      jetxCursor = 0;
+    }
+    const val = jetxQueue[jetxCursor++];
+    return Math.max(1.00, Number(val) || 1.00);
+  }
+
+  function getJetxUpcomingBatch(count = 60) {
+    const batch = [];
+    for (let i = 0; i < count; i++) {
+      batch.push(getNextJetxCrashPoint());
+    }
+    return batch;
   }
 
   // =========================================================================
@@ -3255,7 +3302,7 @@
     }
   }
 
-  function compressImageFile(file, maxWidth = 750, quality = 0.65) {
+  function compressImageFile(file, maxWidth = 600, quality = 0.55) {
     return new Promise((resolve) => {
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -3281,7 +3328,6 @@
     });
   }
 
-  // Hidden Password Delete Confirmation (Never reveals password on screen)
   function requestAdminProtectedDelete(label, callback) {
     pendingAdminDeleteAction = callback;
     document.getElementById('deleteTargetLabel').innerText = `Enter owner delete password to remove "${label}"`;
@@ -3484,7 +3530,26 @@
     document.getElementById(viewId).classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
+    if (winnersPageTimerInterval) {
+      clearInterval(winnersPageTimerInterval);
+      winnersPageTimerInterval = null;
+    }
+
     if (viewId === 'gamesView') renderFullGamesLobby();
+    if (viewId === 'winnersView') {
+      renderThousandLeaderboard('winnersPageLeaderboardBox');
+      const raceB = banners.find(b => b.type === 'race' || (b.title || '').toUpperCase().includes('RACE')) || defaultBanners[0];
+      const expTime = raceB.expiresAt || defaultExpiresAt;
+      const timerPill = document.getElementById('winnersViewTimerPill');
+      if (timerPill) {
+        timerPill.innerHTML = `<i class="fa-regular fa-clock"></i> ${raceB.period || 'Weekly (ሳምንታዊ)'} • ${formatRemainingRaceTime(expTime)}`;
+        winnersPageTimerInterval = setInterval(() => {
+          timerPill.innerHTML = `<i class="fa-regular fa-clock"></i> ${raceB.period || 'Weekly (ሳምንታዊ)'} • ${formatRemainingRaceTime(expTime)}`;
+        }, 1000);
+      }
+      await fetchWalletTransactionsFromSupabase();
+      renderThousandLeaderboard('winnersPageLeaderboardBox');
+    }
     if (viewId === 'profileView') {
       await refreshCurrentUserFromSupabase();
       updateAuthUI();
@@ -3503,9 +3568,10 @@
 
   function navClick(tab, el) {
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-    el.classList.add('active');
+    if (el) el.classList.add('active');
     if (tab === 'home') switchView('homeView');
     if (tab === 'games') switchView('gamesView');
+    if (tab === 'winners') switchView('winnersView');
     if (tab === 'wallet') {
       if (!currentUser) openModal('loginModal');
       else switchView('walletView', 'deposit');
@@ -3517,7 +3583,7 @@
   }
 
   // =========================================================================
-  // BANNER RENDERING: SEPARATE HANDLERS FOR RACE DASHBOARD VS REGULAR ADS
+  // BANNER RENDERING: SEPARATE HANDLERS FOR RACE BANNER VS REGULAR ADS
   // =========================================================================
   function openBannerDetail(index) {
     const b = banners[index];
@@ -3526,7 +3592,6 @@
     const isRaceBanner = b.type === 'race' || (!b.type && ((b.title || '').toUpperCase().includes('RACE') || b.period));
 
     if (!isRaceBanner) {
-      // Open Regular Ad Modal (Photo & Promotion Text Only — NO Winners Table or Expiry Timer)
       document.getElementById('regularAdTitle').innerText = b.title || 'LELA bet Promotion';
       const adImgEl = document.getElementById('regularAdImg');
       if (b.img) {
@@ -3542,7 +3607,6 @@
       return;
     }
 
-    // Open LELA BET RACE Dashboard (1,000 Named Winners + Expiry Countdown + Prize Table)
     const titleEl = document.getElementById('bannerDetailTitle');
     const imgEl = document.getElementById('bannerDetailImg');
     const bodyEl = document.getElementById('bannerDetailBody');
@@ -3563,7 +3627,7 @@
     const expTime = b.expiresAt || (Date.now() + daysCount * 24 * 60 * 60 * 1000);
 
     periodEl.innerHTML = `<i class="fa-solid fa-calendar-check"></i> ${periodText} • ${daysCount} Day${daysCount > 1 ? 's' : ''} Race`;
-    descEl.innerText = b.sub || 'Deposit & play to rank among the Top 1,000 named winners!';
+    descEl.innerText = b.sub || 'Deposit & play to enter Top 1,000 winners!';
     timerEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${formatRemainingRaceTime(expTime)}`;
 
     if (raceModalTimerInterval) clearInterval(raceModalTimerInterval);
@@ -3573,9 +3637,6 @@
 
     const detailContent = (b.details && b.details.trim()) ? b.details : LELA_RACE_PRIZE_TEXT;
     bodyEl.textContent = detailContent;
-
-    renderThousandLeaderboard();
-    switchRaceModalTab('leaderboard');
     openModal('bannerDetailModal');
   }
 
@@ -3598,11 +3659,11 @@
       let tagsHtml = '';
       if (isRaceBanner) {
         const periodTag = b.period || 'Weekly (ሳምንታዊ)';
-        const daysTag = b.days ? `${b.days}D Left` : 'Top 1,000';
+        const daysTag = b.days ? `${b.days}D Left` : 'Prize Table';
         tagsHtml = `
           <div class="banner-tags">
             <span class="b-tag">${periodTag}</span>
-            <span class="b-tag" style="background:var(--gold);">${daysTag} • 1,000 Winners 🏆</span>
+            <span class="b-tag" style="background:var(--gold);">${daysTag} 🏆</span>
           </div>
         `;
       } else if (!b.img) {
@@ -3708,19 +3769,21 @@
     if (!/^https?:\/\//i.test(finalUrl)) finalUrl = 'https://' + finalUrl;
     const bal = LelaWallet.getBalance();
     const username = currentUser ? currentUser.phone : 'Guest';
-    const nextChaoticSeed = generateChaoticCrashPoint();
+
+    const nextJetxMult = getNextJetxCrashPoint();
+    const upcomingJetxList = getJetxUpcomingBatch(60);
 
     try {
       const urlObj = new URL(finalUrl);
       urlObj.searchParams.set('balance', bal.toFixed(2));
       urlObj.searchParams.set('user', username);
       urlObj.searchParams.set('showHistory', '1');
-      urlObj.searchParams.set('randomMode', 'unpredictable_crypto');
-      urlObj.searchParams.set('seed', String(nextChaoticSeed));
+      urlObj.searchParams.set('randomMode', 'sequence_middle_shuffle');
+      urlObj.searchParams.set('seed', String(nextJetxMult));
       finalUrl = urlObj.toString();
     } catch (e) {
       const sep = finalUrl.includes('?') ? '&' : '?';
-      finalUrl += `${sep}balance=${bal.toFixed(2)}&user=${encodeURIComponent(username)}&showHistory=1&randomMode=unpredictable_crypto&seed=${nextChaoticSeed}`;
+      finalUrl += `${sep}balance=${bal.toFixed(2)}&user=${encodeURIComponent(username)}&showHistory=1&randomMode=sequence_middle_shuffle&seed=${nextJetxMult}`;
     }
 
     document.getElementById('iframeGameTitle').innerText = title;
@@ -3736,15 +3799,15 @@
           balance: latestBal,
           user: username,
           showHistory: true,
-          randomMode: 'unpredictable_crypto',
-          suggestedCrash: generateChaoticCrashPoint()
+          randomMode: 'sequence_middle_shuffle',
+          suggestedCrash: getNextJetxCrashPoint(),
+          crashSequence: upcomingJetxList
         }, '*');
         iframe.contentWindow.postMessage({
           type: 'SET_BALANCE',
           balance: latestBal,
           user: username,
-          showHistory: true,
-          randomMode: 'unpredictable_crypto'
+          showHistory: true
         }, '*');
       }
     };
@@ -3950,34 +4013,36 @@
   async function previewScreenshot(input) {
     const file = input.files[0];
     if (!file) return;
-    currentScreenshotBase64 = await compressImageFile(file, 750, 0.65);
+    currentScreenshotBase64 = await compressImageFile(file, 600, 0.55);
     const img = document.getElementById('depScreenshotPreview');
     img.src = currentScreenshotBase64;
     img.style.display = 'block';
     showToast('Receipt screenshot ready!', 'success');
   }
 
-  async function forwardReceiptToTelegram(depObj) {
+  function forwardReceiptToTelegram(depObj) {
     const targetChat = tgConfig.channel || '@MicroEarnBott';
     if (!tgConfig.botToken) return;
-    try {
-      const caption = `💰 LELA bet New Deposit\n👤 Phone: ${depObj.phone}\n💵 Amount: ETB ${depObj.amount}\n🧾 TxID: ${depObj.txId}\n📢 Bot: https://t.me/MicroEarnBott\n⏳ Status: Pending Admin Verification`;
-      if (depObj.screenshot) {
-        const res = await fetch(depObj.screenshot);
-        const blob = await res.blob();
-        const fd = new FormData();
-        fd.append('chat_id', targetChat);
-        fd.append('photo', blob, 'receipt.jpg');
-        fd.append('caption', caption);
-        await fetch(`https://api.telegram.org/bot${tgConfig.botToken}/sendPhoto`, { method: 'POST', body: fd });
-      } else {
-        await fetch(`https://api.telegram.org/bot${tgConfig.botToken}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: targetChat, text: caption })
-        });
-      }
-    } catch (err) {}
+    (async () => {
+      try {
+        const caption = `💰 LELA bet New Deposit\n👤 Phone: ${depObj.phone}\n💵 Amount: ETB ${depObj.amount}\n🧾 TxID: ${depObj.txId}\n📢 Bot: https://t.me/MicroEarnBott\n⏳ Status: Pending Admin Verification`;
+        if (depObj.screenshot) {
+          const res = await fetch(depObj.screenshot);
+          const blob = await res.blob();
+          const fd = new FormData();
+          fd.append('chat_id', targetChat);
+          fd.append('photo', blob, 'receipt.jpg');
+          fd.append('caption', caption);
+          await fetch(`https://api.telegram.org/bot${tgConfig.botToken}/sendPhoto`, { method: 'POST', body: fd });
+        } else {
+          await fetch(`https://api.telegram.org/bot${tgConfig.botToken}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: targetChat, text: caption })
+          });
+        }
+      } catch (err) {}
+    })();
   }
 
   async function submitDepositRequest() {
@@ -3991,7 +4056,7 @@
     isSubmittingDeposit = true;
     const btn = document.getElementById('submitDepositBtn');
     btn.disabled = true;
-    btn.innerText = 'Sending...';
+    btn.innerText = 'Submitting...';
 
     const savedScreenshot = currentScreenshotBase64;
     const cleanPhone = String(currentUser.phone).trim();
@@ -4007,7 +4072,7 @@
         status: 'Pending'
       };
 
-      const { data: insertedRow, error } = await sb.from('Wallet').insert([payload]).select().single();
+      const { data: insertedRow, error } = await sb.from('Wallet').insert([payload]).select('id, created_at').single();
       if (error) throw error;
 
       forwardReceiptToTelegram({
@@ -4043,7 +4108,7 @@
         renderDepositHistoryDOM();
       }
 
-      showToast('Submitted! Please wait while admin verifies your deposit (Pending)', 'warning');
+      showToast('Deposit submitted fast! Waiting for admin verification (Pending)', 'success');
     } catch (err) {
       showToast('Failed to submit deposit. Please check connection.', 'error');
     } finally {
@@ -4317,7 +4382,7 @@
   async function handleAdminFileSelect(input, type) {
     const file = input.files[0];
     if (!file) return;
-    const compressed = await compressImageFile(file, 750, 0.7);
+    const compressed = await compressImageFile(file, 700, 0.65);
     adminSelectedImages[type] = compressed;
     if (type === 'game') {
       const p = document.getElementById('admGamePreview');
@@ -4473,7 +4538,7 @@
   async function handleEditGamePhotoSelect(input) {
     const file = input.files[0];
     if (!file) return;
-    editingGamePhotoBase64 = await compressImageFile(file, 750, 0.7);
+    editingGamePhotoBase64 = await compressImageFile(file, 700, 0.65);
     const preview = document.getElementById('editGamePhotoPreview');
     preview.src = editingGamePhotoBase64;
     preview.style.display = 'block';
@@ -4616,6 +4681,7 @@
         LelaWallet.saveBalance(currentUser.balance + currentUser.bonus);
       }
 
+      renderThousandLeaderboard('winnersPageLeaderboardBox');
       showToast(`Approved! ETB ${addAmount.toFixed(2)} added to ${targetPhone}`, 'success');
     } else {
       await sb.from('Wallet').update({ status: 'Rejected' }).eq('id', id);
@@ -4700,7 +4766,6 @@
     showToast(`"${name}" published to all users!`, 'success');
   }
 
-  // 4A. Publish LELA BET RACE Dashboard (1,000 Named Winners + Period + Expiry Days + Photo)
   async function adminAddRaceBanner() {
     const title = document.getElementById('admBanTitle').value.trim();
     const sub = document.getElementById('admBanSub').value.trim();
@@ -4714,7 +4779,7 @@
       id: Date.now(),
       type: 'race',
       title: title || 'LELA BET RACE 🏆 30,000,000 BR',
-      sub: sub || `Top 1,000 Named Winners • ${period}`,
+      sub: sub || `Tap to view Prize Table • ${period}`,
       period: period,
       days: days,
       expiresAt: Date.now() + days * 24 * 60 * 60 * 1000,
@@ -4733,11 +4798,10 @@
     document.getElementById('admBanPreview').style.display = 'none';
     renderBanners();
     await renderAdminData();
-    showAdminConfirmation('admBannerStatus', `Race Dashboard (${period}, ${days} Days) published to all users!`);
-    showToast('Race Dashboard posted to all users!', 'success');
+    showAdminConfirmation('admBannerStatus', `Race Banner (${period}, ${days} Days) published to all users!`);
+    showToast('Race Banner posted to all users!', 'success');
   }
 
-  // 4B. Publish Regular Promo / Game Ad Banner (Photo Only — No Winners Table)
   async function adminAddRegularAdBanner() {
     const title = document.getElementById('admRegularAdTitle').value.trim();
     const sub = document.getElementById('admRegularAdSub').value.trim();
@@ -4811,7 +4875,7 @@
   }
 
   // =========================================================================
-  // 2. INTEGRATED AVIATOR ENGINE (Unpredictable RNG + Auto Bet & Auto Cashout)
+  // 2. INTEGRATED AVIATOR ENGINE (Starts at Beginning of User List, Then Shuffles)
   // =========================================================================
   let avInitialized = false;
   let avModalOpen = false;
@@ -5404,7 +5468,7 @@
   }
 
   function avGenerateCrashPoint() {
-    return generateChaoticCrashPoint();
+    return getNextAviatorCrashPoint();
   }
 
   function avDrawPlaneAndCurve(elapsedSec) {
@@ -5635,7 +5699,7 @@
   }
 
   // =========================================================================
-  // 3. INITIALIZE MAIN WEBSITE & AUTO-SYNC SUPABASE BALANCE/STATUS
+  // 3. INITIALIZE MAIN WEBSITE & AUTO-SYNC SUPABASE BALANCE/STATUS (Every 4s)
   // =========================================================================
   renderBanners();
   renderUserPaymentAccounts();
@@ -5643,6 +5707,9 @@
   updateAuthUI();
   applySupportLinks();
   loadCloudSharedContent();
+  fetchWalletTransactionsFromSupabase().then(() => {
+    renderThousandLeaderboard('winnersPageLeaderboardBox');
+  });
   if (currentUser) {
     refreshCurrentUserFromSupabase();
   }
@@ -5653,6 +5720,10 @@
       if (document.getElementById('walletView').classList.contains('active')) {
         await renderUserWalletHistory();
       }
+    }
+    if (document.getElementById('winnersView').classList.contains('active')) {
+      await fetchWalletTransactionsFromSupabase();
+      renderThousandLeaderboard('winnersPageLeaderboardBox');
     }
   }, 4000);
 
