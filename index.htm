@@ -1265,8 +1265,8 @@
   <div class="top-promo-left">
     <i class="fa-solid fa-gift top-promo-icon"></i>
     <div class="top-promo-text">
-      <h4>Have a Promo Code or Shamo Bonus?</h4>
-      <p>Tap here to claim your Promo Code instantly!</p>
+      <h4>Have a Promo Code or 100% Deposit Bonus?</h4>
+      <p>Deposit 1,000+ ETB for 100% Bonus or Claim Promo Code!</p>
     </div>
   </div>
   <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:12px;"></i>
@@ -1633,7 +1633,7 @@
       <div class="w-box bonus-box"><div class="w-box-title">• Bonus (All Games)</div><div class="w-box-val" id="profBonBal">ETB 0.00</div></div>
     </div>
     <p style="font-size:11px; color:var(--text-muted); line-height:1.4;">
-      Deposit via Telebirr / CBE / Bank or claim Promo Codes to play all games (Aviator, Chicken Road, JetX & Fast Keno).
+      Deposit 1,000+ ETB to automatically receive a 100% Bonus upon admin approval—usable on all games!
     </p>
   </div>
 
@@ -1662,7 +1662,7 @@
     <div class="prof-menu-item" onclick="switchView('walletView', 'deposit')">
       <div class="prof-menu-left">
         <div class="prof-menu-icon"><i class="fa-solid fa-arrow-up-from-bracket"></i></div>
-        <div class="prof-menu-text"><h4>Deposit</h4><p>Add funds to your wallet (Min 100 ETB)</p></div>
+        <div class="prof-menu-text"><h4>Deposit</h4><p>Add funds (Min 100 ETB • 1,000+ ETB = 100% Bonus)</p></div>
       </div>
       <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
     </div>
@@ -1731,7 +1731,7 @@
     </div>
 
     <div class="form-group">
-      <label>DEPOSIT AMOUNT (ETB) — Min 100 ETB</label>
+      <label>DEPOSIT AMOUNT (ETB) — Min 100 ETB <span style="color:var(--gold); font-weight:800;">(1,000+ ETB = 100% Bonus)</span></label>
       <div class="input-wrap">
         <span style="color:var(--text-muted); font-weight:800; margin-right:8px;">ETB</span>
         <input type="number" id="depAmountInput" placeholder="Enter amount (min 100)" min="100" oninput="startDepositCountdown()">
@@ -1740,9 +1740,9 @@
         <div class="amt-chip" onclick="setDepAmt(100)">100</div>
         <div class="amt-chip" onclick="setDepAmt(250)">250</div>
         <div class="amt-chip" onclick="setDepAmt(500)">500</div>
-        <div class="amt-chip" onclick="setDepAmt(1000)">1,000</div>
-        <div class="amt-chip" onclick="setDepAmt(2500)">2,500</div>
-        <div class="amt-chip" onclick="setDepAmt(5000)">5,000</div>
+        <div class="amt-chip" onclick="setDepAmt(1000)">1,000 (+100%)</div>
+        <div class="amt-chip" onclick="setDepAmt(2500)">2,500 (+100%)</div>
+        <div class="amt-chip" onclick="setDepAmt(5000)">5,000 (+100%)</div>
       </div>
     </div>
 
@@ -1871,7 +1871,7 @@
   <div class="drawer-row" onclick="toggleDrawer(); switchView('winnersView')"><div class="drawer-row-left"><i class="fa-solid fa-trophy" style="color:var(--gold);"></i> Winners (Top 1,000)</div></div>
   <div class="drawer-row" onclick="toggleDrawer(); openPromoCodeModal()"><div class="drawer-row-left"><i class="fa-solid fa-gift" style="color:var(--gold);"></i> Claim Promo Code</div></div>
   <div class="drawer-row" onclick="toggleDrawer(); openNotifModal()"><div class="drawer-row-left"><i class="fa-solid fa-bolt" style="color:var(--green);"></i> Shamo & Notifications</div></div>
-  <div class="drawer-row" onclick="toggleDrawer(); openInfoModal('FAQ & How to Play', '1. Register an account 2. Deposit via Telebirr / CBE / Bank (Min 100 ETB) to climb the Top 1,000 Winners Leaderboard 3. Claim Promo Codes & join live Shamo drops!')"><div class="drawer-row-left"><i class="fa-regular fa-circle-question"></i> FAQ / How to play</div></div>
+  <div class="drawer-row" onclick="toggleDrawer(); openInfoModal('FAQ & How to Play', '1. Register an account 2. Deposit via Telebirr / CBE / Bank (Min 100 ETB — Deposit 1,000+ ETB for automatic 100% Bonus upon approval!) 3. Claim Promo Codes & join live Shamo drops!')"><div class="drawer-row-left"><i class="fa-regular fa-circle-question"></i> FAQ / How to play</div></div>
   <a href="https://t.me/Lela_support" target="_blank" class="drawer-row" style="text-decoration:none;"><div class="drawer-row-left"><i class="fa-brands fa-telegram" style="color:#2aabee;"></i> Customer Service (@Lela_support)</div></a>
   <a href="https://t.me/Lela_bot" target="_blank" class="drawer-row" style="text-decoration:none;"><div class="drawer-row-left"><i class="fa-solid fa-bullhorn" style="color:var(--gold);"></i> Telegram Bot (@Lela_bot)</div></a>
 </div>
@@ -2116,6 +2116,7 @@
   <div class="modal-card">
     <button class="modal-close" onclick="closeModal('promoModal')"><i class="fa-solid fa-xmark"></i></button>
     <h3 style="color:var(--gold); margin-bottom:10px;">Bonuses & Promotions</h3>
+    <div class="admin-section"><h4>🎁 100% Deposit Bonus (1,000+ ETB)</h4><p style="font-size:12px;">Deposit 1,000 ETB or more and automatically receive a 100% Bonus once your deposit is accepted by the admin!</p></div>
     <div class="admin-section"><h4>🎟️ Promo Codes & Shamo</h4><p style="font-size:12px;">Claim active Promo Codes and participate in live Shamo drops in the Notifications tab!</p></div>
   </div>
 </div>
@@ -2195,7 +2196,7 @@
     </div>
 
     <div class="admin-section">
-      <h4>1. Deposit Requests (All Registered Users)</h4>
+      <h4>1. Deposit Requests (1,000+ ETB Gets 100% Bonus on Accept)</h4>
       <div id="admDepositsList" style="font-size:12px; color:var(--text-muted);">Loading requests...</div>
     </div>
 
@@ -2605,9 +2606,9 @@
     {
       id: 1,
       type: 'ad',
-      title: 'Chicken Road & Aviator Cash Back 15%!',
-      sub: 'Play Chicken Road, Aviator & JetX now and get 15% Cash Back',
-      details: 'Play Chicken Road, Aviator, JetX, and Fast Keno daily and enjoy 15% instant cash back on your games!',
+      title: '100% Deposit Bonus on 1,000+ ETB!',
+      sub: 'Deposit 1,000 ETB or more and get 100% instant bonus upon approval',
+      details: 'Every deposit of 1,000 ETB or more automatically receives a 100% Bonus once verified and accepted by the admin!',
       img: ''
     },
     {
@@ -4120,7 +4121,8 @@
     if (!tgConfig.botToken) return;
     (async () => {
       try {
-        const caption = `💰 LELA bet New Deposit\n👤 Phone: ${depObj.phone}\n💵 Amount: ETB ${depObj.amount}\n🧾 TxID: ${depObj.txId}\n📢 Bot: https://t.me/Lela_bot\n⏳ Status: Pending Admin Verification`;
+        const bonusNote = depObj.amount >= 1000 ? `\n🎁 Eligible for 100% Bonus (+ETB ${depObj.amount}) on Accept` : '';
+        const caption = `💰 LELA bet New Deposit\n👤 Phone: ${depObj.phone}\n💵 Amount: ETB ${depObj.amount}${bonusNote}\n🧾 TxID: ${depObj.txId}\n📢 Bot: https://t.me/Lela_bot\n⏳ Status: Pending Admin Verification`;
         if (depObj.screenshot) {
           const res = await fetch(depObj.screenshot);
           const blob = await res.blob();
@@ -4224,7 +4226,7 @@
 
     const mainBal = Math.max(0, parseFloat(currentUser.balance) || 0);
     if (mainBal < amount) {
-      return showToast('Insufficient withdrawable balance!', 'error');
+      return showToast('Insufficient withdrawable balance! Bonus funds are for playing games.', 'error');
     }
 
     const newMain = parseFloat((mainBal - amount).toFixed(2));
@@ -4271,8 +4273,9 @@
       const latest = myDeps[0];
       statusBox.style.display = 'block';
       if (latest.status === 'Accepted') {
+        const bonusEarned = latest.amount >= 1000 ? ` + ETB ${latest.amount} (100% Bonus)` : '';
         statusBox.className = 'status-banner-box success';
-        statusBox.innerHTML = `<i class="fa-solid fa-circle-check" style="font-size:18px;"></i><br>Approved! — ETB ${latest.amount} has been added to your balance.`;
+        statusBox.innerHTML = `<i class="fa-solid fa-circle-check" style="font-size:18px;"></i><br>Approved! — ETB ${latest.amount}${bonusEarned} has been added to your balance.`;
       } else if (latest.status === 'Rejected') {
         statusBox.className = 'status-banner-box error';
         statusBox.innerHTML = `<i class="fa-solid fa-circle-xmark" style="font-size:18px;"></i><br>Rejected! — Please check your payment details and submit a valid screenshot again.`;
@@ -4287,7 +4290,7 @@
           let statusLabel = '⏳ Pending (Waiting for admin verification)';
           let statusColor = 'var(--gold)';
           if (d.status === 'Accepted') {
-            statusLabel = '✅ Approved!';
+            statusLabel = d.amount >= 1000 ? `✅ Approved! (+100% Bonus: ETB ${d.amount})` : '✅ Approved!';
             statusColor = 'var(--green)';
           } else if (d.status === 'Rejected') {
             statusLabel = '❌ Rejected! Please submit a valid screenshot again.';
@@ -4343,7 +4346,7 @@
       : 'No withdrawals yet';
 
     const allTx = [
-      ...myDeps.map(d => `Deposit ETB ${d.amount} - ${d.status === 'Accepted' ? 'Approved' : d.status}`),
+      ...myDeps.map(d => `Deposit ETB ${d.amount}${d.status === 'Accepted' && d.amount >= 1000 ? ' (+100% Bonus)' : ''} - ${d.status === 'Accepted' ? 'Approved' : d.status}`),
       ...myWds.map(w => `Withdraw ETB ${w.amount} - ${w.status === 'Accepted' ? 'Approved' : w.status}`)
     ];
     document.getElementById('txListBody').innerHTML = allTx.length
@@ -4525,24 +4528,30 @@
       </div>
     `).join('') : 'No bank accounts added yet';
 
-    document.getElementById('admDepositsList').innerHTML = deposits.length ? deposits.map(d => `
-      <div class="admin-list-item" style="flex-direction:column; align-items:flex-start;">
-        <div style="width:100%; display:flex; justify-content:space-between;">
-          <span><strong>${d.phone}</strong> • <strong style="color:var(--gold);">ETB ${d.amount}</strong></span>
-          <span style="color:${d.status==='Accepted'?'var(--green)':d.status==='Rejected'?'var(--red)':'var(--gold)'}; font-weight:800;">${d.status}</span>
+    document.getElementById('admDepositsList').innerHTML = deposits.length ? deposits.map(d => {
+      const bonusTag = d.amount >= 1000
+        ? `<span style="display:inline-block; background:rgba(0,210,122,0.16); color:var(--green); border:1px solid rgba(0,210,122,0.4); font-size:10.5px; font-weight:800; padding:2px 6px; border-radius:5px; margin-top:3px;">🎁 +100% Bonus (+ETB ${d.amount}) on Accept</span>`
+        : '';
+      return `
+        <div class="admin-list-item" style="flex-direction:column; align-items:flex-start;">
+          <div style="width:100%; display:flex; justify-content:space-between;">
+            <span><strong>${d.phone}</strong> • <strong style="color:var(--gold);">ETB ${d.amount}</strong></span>
+            <span style="color:${d.status==='Accepted'?'var(--green)':d.status==='Rejected'?'var(--red)':'var(--gold)'}; font-weight:800;">${d.status}</span>
+          </div>
+          ${bonusTag}
+          <span style="font-size:11px; color:var(--text-muted);">ID: ${d.txId}</span>
+          <a href="https://t.me/Lela_bot" target="_blank" style="font-size:11px; color:#2aabee; text-decoration:none; margin-top:2px;">
+            <i class="fa-brands fa-telegram"></i> Bot: https://t.me/Lela_bot
+          </a>
+          ${d.screenshot ? `<img src="${d.screenshot}" style="width:100%; max-height:170px; object-fit:contain; border-radius:8px; margin:6px 0; border:1px solid var(--border);">` : '<span style="color:var(--text-muted); font-size:11px;">No screenshot attached</span>'}
+          <div style="display:flex; gap:6px; width:100%; margin-top:4px;">
+            ${d.status === 'Pending' ? `<button class="btn-approve" style="flex:1;" onclick="adminHandleDeposit(${d.id}, 'Accepted')">Accept</button>` : ''}
+            ${d.status === 'Pending' ? `<button class="btn-del" style="flex:1; background:var(--gold); color:#08120e;" onclick="adminHandleDeposit(${d.id}, 'Rejected')">Reject</button>` : ''}
+            <button class="btn-del" style="flex:1;" onclick="adminDeleteDepositById(${d.id})"><i class="fa-solid fa-trash"></i> Delete</button>
+          </div>
         </div>
-        <span style="font-size:11px; color:var(--text-muted);">ID: ${d.txId}</span>
-        <a href="https://t.me/Lela_bot" target="_blank" style="font-size:11px; color:#2aabee; text-decoration:none; margin-top:2px;">
-          <i class="fa-brands fa-telegram"></i> Bot: https://t.me/Lela_bot
-        </a>
-        ${d.screenshot ? `<img src="${d.screenshot}" style="width:100%; max-height:170px; object-fit:contain; border-radius:8px; margin:6px 0; border:1px solid var(--border);">` : '<span style="color:var(--text-muted); font-size:11px;">No screenshot attached</span>'}
-        <div style="display:flex; gap:6px; width:100%; margin-top:4px;">
-          ${d.status === 'Pending' ? `<button class="btn-approve" style="flex:1;" onclick="adminHandleDeposit(${d.id}, 'Accepted')">Accept</button>` : ''}
-          ${d.status === 'Pending' ? `<button class="btn-del" style="flex:1; background:var(--gold); color:#08120e;" onclick="adminHandleDeposit(${d.id}, 'Rejected')">Reject</button>` : ''}
-          <button class="btn-del" style="flex:1;" onclick="adminDeleteDepositById(${d.id})"><i class="fa-solid fa-trash"></i> Delete</button>
-        </div>
-      </div>
-    `).join('') : 'No deposit requests';
+      `;
+    }).join('') : 'No deposit requests';
 
     document.getElementById('admWithdrawsList').innerHTML = withdrawals.length ? withdrawals.map(w => `
       <div class="admin-list-item" style="flex-direction:column; align-items:flex-start;">
@@ -4698,6 +4707,9 @@
     });
   }
 
+  // =========================================================================
+  // STRICT 100% DEPOSIT BONUS RULE (>= 1,000 ETB CREDITS 100% BONUS ONLY ON ACCEPT)
+  // =========================================================================
   async function adminHandleDeposit(id, action) {
     const dep = deposits.find(d => d.id === id);
     if (!dep) return;
@@ -4707,9 +4719,25 @@
     }
 
     if (action === 'Accepted') {
-      const targetPhone = String(dep.phone || '').trim();
+      // Re-verify live status in Supabase so a deposit can never be double-accepted
+      const { data: freshDepRow } = await sb
+        .from('Wallet')
+        .select('id, status, Deposit, phone, user_id')
+        .eq('id', id)
+        .maybeSingle();
+
+      if (!freshDepRow || freshDepRow.status === 'Accepted') {
+        dep.status = 'Accepted';
+        await renderAdminData();
+        return showToast('This deposit was already accepted!', 'warning');
+      }
+
+      const targetPhone = String(freshDepRow.phone || dep.phone || '').trim();
       const variants = getPhoneVariants(targetPhone);
-      const addAmount = parseFloat(dep.amount) || 0;
+      const addAmount = parseFloat(freshDepRow.Deposit || dep.amount) || 0;
+
+      // Strict rule: ONLY when Admin clicks Accept AND deposit >= 1,000 ETB, award 100% bonus
+      const autoBonusAmount = addAmount >= 1000 ? parseFloat(addAmount.toFixed(2)) : 0;
 
       let { data: userProfile } = await sb
         .from('profiles')
@@ -4718,8 +4746,8 @@
         .limit(1)
         .maybeSingle();
 
-      if (!userProfile && dep.user_id) {
-        const resById = await sb.from('profiles').select('*').eq('id', dep.user_id).maybeSingle();
+      if (!userProfile && (freshDepRow.user_id || dep.user_id)) {
+        const resById = await sb.from('profiles').select('*').eq('id', freshDepRow.user_id || dep.user_id).maybeSingle();
         userProfile = resById.data;
       }
 
@@ -4727,11 +4755,13 @@
 
       if (userProfile) {
         const currentMainBal = parseFloat(userProfile.balance) || 0;
+        const currentBonusBal = parseFloat(userProfile.bonus) || 0;
         const newMainBal = parseFloat((currentMainBal + addAmount).toFixed(2));
+        const newBonusBal = parseFloat((currentBonusBal + autoBonusAmount).toFixed(2));
 
         const { data, error: balUpdateErr } = await sb
           .from('profiles')
-          .update({ balance: newMainBal })
+          .update({ balance: newMainBal, bonus: newBonusBal })
           .eq('id', userProfile.id)
           .select()
           .single();
@@ -4744,9 +4774,10 @@
         const fallbackPass = (currentUser && getPhoneVariants(currentUser.phone).includes(targetPhone) && currentUser.pass)
           ? currentUser.pass
           : '123456';
-        const fallbackBonus = (currentUser && getPhoneVariants(currentUser.phone).includes(targetPhone))
+        const existingLocalBon = (currentUser && getPhoneVariants(currentUser.phone).includes(targetPhone))
           ? (parseFloat(currentUser.bonus) || 0)
           : 0;
+        const totalInitialBonus = parseFloat((existingLocalBon + autoBonusAmount).toFixed(2));
 
         const { data: createdProf, error: createErr } = await sb
           .from('profiles')
@@ -4754,7 +4785,7 @@
             phone: targetPhone,
             password: fallbackPass,
             balance: addAmount,
-            bonus: fallbackBonus
+            bonus: totalInitialBonus
           }])
           .select()
           .single();
@@ -4780,11 +4811,15 @@
       }
 
       renderThousandLeaderboard('winnersPageLeaderboardBox');
-      showToast(`Approved! ETB ${addAmount.toFixed(2)} added to ${targetPhone}`, 'success');
+      if (autoBonusAmount > 0) {
+        showToast(`Approved! ETB ${addAmount.toFixed(2)} + 100% Bonus (ETB ${autoBonusAmount.toFixed(2)}) added to ${targetPhone}!`, 'success');
+      } else {
+        showToast(`Approved! ETB ${addAmount.toFixed(2)} added to ${targetPhone}`, 'success');
+      }
     } else {
       await sb.from('Wallet').update({ status: 'Rejected' }).eq('id', id);
       dep.status = 'Rejected';
-      showToast('Deposit rejected! User notified to resubmit valid screenshot.', 'error');
+      showToast('Deposit rejected! No balance or bonus added.', 'error');
     }
 
     updateAuthUI();
